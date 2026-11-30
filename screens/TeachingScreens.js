@@ -208,6 +208,47 @@ export function FivePillarsListScreen({ navigation }) {
   return <TeachingList items={FIVE_PILLARS} onSelect={(item) => go(navigation, item)} />;
 }
 
+/* ---------------------------------------------------------------
+   Seven Sacraments of the Church ("7ቱ ምሥጢራተ ቤተክርስትያን")
+---------------------------------------------------------------- */
+const SEVEN_SACRAMENTS = [
+  { title: 'ምሥጢረ ጥምቀት', screen: 'SacramentBaptism' },
+  { title: 'ምሥጢረ ሜሮን', screen: 'SacramentMeron' },
+  { title: 'ምሥጢረ ቁርባን', screen: 'SacramentCommunion' },
+  { title: 'ምሥጢረ ክህነት', screen: 'SacramentPriesthood' },
+  { title: 'ምሥጢረ ተክሊል', screen: 'SacramentMatrimony' },
+  { title: 'ምሥጢረ ንስሃ', screen: 'SacramentRepentance' },
+  { title: 'ምሥጢረ ቀንዲል', screen: 'SacramentUnction' },
+];
+
+export function SevenSacramentsListScreen({ navigation }) {
+  return <TeachingList items={SEVEN_SACRAMENTS} onSelect={(item) => go(navigation, item)} />;
+}
+
+/* ---------------------------------------------------------------
+   Honor of the Holy Virgin Mary ("ክብረ ቅድስት ድንግል ማርያም")
+---------------------------------------------------------------- */
+const MARY = [
+  { title: 'የእመቤታችን ንጽሕናዋና ቅድስናዋ', screen: 'MaryPurity' },
+  { title: 'ነገረ ጥንተ አብሶ/ ድቀተ ባህርይ እና እመቤታችን', screen: 'MaryOriginalSin' },
+  { title: 'የእመቤታችን ዘላለማዊ ድንግልና', screen: 'MaryVirginity' },
+  { title: 'እመቤታችን የአምላክ እናትነት (ወላዲተ አምላክ)', screen: 'MaryTheotokos' },
+  { title: 'እጮኛ : ሳይገናኙ [ማቴ1÷18]', screen: 'MaryBetrothed' },
+  { title: 'የበኩር ልጇን እስክትወልድ ድረስ[ማቴ1:25]', screen: 'MaryFirstborn' },
+  { title: 'ወንድሞቹና እህቶቹ [ማቴ13:55]', screen: 'MaryBrothers' },
+  { title: 'የእመቤታችን አማላጅነቷ', screen: 'MaryIntercession' },
+  { title: 'አንቺ ሴት ከአንቺ ጋር ምን አለኝ[ዮሐ2:4]', screen: 'MaryWoman' },
+  { title: 'ድንግል ማርያም በመጽሐፍ ቅዱስ', screen: 'MaryInBible' },
+  { title: 'ዕረፍቷ፣ ትንሣኤዋና ዕርገቷ', screen: 'MaryDormition' },
+  { title: 'ቤተ ክርስትያን ስለ ድንግል ማርያም ለምን ታስተምራለች?', screen: 'WhyChurchTeachesMary' },
+  { title: 'ለምን ኪዳነ ምህረት ትባላለች?', screen: 'WhyKidaneMihret' },
+  { title: 'ሴቲቱ ማን ናት?[ራእይ 12፥1]', screen: 'WomanOfRevelation' },
+];
+
+export function MaryListScreen({ navigation }) {
+  return <TeachingList items={MARY} onSelect={(item) => go(navigation, item)} />;
+}
+
 // default export (named exports above also work)
 export default BasicTeachingsScreen;
 

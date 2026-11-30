@@ -87,6 +87,8 @@ import {
   ChristologyListScreen,
   SalvationListScreen,
   FivePillarsListScreen,
+  SevenSacramentsListScreen,
+  MaryListScreen,
 } from './screens/TeachingScreens';
 import ReligionNatureScreen from './screens/ReligionNatureScreen';
 import FaithAndReligionScreen from './screens/FaithAndReligionScreen';
@@ -123,21 +125,29 @@ import AcceptChristScreen from './screens/AcceptChristScreen';
 // የድኅነት ትምህርት ስክሪኖች (Imports)
 import FallAndNatureScreen from './screens/FallAndNatureScreen';
 import SalvationMeaningScreen from './screens/SalvationMeaningScreen';
-import IncarnationAndRedemptionScreen from './screens/IncarnationAndRedemptionScreen';
-import ChristSufferingAndResurrectionScreen from './screens/ChristSufferingAndResurrectionScreen';
-import FaithAndPurposeScreen from './screens/FaithAndPurposeScreen';
 import HowManIsSavedScreen from './screens/HowManIsSavedScreen';
 import SalvationAspectsScreen from './screens/SalvationAspectsScreen';
 import SacramentsAndSalvationScreen from './screens/SacramentsAndSalvationScreen';
 import BaptismAndNewLifeScreen from './screens/BaptismAndNewLifeScreen';
 import HolyCommunionLifeScreen from './screens/HolyCommunionLifeScreen';
-import WhySalvationIsNeededScreen from './screens/WhySalvationIsNeededScreen';
-import FreeWillAndSalvationScreen from './screens/FreeWillAndSalvationScreen';
-import SaintsAndSalvationScreen from './screens/SaintsAndSalvationScreen';
-import ChurchUnityAndCommunionScreen from './screens/ChurchUnityAndCommunionScreen';
-import GloryAndEternalLifeScreen from './screens/GloryAndEternalLifeScreen';
-
 import PillarTrinityScreen from './screens/PillarTrinityScreen';
+import PillarIncarnationScreen from './screens/PillarIncarnationScreen';
+import PillarBaptismScreen from './screens/PillarBaptismScreen';
+import PillarCommunionScreen from './screens/PillarCommunionScreen';
+import PillarResurrectionScreen from './screens/PillarResurrectionScreen';
+import SacramentBaptismScreen from './screens/SacramentBaptismScreen';
+import SacramentMeronScreen from './screens/SacramentMeronScreen';
+import SacramentCommunionScreen from './screens/SacramentCommunionScreen';
+import SacramentPriesthoodScreen from './screens/SacramentPriesthoodScreen';
+import SacramentMatrimonyScreen from './screens/SacramentMatrimonyScreen';
+import SacramentRepentanceScreen from './screens/SacramentRepentanceScreen';
+import SacramentUnctionScreen from './screens/SacramentUnctionScreen';
+import MaryPurityScreen from './screens/MaryPurityScreen';
+import MaryOriginalSinScreen from './screens/MaryOriginalSinScreen';
+import MaryVirginityScreen from './screens/MaryVirginityScreen';
+import MaryTheotokosScreen from './screens/MaryTheotokosScreen';
+import MaryBetrothedScreen from './screens/MaryBetrothedScreen';
+import MaryFirstbornScreen from './screens/MaryFirstbornScreen';
 
 import AnnouncementsScreen from "./screens/AnnouncementsScreen";
 
@@ -382,7 +392,6 @@ export default function App() {
           <Stack.Screen name="TheologyList" component={TheologyListScreen} options={listHeader('ነገረ መለኮት')} />
           <Stack.Screen name="ChristologyList" component={ChristologyListScreen} options={listHeader('ነገረ ክርስቶስ')} />
           <Stack.Screen name="SalvationList" component={SalvationListScreen} options={listHeader('ኦርቶዶክሳዊ የድኅነት ትምህርት')} />
-          <Stack.Screen name="FivePillarsList" component={FivePillarsListScreen} options={listHeader('5ቱ አዕማደ ምሥጢራት')} />
 
           <Stack.Screen name="ReligionNature" component={ReligionNatureScreen} options={{ title: 'የሃይማኖት ምንነትና አስፈላጊነት' }} />
           <Stack.Screen name="FaithAndReligion" component={FaithAndReligionScreen} options={{ title: 'እምነት እና ሃይማኖት' }} />
@@ -417,37 +426,35 @@ export default function App() {
 
           {/* የድኅነት ትምህርት ስክሪኖች (Stack.Screens) */}
           <Stack.Screen name="FallAndNature" component={FallAndNatureScreen} options={{ title: 'የሰውን ልጅ ውድቀትና የባሕርይ መታደስ' }} />
-          <Stack.Screen
-            name="SalvationMeaning"
-            component={SalvationMeaningScreen}
-            options={{ title: 'የድኅነት ትርጉምና አስፈላጊነት' }}/>
-          <Stack.Screen
-            name="IncarnationAndRedemption"
-            component={IncarnationAndRedemptionScreen}
-            options={{ title: 'የአምላክ ሰው መሆንና የዓለም ቤዛነት' }}/>
-          <Stack.Screen
-            name="ChristSufferingAndResurrection"
-            component={ChristSufferingAndResurrectionScreen}
-            options={{ title: 'የክርስቶስ ሕማም፣ ሞትና ትንሣኤ ለድኅነታችን' }}/>
-            <Stack.Screen
-            name="FaithAndPurpose"
-            component={FaithAndPurposeScreen}
-            options={{ title: 'ከምን እና እንዴት ዳንን? (ዓላማውና መንገዱ)' }}/>
-            <Stack.Screen
-            name="HowManIsSaved"
-            component={HowManIsSavedScreen}
-            options={{ title: 'ሰው የዳነው እንዴት ነው? (የእግዚአብሔር የማዳን ሥራ)' }}/>
-            <Stack.Screen name="SalvationAspects" component={SalvationAspectsScreen} options={{ title: 'ኦርቶዶክሳዊ የድኅነት ገጽታዎች (ድነናል፣ እየዳንን ነው፣ እንድናለን)' }} />
-            <Stack.Screen name="SacramentsAndSalvation" component={SacramentsAndSalvationScreen} options={{ title: 'አምስቱ አዕማደ ምሥጢራትና ድኅነት' }} />
-            <Stack.Screen name="BaptismAndNewLife" component={BaptismAndNewLifeScreen} options={{ title: 'ጥምቀት፣ ልጅነትና የንስሐ ሕይወት' }} />
-            <Stack.Screen name="HolyCommunionLife" component={HolyCommunionLifeScreen} options={{ title: 'የቅዱስ ሥጋውና ክቡር ደሙ ሕይወት (ቁርባን)' }} />
-            <Stack.Screen name="WhySalvationIsNeeded" component={WhySalvationIsNeededScreen} options={{ title: 'ሰው ለመዳን ምን ያስፈልገዋል? (እምነት፣ ምግባርና ጸጋ)' }} />
-            <Stack.Screen name="FreeWillAndSalvation" component={FreeWillAndSalvationScreen} options={{ title: 'የእያንዳንዱ ሰው ድኅነትና የሰው ነፃ ፈቃድ' }} />
-            <Stack.Screen name="SaintsAndSalvation" component={SaintsAndSalvationScreen} options={{ title: 'የአመቤታችንና የቅዱሳን አማላጅነት በድኅነት ሕይወት' }} />
-            <Stack.Screen name="ChurchUnityAndCommunion" component={ChurchUnityAndCommunionScreen} options={{ title: 'የቤተ ክርስቲያን አንድነትና የቅዱሳን ኅብረት' }} />
-            <Stack.Screen name="GloryAndEternalLife" component={GloryAndEternalLifeScreen} options={listHeader('ጽድቅ፣ ኩነኔና የዘላለም ሕይወት')} />
-
+          <Stack.Screen name="SalvationMeaning" component={SalvationMeaningScreen} options={{ title: 'የድኅነት ትርጉምና አስፈላጊነት' }} />
+          <Stack.Screen name="HowManIsSaved" component={HowManIsSavedScreen} options={{ title: 'ሰው የዳነው እንዴት ነው?' }} />
+          <Stack.Screen name="SalvationAspects" component={SalvationAspectsScreen} options={{ title: 'ኦርቶዶክሳዊ የድኅነት ገጽታዎች' }} />
+          <Stack.Screen name="SacramentsAndSalvation" component={SacramentsAndSalvationScreen} options={{ title: 'አምስቱ አዕማደ ምሥጢራትና ድኅነት' }} />
+          <Stack.Screen name="BaptismAndNewLife" component={BaptismAndNewLifeScreen} options={{ title: 'ጥምቀት ፣ ልጅነትና የንስሐ ሕይወት' }} />
+          <Stack.Screen name="HolyCommunionLife" component={HolyCommunionLifeScreen} options={{ title: 'የቅዱስ ሥጋውና ክቡር ደሙ ሕይወት' }} />
+          <Stack.Screen name="FivePillarsList" component={FivePillarsListScreen} options={listHeader('5ቱ አዕማደ ምሥጢራት')} />
           <Stack.Screen name="PillarTrinity" component={PillarTrinityScreen} options={{ title: 'ምሥጢረ ሥላሴ' }} />
+          <Stack.Screen name="PillarIncarnation" component={PillarIncarnationScreen} options={{ title: 'ምሥጢረ ሥጋዌ' }} />
+          <Stack.Screen name="PillarBaptism" component={PillarBaptismScreen} options={{ title: 'ምሥጢረ ጥምቀት' }} />
+          <Stack.Screen name="PillarCommunion" component={PillarCommunionScreen} options={{ title: 'ምሥጢረ ቁርባን' }} />
+          <Stack.Screen name="PillarResurrection" component={PillarResurrectionScreen} options={{ title: 'ምሥጢረ ትንሣኤ ሙታን' }} />
+          <Stack.Screen name="SevenSacramentsList" component={SevenSacramentsListScreen} options={listHeader('7ቱ ምሥጢራተ ቤተክርስትያን')} />
+          <Stack.Screen name="SacramentBaptism" component={SacramentBaptismScreen} options={listHeader('ምሥጢረ ጥምቀት')} />
+          <Stack.Screen name="SacramentMeron" component={SacramentMeronScreen} options={listHeader('ምሥጢረ ሜሮን')} />
+          <Stack.Screen name="SacramentCommunion" component={SacramentCommunionScreen} options={listHeader('ምሥጢረ ቁርባን')} />
+          <Stack.Screen name="SacramentPriesthood" component={SacramentPriesthoodScreen} options={listHeader('ምሥጢረ ክህነት')} />
+          <Stack.Screen name="SacramentMatrimony" component={SacramentMatrimonyScreen} options={listHeader('ምሥጢረ ተክሊል')} />
+          <Stack.Screen name="SacramentRepentance" component={SacramentRepentanceScreen} options={listHeader('ምሥጢረ ንስሐ')} />
+          <Stack.Screen name="SacramentUnction" component={SacramentUnctionScreen} options={listHeader('ምሥጢረ ቀንዲል')} />
+
+          {/* ክብረ ቅድስት ድንግል ማርያም */}
+          <Stack.Screen name="MaryList" component={MaryListScreen} options={listHeader('ክብረ ቅድስት ድንግል ማርያም')} />
+          <Stack.Screen name="MaryPurity" component={MaryPurityScreen} options={{ title: 'የእመቤታችን ንጽሕናዋና ቅድስናዋ' }} />
+          <Stack.Screen name="MaryOriginalSin" component={MaryOriginalSinScreen} options={{ title: 'ነገረ ጥንተ አብሶ/ ድቀተ ባህርይ እና እመቤታችን' }} />
+          <Stack.Screen name="MaryVirginity" component={MaryVirginityScreen} options={{ title: 'የእመቤታችን ዘላለማዊ ድንግልና' }} />
+          <Stack.Screen name="MaryTheotokos" component={MaryTheotokosScreen} options={{ title: 'እመቤታችን የአምላክ እናትነት (ወላዲተ አምላክ)' }} />
+          <Stack.Screen name="MaryBetrothed" component={MaryBetrothedScreen} options={{ title: 'እጮኛ : ሳይገናኙ [ማቴ1:18]' }} />
+          <Stack.Screen name="MaryFirstborn" component={MaryFirstbornScreen} options={{ title: 'የበኩር ልጇን እስክትወልድ ድረስ[ማቴ1:25]' }} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
