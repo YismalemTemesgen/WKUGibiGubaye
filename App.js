@@ -89,6 +89,9 @@ import {
   FivePillarsListScreen,
   SevenSacramentsListScreen,
   MaryListScreen,
+  SaintsListScreen,
+  AngelsListScreen,
+  ChurchCouncilsListScreen,
 } from './screens/TeachingScreens';
 import ReligionNatureScreen from './screens/ReligionNatureScreen';
 import FaithAndReligionScreen from './screens/FaithAndReligionScreen';
@@ -148,6 +151,40 @@ import MaryVirginityScreen from './screens/MaryVirginityScreen';
 import MaryTheotokosScreen from './screens/MaryTheotokosScreen';
 import MaryBetrothedScreen from './screens/MaryBetrothedScreen';
 import MaryFirstbornScreen from './screens/MaryFirstbornScreen';
+import MaryBrothersScreen from './screens/MaryBrothersScreen';
+import MaryIntercessionScreen from './screens/MaryIntercessionScreen';
+import MaryWomanScreen from './screens/MaryWomanScreen';
+import MaryInBibleScreen from './screens/MaryInBibleScreen';
+import MaryDormitionScreen from './screens/MaryDormitionScreen';
+import WhyChurchTeachesMaryScreen from './screens/WhyChurchTeachesMaryScreen';
+import WhyKidaneMihretScreen from './screens/WhyKidaneMihretScreen';
+import WomanOfRevelationScreen from './screens/WomanOfRevelationScreen';
+
+// ክብረ ቅዱሳን ስክሪኖች (Imports)
+import SaintsWhyLearnScreen from './screens/SaintsWhyLearnScreen';
+import SaintsNaturalAndGraceHolinessScreen from './screens/SaintsNaturalAndGraceHolinessScreen';
+import WhoAreSaintsScreen from './screens/WhoAreSaintsScreen';
+import SaintsHonorInChurchScreen from './screens/SaintsHonorInChurchScreen';
+import SaintsIntercessionInBodyScreen from './screens/SaintsIntercessionInBodyScreen';
+import SaintsIntercessionInSoulScreen from './screens/SaintsIntercessionInSoulScreen';
+import LivingDogBetterThanDeadLionScreen from './screens/LivingDogBetterThanDeadLionScreen';
+
+// ክብረ መላእክተ ቅዱሳን ስክሪኖች (Imports)
+import AngelsDoctrineScreen from './screens/AngelsDoctrineScreen';
+import AngelsIntercessionScreen from './screens/AngelsIntercessionScreen';
+import BowingToAngelsScreen from './screens/BowingToAngelsScreen';
+import Rev1910Screen from './screens/Rev1910Screen';
+
+// ቤተ ክርስቲያን እና ዓለምአቀፍ ጉባኤያት ስክሪኖች (Imports)
+import ChurchMeaningScreen from './screens/ChurchMeaningScreen';
+import OneChurchScreen from './screens/OneChurchScreen';
+import ChurchMysticalNamesScreen from './screens/ChurchMysticalNamesScreen';
+import ChurchApostolicAgeScreen from './screens/ChurchApostolicAgeScreen';
+import CouncilNiceaScreen from './screens/CouncilNiceaScreen';
+import CouncilConstantinopleScreen from './screens/CouncilConstantinopleScreen';
+import CouncilEphesusScreen from './screens/CouncilEphesusScreen';
+import CouncilChalcedonScreen from './screens/CouncilChalcedonScreen';
+import TrueChurchVoiceScreen from './screens/TrueChurchVoiceScreen';
 
 import AnnouncementsScreen from "./screens/AnnouncementsScreen";
 
@@ -454,7 +491,44 @@ export default function App() {
           <Stack.Screen name="MaryVirginity" component={MaryVirginityScreen} options={{ title: 'የእመቤታችን ዘላለማዊ ድንግልና' }} />
           <Stack.Screen name="MaryTheotokos" component={MaryTheotokosScreen} options={{ title: 'እመቤታችን የአምላክ እናትነት (ወላዲተ አምላክ)' }} />
           <Stack.Screen name="MaryBetrothed" component={MaryBetrothedScreen} options={{ title: 'እጮኛ : ሳይገናኙ [ማቴ1:18]' }} />
-          <Stack.Screen name="MaryFirstborn" component={MaryFirstbornScreen} options={{ title: 'የበኩር ልጇን እስክትወልድ ድረስ[ማቴ1:25]' }} />
+          <Stack.Screen name="MaryFirstborn" component={MaryFirstbornScreen} options={listHeader('የበኩር ልጇን እስክትወልድ ድረስ[ማቴ1:25]')} />
+          <Stack.Screen name="MaryBrothers" component={MaryBrothersScreen} options={listHeader('ወንድሞቹና እህቶቹ [ማቴ13:55]')} />
+          <Stack.Screen name="MaryIntercession" component={MaryIntercessionScreen} options={listHeader('የእመቤታችን አማላጅነቷ')} />
+          <Stack.Screen name="MaryWoman" component={MaryWomanScreen} options={listHeader('አንቺ ሴት ከአንቺ ጋር ምን አለኝ[ዮሐ2:4]')} />
+          <Stack.Screen name="MaryInBible" component={MaryInBibleScreen} options={listHeader('ድንግል ማርያም በመጽሐፍ ቅዱስ')} />
+          <Stack.Screen name="MaryDormition" component={MaryDormitionScreen} options={listHeader('ዕረፍቷ፣ ትንሣኤዋና ዕርገቷ')} />
+          <Stack.Screen name="WhyChurchTeachesMary" component={WhyChurchTeachesMaryScreen} options={listHeader('ቤተ ክርስትያን ስለ ድንግል ማርያም ለምን ታስተምራለች?')} />
+          <Stack.Screen name="WhyKidaneMihret" component={WhyKidaneMihretScreen} options={listHeader('ለምን ኪዳነ ምህረት ትባላለች?')} />
+          <Stack.Screen name="WomanOfRevelation" component={WomanOfRevelationScreen} options={listHeader('ሴቲቱ ማን ናት?[ራእይ 12፥1]')} />
+
+          {/* ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት */}
+          <Stack.Screen name="SaintsList" component={SaintsListScreen} options={listHeader('ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት')} />
+          <Stack.Screen name="SaintsWhyLearn" component={SaintsWhyLearnScreen} options={listHeader('ነገረ ቅዱሳን: ለምን ስለቅዱስን እንማራለን?')} />
+          <Stack.Screen name="SaintsNaturalAndGraceHoliness" component={SaintsNaturalAndGraceHolinessScreen} options={listHeader('የባህሪ ቅድስና የጸጋ ቅድስና')} />
+          <Stack.Screen name="WhoAreSaints" component={WhoAreSaintsScreen} options={listHeader('ቤተክርስቲያን ቅዱሳን የምትላቸው እነማንን ነው?')} />
+          <Stack.Screen name="SaintsHonorInChurch" component={SaintsHonorInChurchScreen} options={listHeader('የቅዱሳኑ ክብራቸው በቤተክርስቲያን')} />
+          <Stack.Screen name="SaintsIntercessionInBody" component={SaintsIntercessionInBodyScreen} options={listHeader('አማላጅነታቸው በአጸደ ሥጋ')} />
+          <Stack.Screen name="SaintsIntercessionInSoul" component={SaintsIntercessionInSoulScreen} options={listHeader('አማላጅነታቸው በአጸደ ነፍስ')} />
+          <Stack.Screen name="LivingDogBetterThanDeadLion" component={LivingDogBetterThanDeadLionScreen} options={listHeader('ያልሞተ ውሻ ከሞተ አንበሳ ይሻላል[መክ 9:4]')} />
+
+          {/* ክብረ መላእክተ ቅዱሳን */}
+          <Stack.Screen name="AngelsList" component={AngelsListScreen} options={listHeader('ክብረ መላእክተ ቅዱሳን')} />
+          <Stack.Screen name="AngelsDoctrine" component={AngelsDoctrineScreen} options={listHeader('ነገረ መላእክት')} />
+          <Stack.Screen name="AngelsIntercession" component={AngelsIntercessionScreen} options={listHeader('የቅዱሳን መላእክት አማላጅነት')} />
+          <Stack.Screen name="BowingToAngels" component={BowingToAngelsScreen} options={listHeader('ስግደት ለቅዱሳን መላእክት')} />
+          <Stack.Screen name="Rev1910" component={Rev1910Screen} options={listHeader('አትስገድልኝ [ራእ 19÷10]')} />
+
+          {/* ቤተ ክርስቲያን እና ዓለምአቀፍ ጉባኤያት */}
+          <Stack.Screen name="ChurchCouncilsList" component={ChurchCouncilsListScreen} options={listHeader('ቤተ ክርስቲያን እና ጉባኤያት')} />
+          <Stack.Screen name="ChurchMeaning" component={ChurchMeaningScreen} options={{ title: 'የቤተክርስቲያን ትርጉም' }} />
+          <Stack.Screen name="OneChurch" component={OneChurchScreen} options={{ title: 'አሐቲ ቤተክርስቲያን' }} />
+          <Stack.Screen name="ChurchMysticalNames" component={ChurchMysticalNamesScreen} options={{ title: 'የቤተክርስቲያን ምስጢራዊ ስያሜዎች' }} />
+          <Stack.Screen name="ChurchApostolicAge" component={ChurchApostolicAgeScreen} options={{ title: 'ቤተክርስቲያን በዘመነ ሐዋርያት' }} />
+          <Stack.Screen name="CouncilNicea" component={CouncilNiceaScreen} options={{ title: 'ጉባኤ ኒቂያ' }} />
+          <Stack.Screen name="CouncilConstantinople" component={CouncilConstantinopleScreen} options={{ title: 'ጉባኤ ቁስጥንጥንያ' }} />
+          <Stack.Screen name="CouncilEphesus" component={CouncilEphesusScreen} options={{ title: 'ጉባኤ ኤፌሶን' }} />
+          <Stack.Screen name="CouncilChalcedon" component={CouncilChalcedonScreen} options={{ title: 'ጉባኤ ኬልቄዶንና የአባቶች ተጋድሎ' }} />
+          <Stack.Screen name="TrueChurchVoice" component={TrueChurchVoiceScreen} options={{ title: 'እውነተኛው የቤተ ክርስቲያን ድምፅ የትኛው ነው?' }} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

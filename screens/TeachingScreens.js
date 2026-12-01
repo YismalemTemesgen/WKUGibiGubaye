@@ -249,6 +249,56 @@ export function MaryListScreen({ navigation }) {
   return <TeachingList items={MARY} onSelect={(item) => go(navigation, item)} />;
 }
 
+/* ---------------------------------------------------------------
+   Honor of Saints, Righteous & Martyrs ("ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት")
+---------------------------------------------------------------- */
+const SAINTS = [
+  { title: 'ነገረ ቅዱሳን: ለምን ስለቅዱስን እንማራለን?', screen: 'SaintsWhyLearn' },
+  { title: 'የባህሪ ቅድስና የጸጋ ቅድስና', screen: 'SaintsNaturalAndGraceHoliness' },
+  { title: 'ቤተክርስቲያን ቅዱሳን የምትላቸው እነማንን ነው?', screen: 'WhoAreSaints' },
+  { title: 'የቅዱሳኑ ክብራቸው በቤተክርስቲያን', screen: 'SaintsHonorInChurch' },
+  { title: 'አማላጅነታቸው በአጸደ ሥጋ', screen: 'SaintsIntercessionInBody' },
+  { title: 'አማላጅነታቸው በአጸደ ነፍስ', screen: 'SaintsIntercessionInSoul' },
+  { title: 'ያልሞተ ውሻ ከሞተ አንበሳ ይሻላል[መክ 9:4]', screen: 'LivingDogBetterThanDeadLion' },
+];
+
+export function SaintsListScreen({ navigation }) {
+  return <TeachingList items={SAINTS} onSelect={(item) => go(navigation, item)} />;
+}
+
+/* ---------------------------------------------------------------
+   Honor of Holy Angels ("ክብረ መላእክተ ቅዱሳን")
+---------------------------------------------------------------- */
+const ANGELS = [
+  { title: 'ነገረ መላእክት', screen: 'AngelsDoctrine' },
+  { title: 'የቅዱሳን መላእክት አማላጅነት', screen: 'AngelsIntercession' },
+  { title: 'ስግደት ለቅዱሳን መላእክት', screen: 'BowingToAngels' },
+  { title: 'እንዳታደርገው ተጠንቀቅ ‹‹አትስገድልኝ›› ራእ19÷10', screen: 'Rev1910' },
+];
+
+export function AngelsListScreen({ navigation }) {
+  return <TeachingList items={ANGELS} onSelect={(item) => go(navigation, item)} />;
+}
+
+/* ---------------------------------------------------------------
+   Church & Ecumenical Councils ("ቤተ ክርስቲያን እና ዓለምአቀፍ ጉባኤያት")
+---------------------------------------------------------------- */
+const CHURCH_COUNCILS = [
+  { title: 'የቤተክርስቲያን ትርጉም', screen: 'ChurchMeaning' },
+  { title: 'አሐቲ ቤተክርስቲያን', screen: 'OneChurch' },
+  { title: 'የአማናዊት ቤተክርስቲያን ምስጢራዊ ስያሜዎች', screen: 'ChurchMysticalNames' },
+  { title: 'ቤተክርስቲያን በዘመነ ሐዋርያት', screen: 'ChurchApostolicAge' },
+  { title: 'ጉባኤ ኒቂያ', screen: 'CouncilNicea' },
+  { title: 'ጉባኤ ቁስጥንጥንያ', screen: 'CouncilConstantinople' },
+  { title: 'ጉባኤ ኤፌሶን', screen: 'CouncilEphesus' },
+  { title: 'ጉባኤ ኬልቆዶንና የአባቶች ተጋድሎ', screen: 'CouncilChalcedon' },
+  { title: 'እውነተኛው የቤተ ክርስቲያን ድምፅ የትኛው ነው?', screen: 'TrueChurchVoice' },
+];
+
+export function ChurchCouncilsListScreen({ navigation }) {
+  return <TeachingList items={CHURCH_COUNCILS} onSelect={(item) => go(navigation, item)} />;
+}
+
 // default export (named exports above also work)
 export default BasicTeachingsScreen;
 
