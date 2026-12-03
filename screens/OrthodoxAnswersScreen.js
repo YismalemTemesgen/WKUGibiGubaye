@@ -1,136 +1,199 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, View, ScrollView, TextInput, TouchableOpacity, Alert } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import {
+  Text,
+  View,
+  FlatList,
+  Pressable,
+  Alert,
+  TextInput,
+  StatusBar,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { C, styles } from './answersTheme';
 
-// በምስል 1, 2 እና 3 ላይ ያሉ የነበሩት ክፍሎች በሙሉ
-const categories = [
-  { id: '1', title: 'ከፕሮቴስታንት ለሚነሱ ጥያቄዎች መልስ' },
-  { id: '2', title: 'ከእስልምና ለሚነሱ ጥያቄዎች መልስ' },
-  { id: '3', title: 'ከOnly Jesus (Oneness) ለሚነሱ ጥያቄዎች መልስ' },
-  { id: '4', title: 'ለኤቴኢስቶችና ለዓለማውያን ፍልስፍናዎች መልስ' },
-  { id: '5', title: 'ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች' },
-  { id: '6', title: 'በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች' },
-  { id: '7', title: 'በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች' },
-  { id: '8', title: 'በነገረ ድኅነት (ስለ መዳን) የሚነሱ ጥያቄዎች' },
-  { id: '9', title: 'በወላዲተ አምላክ ማርያም ላይ የሚነሱ ጥያቄዎች' },
-  { id: '10', title: 'በቅዱሳን፤ መላእክትና አማላጅነት ላይ የሚነሱ ጥያቄዎች' },
-  { id: '11', title: 'ስለ ቤተ ክርስቲያንና ሐዋርያዊ ቅብብሎሽ የሚነሱ ጥያቄዎች' },
-  { id: '12', title: 'በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች' },
-  { id: '13', title: 'ስለ ጸሎትና ጸሎተ ፍትሐት የሚነሱ ጥያቄዎች' },
-  { id: '14', title: 'በምሥጢረ ቁርባን ላይ የሚነሱ ጥያቄዎች' },
-  { id: '15', title: 'በምሥጢረ ንስሐ ላይ የሚነሱ ጥያቄዎች' },
-  { id: '16', title: 'ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች' },
+/* ───────────────────────── Data ─────────────────────────
+   `screen` present  → opens that screen
+   `screen` missing  → shows the "coming soon" alert and a small tag     */
+const CATEGORIES = [
+  { id: '1', title: 'ከፕሮቴስታንት ለሚነሱ ጥያቄዎች መልስ', icon: 'book-cross', screen: 'ProtestantQuestions' },
+  { id: '2', title: 'ከእስልምና ለሚነሱ ጥያቄዎች መልስ', icon: 'star-crescent' },
+  { id: '3', title: 'ከOnly Jesus (Oneness) ለሚነሱ ጥያቄዎች መልስ', icon: 'numeric-1-circle-outline' },
+  { id: '4', title: 'ለኤቴኢስቶችና ለዓለማውያን ፍልስፍናዎች መልስ', icon: 'head-question-outline' },
+  { id: '5', title: 'ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች', icon: 'help-circle-outline' },
+  { id: '6', title: 'በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች', icon: 'triangle-outline' },
+  { id: '7', title: 'በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች', icon: 'cross-outline' },
+  { id: '8', title: 'በነገረ ድኅነት (ስለ መዳን) የሚነሱ ጥያቄዎች', icon: 'shield-check-outline' },
+  { id: '9', title: 'በወላዲተ አምላክ ማርያም ላይ የሚነሱ ጥያቄዎች', icon: 'flower-outline' },
+  { id: '10', title: 'በቅዱሳን፤ መላእክትና አማላጅነት ላይ የሚነሱ ጥያቄዎች', icon: 'star-four-points-outline' },
+  { id: '11', title: 'ስለ ቤተ ክርስቲያንና ሐዋርያዊ ቅብብሎሽ የሚነሱ ጥያቄዎች', icon: 'church-outline' },
+  { id: '12', title: 'በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች', icon: 'script-text-outline' },
+  { id: '13', title: 'ስለ ጸሎትና ጸሎተ ፍትሐት የሚነሱ ጥያቄዎች', icon: 'candle' },
+  { id: '14', title: 'በምሥጢረ ቁርባን ላይ የሚነሱ ጥያቄዎች', icon: 'bread-slice-outline' },
+  { id: '15', title: 'በምሥጢረ ንስሐ ላይ የሚነሱ ጥያቄዎች', icon: 'hand-heart-outline' },
+  { id: '16', title: 'ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች', icon: 'water-outline' },
 ];
 
-export default function OrthodoxAnswersScreen() {
-  const [searchQuery, setSearchQuery] = useState('');
-
-  // የፍለጋ መቆጣጠሪያ (Search filter)
-  const filteredCategories = categories.filter(item => 
-    item.title.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
+/* ───────────────────────── Decorative motif ───────────────────────── */
+function LatticeMotif() {
+  const sizes = [170, 128, 88, 50];
   return (
-    <View style={styles.container}>
-      {/* 1. ጥያቄ ፈልግ... (Search Bar) */}
-      <View style={styles.searchBox}>
-        <MaterialCommunityIcons name="magnify" size={24} color="#004D40" style={styles.searchIcon} />
-        <TextInput
-          style={styles.searchInput}
-          placeholder="ጥያቄ ፈልግ..."
-          placeholderTextColor="#888"
-          value={searchQuery}
-          onChangeText={setSearchQuery}
+    <View pointerEvents="none" style={styles.motif}>
+      {sizes.map((s, i) => (
+        <View
+          key={s}
+          style={[
+            styles.diamond,
+            {
+              width: s,
+              height: s,
+              borderColor: C.gold,
+              opacity: 0.2 + i * 0.1,
+              borderWidth: i === sizes.length - 1 ? 1.5 : 1,
+            },
+          ]}
         />
-        {searchQuery !== '' && (
-          <TouchableOpacity onPress={() => setSearchQuery('')}>
-            <MaterialCommunityIcons name="close-circle" size={20} color="#888" />
-          </TouchableOpacity>
-        )}
-      </View>
-
-      {/* 2. የርዕሶች ዝርዝር (List Cards) */}
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        {filteredCategories.map((item) => (
-          <TouchableOpacity
-            key={item.id}
-            style={styles.card}
-            activeOpacity={0.7}
-            onPress={() => Alert.alert(item.title, 'በዚህ ርዕስ ስር ያሉ ጥያቄዎችና መልሶች በቅርብ ቀን ይጫናሉ!')}
-          >
-            {/* የጎን ቢጫ/ወርቃማ መስመር */}
-            <View style={styles.goldLine} />
-
-            {/* የመጽሐፍ አይከን */}
-            <View style={styles.iconCircle}>
-              <MaterialCommunityIcons name="book-open-page-variant" size={22} color="#004D40" />
-            </View>
-
-            {/* የርዕሱ ጽሑፍ */}
-            <Text style={styles.cardTitle}>{item.title}</Text>
-
-            {/* የቀስት ምልክት */}
-            <MaterialCommunityIcons name="chevron-right" size={24} color="#C5A059" />
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+      ))}
+      <Text style={styles.motifCross}>✥</Text>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FAF9F6' },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFF',
-    marginHorizontal: 16,
-    marginTop: 14,
-    marginBottom: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#DDD',
-    elevation: 1,
-  },
-  searchIcon: { marginRight: 8 },
-  searchInput: { flex: 1, fontSize: 14, color: '#222' },
-  scrollContent: { padding: 16 },
-  card: {
-    backgroundColor: '#FFF',
-    borderRadius: 14,
-    paddingVertical: 16,
-    paddingHorizontal: 12,
-    marginBottom: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    overflow: 'hidden',
-  },
-  goldLine: {
-    width: 4,
-    height: '120%',
-    backgroundColor: '#C5A059',
-    position: 'absolute',
-    left: 0,
-  },
-  iconCircle: {
-    backgroundColor: '#FFF8E1',
-    padding: 10,
-    borderRadius: 50,
-    marginLeft: 8,
-    marginRight: 12,
-  },
-  cardTitle: {
-    flex: 1,
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#222',
-    lineHeight: 20,
-  },
-});
+/* ───────────────────────── Hero header ───────────────────────── */
+function Hero({ onBack, count }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[styles.hero, { paddingTop: insets.top + 10 }]}>
+      <LatticeMotif />
+
+      <Pressable
+        onPress={onBack}
+        hitSlop={10}
+        style={({ pressed }) => [styles.backBtn, pressed && { opacity: 0.6 }]}
+        accessibilityRole="button"
+        accessibilityLabel="ተመለስ"
+      >
+        <MaterialCommunityIcons name="arrow-left" size={22} color={C.ink} />
+      </Pressable>
+
+      <View style={styles.pill}>
+        <MaterialCommunityIcons name="shield-cross-outline" size={13} color={C.burgundy} />
+        <Text style={styles.pillText}>ዕቅበተ እምነት</Text>
+      </View>
+
+      <Text style={styles.heroTitle}>ኦርቶዶክሳዊ መልሶች</Text>
+      <Text style={styles.heroSub}>
+        ለሚነሱ ጥያቄዎች ከመጽሐፍ ቅዱስና ከቤተ ክርስቲያን ትምህርት የተሰጠ ምላሽ
+      </Text>
+
+      <View style={styles.statRow}>
+        <View style={styles.statDot} />
+        <Text style={styles.statText}>{count} ርዕሶች</Text>
+      </View>
+    </View>
+  );
+}
+
+/* ───────────────────────── Search ───────────────────────── */
+function SearchBar({ value, onChange }) {
+  return (
+    <View style={styles.searchWrap}>
+      <MaterialCommunityIcons name="magnify" size={22} color={C.burgundy} />
+      <TextInput
+        style={styles.searchInput}
+        placeholder="ጥያቄ ፈልግ..."
+        placeholderTextColor={C.muted}
+        value={value}
+        onChangeText={onChange}
+        returnKeyType="search"
+      />
+      {value !== '' && (
+        <Pressable onPress={() => onChange('')} hitSlop={10}>
+          <MaterialCommunityIcons name="close-circle" size={18} color={C.muted} />
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+/* ───────────────────────── Category card ─────────────────────────
+   Diamond badge holds a topic-specific icon, so each category is
+   recognisable at a glance. Not-yet-published topics get a soft tag.  */
+function CategoryCard({ item, onPress }) {
+  const soon = !item.screen;
+  return (
+    <Pressable
+      onPress={onPress}
+      android_ripple={{ color: C.goldSoft }}
+      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      accessibilityRole="button"
+      accessibilityLabel={item.title}
+    >
+      <View style={styles.badgeSlot}>
+        <View style={styles.badge}>
+          <View style={styles.badgeIcon}>
+            <MaterialCommunityIcons name={item.icon} size={19} color={C.burgundy} />
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.textCol}>
+        <Text style={styles.cardText}>{item.title}</Text>
+        {soon && (
+          <View style={styles.soonTag}>
+            <Text style={styles.soonText}>በቅርብ ቀን</Text>
+          </View>
+        )}
+      </View>
+
+      <View style={styles.arrow}>
+        <MaterialCommunityIcons name="arrow-right" size={16} color={C.burgundy} />
+      </View>
+    </Pressable>
+  );
+}
+
+/* ───────────────────────── Screen ───────────────────────── */
+export default function OrthodoxAnswersScreen({ navigation }) {
+  const [query, setQuery] = useState('');
+
+  const data = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? CATEGORIES.filter((it) => it.title.toLowerCase().includes(q)) : CATEGORIES;
+  }, [query]);
+
+  const openCategory = (item) => {
+    if (item.screen) {
+      navigation.navigate(item.screen);
+    } else {
+      Alert.alert(item.title, 'በዚህ ርዕስ ስር ያሉ ጥያቄዎችና መልሶች በቅርብ ቀን ይጫናሉ!');
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor={C.hero} />
+      <FlatList
+        data={data}
+        keyExtractor={(it) => it.id}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.listContent}
+        ListHeaderComponent={
+          <View style={{ marginBottom: 6 }}>
+            <Hero onBack={() => navigation.goBack()} count={CATEGORIES.length} />
+            <SearchBar value={query} onChange={setQuery} />
+            {query !== '' && <Text style={styles.resultCount}>{data.length} ውጤት</Text>}
+          </View>
+        }
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <MaterialCommunityIcons name="text-search" size={40} color={C.gold} />
+            <Text style={styles.emptyText}>ምንም ውጤት አልተገኘም</Text>
+          </View>
+        }
+        renderItem={({ item }) => <CategoryCard item={item} onPress={() => openCategory(item)} />}
+      />
+    </View>
+  );
+}

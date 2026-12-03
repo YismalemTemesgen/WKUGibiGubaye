@@ -299,6 +299,91 @@ export function ChurchCouncilsListScreen({ navigation }) {
   return <TeachingList items={CHURCH_COUNCILS} onSelect={(item) => go(navigation, item)} />;
 }
 
+/* ---------------------------------------------------------------
+   Church Order / Rites ("ሥርዓተ ቤተ ክርስቲያን")
+---------------------------------------------------------------- */
+const CHURCH_ORDER = [
+  { title: 'ሥርዓተ ቅዳሴ', screen: 'OrderLiturgy' },
+  { title: 'ስግደት', screen: 'OrderProstration' },
+  { title: 'ጾም', screen: 'OrderFasting' },
+  { title: 'ጸበል', screen: 'OrderHolyWater' },
+  { title: 'ሱባኤ', screen: 'OrderSubae' },
+  { title: 'ቅዱሳት ስዕላት', screen: 'OrderHolyIcons' },
+  { title: 'እምነትና ሥራ', screen: 'OrderFaithAndWorks' },
+  { title: 'ስእለት', screen: 'OrderVows' },
+  { title: 'በዓላት', screen: 'OrderFeasts' },
+  { title: 'ምጽዋት', screen: 'OrderAlms' },
+  { title: 'የጽዋ ማህበር', screen: 'OrderTsewaMahber' },
+  { title: 'ዕጣን መንፈሳዊ አገልግሎት', screen: 'OrderIncense' },
+  { title: 'መብራት (ጧፍ፣ ሻማ)', screen: 'OrderLamps' },
+];
+
+export function ChurchOrderListScreen({ navigation }) {
+  return <TeachingList items={CHURCH_ORDER} onSelect={(item) => go(navigation, item)} />;
+}
+
+/* ---------------------------------------------------------------
+   Tabot in the New Testament ("ታቦት በሐዲስ ኪዳን")
+---------------------------------------------------------------- */
+const TABOT = [
+  { title: 'ታቦት በሐዲስ ኪዳን?', screen: 'TabotInNewTestament' },
+  { title: 'እነዚህ ሁሉ ታቦቶች ከየት መጡ?', screen: 'TabotOrigin' },
+  { title: 'ታቦቱ በቤተ ክርስትያን(በቅዱሳን ስም ይሰየማል?)', screen: 'TabotSaintsNames' },
+];
+
+export function TabotListScreen({ navigation }) {
+  return <TeachingList items={TABOT} onSelect={(item) => go(navigation, item)} />;
+}
+
+/* ---------------------------------------------------------------
+   Bible & Canon ("መጽሐፍ ቅዱስና ቀኖና")
+---------------------------------------------------------------- */
+const BIBLE_CANON = [
+  { title: 'የመጽሐፍ ቅዱስ ታሪክና ትርጉም', screen: 'BibleHistory' },
+  { title: 'የመጽሐፍ ቅዱስ ቀኖና', screen: 'BibleCanon' },
+  { title: 'የብሉይ ኪዳን መጽሐፍት ዝርዝር ጥናት', screen: 'OldTestamentBooks' },
+  { title: 'የሐዲስ ኪዳን መጽሐፍት ዝርዝር ጥናት', screen: 'NewTestamentBooks' },
+  { title: 'ኦርቶዶክሳዊ የመጽሐፍ ቅዱስ አረዳድ', screen: 'OrthodoxBibleUnderstanding' },
+];
+
+export function BibleCanonListScreen({ navigation }) {
+  return <TeachingList items={BIBLE_CANON} onSelect={(item) => go(navigation, item)} />;
+}
+
+/* ---------------------------------------------------------------
+   Apocrypha & Tradition ("አዋልድ መጽሐፍት፣ ትውፊት")
+---------------------------------------------------------------- */
+const APOCRYPHA = [
+  { title: 'ቅዱስ ትውፊት (Holy Tradition)', screen: 'ApocryphaHolyTradition' },
+  { title: 'አዋልድ መጽሐፍት', screen: 'ApocryphaBooks' },
+  { title: 'ዜና አበው', screen: 'ZenaAbew' },
+  { title: 'መጽሕፍተ መነኮሳት', screen: 'MonasticBooks' },
+  { title: 'ገድላት', screen: 'Gedlat' },
+  { title: 'ድርሳናት', screen: 'Dersanat' },
+  { title: 'ስንክሳር', screen: 'Senkesar' },
+];
+
+export function ApocryphaListScreen({ navigation }) {
+  return <TeachingList items={APOCRYPHA} onSelect={(item) => go(navigation, item)} />;
+}
+
+/* ---------------------------------------------------------------
+   Honor of the Holy Cross ("ክብረ ቅዱስ መስቀል")
+---------------------------------------------------------------- */
+const HOLY_CROSS = [
+  { title: 'ክርስቶስ በመስቀሉ', screen: 'ChristByHisCross' },
+  { title: 'ለቅዱስ መስቀል ክብር', screen: 'HonorToHolyCross' },
+  { title: 'ማማተብ', screen: 'SignOfTheCross' },
+  { title: 'መስቀል መሳለም (መሳም)', screen: 'KissingTheCross' },
+  { title: 'በመስቀል መባረክ', screen: 'BlessingWithCross' },
+  { title: 'ማዕተብ', screen: 'Maateb' },
+  { title: 'መስቀል የአባታችን ገዳይ ነው?', screen: 'CrossKillerOfFather' },
+];
+
+export function HolyCrossListScreen({ navigation }) {
+  return <TeachingList items={HOLY_CROSS} onSelect={(item) => go(navigation, item)} />;
+}
+
 // default export (named exports above also work)
 export default BasicTeachingsScreen;
 

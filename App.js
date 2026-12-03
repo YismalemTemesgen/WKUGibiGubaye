@@ -14,6 +14,10 @@ import AboutScreen from './screens/AboutScreen';
 import QuestionSupportScreen from './screens/QuestionSupportScreen';
 import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
 import OrthodoxAnswersScreen from './screens/OrthodoxAnswersScreen'; 
+import ProtestantQuestionsScreen from './screens/ProtestantQuestionsScreen';
+import ProtestantAnswer1Screen from './screens/ProtestantAnswer1Screen';
+import ProtestantAnswer2Screen from './screens/ProtestantAnswer2Screen.js';
+import ProtestantAnswer3Screen from './screens/ProtestantAnswer3Screen';
 import AlmesmayaScreen from './screens/AlmesmayaScreen'; 
 import AmeHawaryatScreen from './screens/AmeHawaryatScreen'; 
 import HereneosScreen from './screens/HereneosScreen'; 
@@ -92,6 +96,11 @@ import {
   SaintsListScreen,
   AngelsListScreen,
   ChurchCouncilsListScreen,
+  ChurchOrderListScreen,
+  TabotListScreen,
+  BibleCanonListScreen,
+  ApocryphaListScreen,
+  HolyCrossListScreen,
 } from './screens/TeachingScreens';
 import ReligionNatureScreen from './screens/ReligionNatureScreen';
 import FaithAndReligionScreen from './screens/FaithAndReligionScreen';
@@ -185,6 +194,51 @@ import CouncilConstantinopleScreen from './screens/CouncilConstantinopleScreen';
 import CouncilEphesusScreen from './screens/CouncilEphesusScreen';
 import CouncilChalcedonScreen from './screens/CouncilChalcedonScreen';
 import TrueChurchVoiceScreen from './screens/TrueChurchVoiceScreen';
+
+// ሥርዓተ ቤተ ክርስቲያን ስክሪኖች (Imports)
+import OrderLiturgyScreen from './screens/OrderLiturgyScreen';
+import OrderProstrationScreen from './screens/OrderProstrationScreen';
+import OrderFastingScreen from './screens/OrderFastingScreen';
+import OrderHolyWaterScreen from './screens/OrderHolyWaterScreen';
+import OrderSubaeScreen from './screens/OrderSubaeScreen';
+import OrderHolyIconsScreen from './screens/OrderHolyIconsScreen';
+import OrderFaithAndWorksScreen from './screens/OrderFaithAndWorksScreen';
+import OrderVowsScreen from './screens/OrderVowsScreen';
+import OrderFeastsScreen from './screens/OrderFeastsScreen';
+import OrderAlmsScreen from './screens/OrderAlmsScreen';
+import OrderTsewaMahberScreen from './screens/OrderTsewaMahberScreen';
+import OrderIncenseScreen from './screens/OrderIncenseScreen';
+import OrderLampsScreen from './screens/OrderLampsScreen';
+
+// ታቦት በሐዲስ ኪዳን ስክሪኖች (Imports)
+import TabotInNewTestamentScreen from './screens/TabotInNewTestamentScreen';
+import TabotOriginScreen from './screens/TabotOriginScreen';
+import TabotSaintsNamesScreen from './screens/TabotSaintsNamesScreen';
+
+// መጽሐፍ ቅዱስና ቀኖና ስክሪኖች (Imports)
+import BibleHistoryScreen from './screens/BibleHistoryScreen';
+import BibleCanonScreen from './screens/BibleCanonScreen';
+import OldTestamentBooksScreen from './screens/OldTestamentBooksScreen';
+import NewTestamentBooksScreen from './screens/NewTestamentBooksScreen';
+import OrthodoxBibleUnderstandingScreen from './screens/OrthodoxBibleUnderstandingScreen';
+
+// አዋልድ መጽሐፍት፣ ትውፊት ስክሪኖች (Imports)
+import ApocryphaHolyTraditionScreen from './screens/ApocryphaHolyTraditionScreen';
+import ApocryphaBooksScreen from './screens/ApocryphaBooksScreen';
+import ZenaAbewScreen from './screens/ZenaAbewScreen';
+import MonasticBooksScreen from './screens/MonasticBooksScreen';
+import GedlatScreen from './screens/GedlatScreen';
+import DersanatScreen from './screens/DersanatScreen';
+import SenkesarScreen from './screens/SenkesarScreen';
+
+// ክብረ ቅዱስ መስቀል ስክሪኖች (Imports)
+import ChristByHisCrossScreen from './screens/ChristByHisCrossScreen';
+import HonorToHolyCrossScreen from './screens/HonorToHolyCrossScreen';
+import SignOfTheCrossScreen from './screens/SignOfTheCrossScreen';
+import KissingTheCrossScreen from './screens/KissingTheCrossScreen';
+import BlessingWithCrossScreen from './screens/BlessingWithCrossScreen';
+import MaatebScreen from './screens/MaatebScreen';
+import CrossKillerOfFatherScreen from './screens/CrossKillerOfFatherScreen';
 
 import AnnouncementsScreen from "./screens/AnnouncementsScreen";
 
@@ -352,7 +406,11 @@ export default function App() {
           <Stack.Screen name="Support" component={SupportScreen} options={{ title: 'ግቢ ጉባኤውን ለመረዳት' }} />
           <Stack.Screen name="Feedback" component={QuestionSupportScreen} options={{ title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?' }} />
           <Stack.Screen name="HaymanoteAbew" component={HaymanoteAbewScreen} options={{ title: 'ሃይማኖተ አበው' }} />
-          <Stack.Screen name="OrthodoxAnswers" component={OrthodoxAnswersScreen} options={{ title: 'ኦርቶዶክሳዊ መልሶች' }} />
+          <Stack.Screen name="OrthodoxAnswers" component={OrthodoxAnswersScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantQuestions" component={ProtestantQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer1" component={ProtestantAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer2" component={ProtestantAnswer2Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="ProtestantAnswer3" component={ProtestantAnswer3Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
           <Stack.Screen name="Departments" component={DepartmentsScreen} options={{ title: 'የግቢ ጉባኤ ክፍላትና አገልግሎቶች' }} />
           <Stack.Screen name="Announcements" component={AnnouncementsScreen} options={{ title: 'ማስታወቂያዎች' }} />
 
@@ -529,6 +587,56 @@ export default function App() {
           <Stack.Screen name="CouncilEphesus" component={CouncilEphesusScreen} options={{ title: 'ጉባኤ ኤፌሶን' }} />
           <Stack.Screen name="CouncilChalcedon" component={CouncilChalcedonScreen} options={{ title: 'ጉባኤ ኬልቄዶንና የአባቶች ተጋድሎ' }} />
           <Stack.Screen name="TrueChurchVoice" component={TrueChurchVoiceScreen} options={{ title: 'እውነተኛው የቤተ ክርስቲያን ድምፅ የትኛው ነው?' }} />
+
+          {/* ሥርዓተ ቤተ ክርስቲያን */}
+          <Stack.Screen name="ChurchOrderList" component={ChurchOrderListScreen} options={listHeader('ሥርዓተ ቤተ ክርስቲያን')} />
+          <Stack.Screen name="OrderLiturgy" component={OrderLiturgyScreen} options={{ title: 'ሥርዓተ ቅዳሴ' }} />
+          <Stack.Screen name="OrderProstration" component={OrderProstrationScreen} options={listHeader('ስግደት')} />
+          <Stack.Screen name="OrderFasting" component={OrderFastingScreen} options={listHeader('ጾም')} />
+          <Stack.Screen name="OrderHolyWater" component={OrderHolyWaterScreen} options={{ title: 'ጸበል' }} />
+          <Stack.Screen name="OrderSubae" component={OrderSubaeScreen} options={listHeader('ሱባኤ')} />
+          <Stack.Screen name="OrderHolyIcons" component={OrderHolyIconsScreen} options={listHeader('ቅዱሳት ስዕላት')} />
+          <Stack.Screen name="OrderFaithAndWorks" component={OrderFaithAndWorksScreen} options={listHeader('እምነትና ሥራ')} />
+          <Stack.Screen name="OrderVows" component={OrderVowsScreen} options={listHeader('ስእለት')} />
+          <Stack.Screen name="OrderFeasts" component={OrderFeastsScreen} options={listHeader('በዓላት')} />
+          <Stack.Screen name="OrderAlms" component={OrderAlmsScreen} options={listHeader('ምጽዋት')} />
+          <Stack.Screen name="OrderTsewaMahber" component={OrderTsewaMahberScreen} options={listHeader('የጽዋ ማህበር')} />
+          <Stack.Screen name="OrderIncense" component={OrderIncenseScreen} options={listHeader('ዕጣን መንፈሳዊ አገልግሎት')} />
+          <Stack.Screen name="OrderLamps" component={OrderLampsScreen} options={listHeader('መብራት (ጧፍ፣ ሻማ)')} />
+
+          {/* ታቦት በሐዲስ ኪዳን */}
+          <Stack.Screen name="TabotList" component={TabotListScreen} options={listHeader('ታቦት በሐዲስ ኪዳን')} />
+          <Stack.Screen name="TabotInNewTestament" component={TabotInNewTestamentScreen} options={listHeader('ታቦት በሐዲስ ኪዳን?')} />
+          <Stack.Screen name="TabotOrigin" component={TabotOriginScreen} options={listHeader('እነዚህ ሁሉ ታቦቶች ከየት መጡ?')} />
+          <Stack.Screen name="TabotSaintsNames" component={TabotSaintsNamesScreen} options={listHeader('ታቦቱ በቤተ ክርስትያን(በቅዱሳን ስም ይሰየማል?)')} />
+
+          {/* መጽሐፍ ቅዱስና ቀኖና */}
+          <Stack.Screen name="BibleCanonList" component={BibleCanonListScreen} options={listHeader('መጽሐፍ ቅዱስና ቀኖና')} />
+          <Stack.Screen name="BibleHistory" component={BibleHistoryScreen} options={listHeader('የመጽሐፍ ቅዱስ ታሪክና ትርጉም')} />
+          <Stack.Screen name="BibleCanon" component={BibleCanonScreen} options={listHeader('የመጽሐፍ ቅዱስ ቀኖና')} />
+          <Stack.Screen name="OldTestamentBooks" component={OldTestamentBooksScreen} options={{ title: 'የብሉይ ኪዳን መጽሐፍት ዝርዝር ጥናት' }} />
+          <Stack.Screen name="NewTestamentBooks" component={NewTestamentBooksScreen} options={{ title: 'የሐዲስ ኪዳን መጽሐፍት ዝርዝር ጥናት' }} />
+          <Stack.Screen name="OrthodoxBibleUnderstanding" component={OrthodoxBibleUnderstandingScreen} options={{ title: 'ኦርቶዶክሳዊ የመጽሐፍ ቅዱስ አረዳድ' }} />
+
+          {/* አዋልድ መጽሐፍት፣ ትውፊት */}
+          <Stack.Screen name="ApocryphaList" component={ApocryphaListScreen} options={listHeader('አዋልድ መጽሐፍት፣ ትውፊት')} />
+          <Stack.Screen name="ApocryphaHolyTradition" component={ApocryphaHolyTraditionScreen} options={listHeader('ቅዱስ ትውፊት (Holy Tradition)')} />
+          <Stack.Screen name="ApocryphaBooks" component={ApocryphaBooksScreen} options={listHeader('አዋልድ መጽሐፍት')} />
+          <Stack.Screen name="ZenaAbew" component={ZenaAbewScreen} options={listHeader('ዜና አበው')} />
+          <Stack.Screen name="MonasticBooks" component={MonasticBooksScreen} options={listHeader('መጽሕፍተ መነኮሳት')} />
+          <Stack.Screen name="Gedlat" component={GedlatScreen} options={listHeader('ገድላት')} />
+          <Stack.Screen name="Dersanat" component={DersanatScreen} options={listHeader('ድርሳናት')} />
+          <Stack.Screen name="Senkesar" component={SenkesarScreen} options={listHeader('ስንክሳር')} />
+
+          {/* ክብረ ቅዱስ መስቀል */}
+          <Stack.Screen name="HolyCrossList" component={HolyCrossListScreen} options={listHeader('ክብረ ቅዱስ መስቀል')} />
+          <Stack.Screen name="ChristByHisCross" component={ChristByHisCrossScreen} options={{ title: 'ክርስቶስ በመስቀሉ' }} />
+          <Stack.Screen name="HonorToHolyCross" component={HonorToHolyCrossScreen} options={{ title: 'ለቅዱስ መስቀል ክብር' }} />
+          <Stack.Screen name="SignOfTheCross" component={SignOfTheCrossScreen} options={listHeader('ማማተብ')} />
+          <Stack.Screen name="KissingTheCross" component={KissingTheCrossScreen} options={listHeader('መስቀል መሳለም (መሳም)')} />
+          <Stack.Screen name="BlessingWithCross" component={BlessingWithCrossScreen} options={listHeader('በመስቀል መባረክ')} />
+          <Stack.Screen name="Maateb" component={MaatebScreen} options={listHeader('ማዕተብ')} />
+          <Stack.Screen name="CrossKillerOfFather" component={CrossKillerOfFatherScreen} options={listHeader('መስቀል የአባታችን ገዳይ ነው?')} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
