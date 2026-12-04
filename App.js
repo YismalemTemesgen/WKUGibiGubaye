@@ -18,6 +18,25 @@ import ProtestantQuestionsScreen from './screens/ProtestantQuestionsScreen';
 import ProtestantAnswer1Screen from './screens/ProtestantAnswer1Screen';
 import ProtestantAnswer2Screen from './screens/ProtestantAnswer2Screen.js';
 import ProtestantAnswer3Screen from './screens/ProtestantAnswer3Screen';
+import ProtestantAnswer4Screen from './screens/ProtestantAnswer4Screen';
+import ProtestantAnswer5Screen from './screens/ProtestantAnswer5Screen';
+import ProtestantAnswer6Screen from './screens/ProtestantAnswer6Screen';
+import ProtestantAnswer7Screen from './screens/ProtestantAnswer7Screen';
+import ProtestantAnswer8Screen from './screens/ProtestantAnswer8Screen';
+import ProtestantAnswer9Screen from './screens/ProtestantAnswer9Screen';
+import ProtestantAnswer10Screen from './screens/ProtestantAnswer10Screen';
+import ProtestantAnswer11Screen from './screens/ProtestantAnswer11Screen';
+import ProtestantAnswer12Screen from './screens/ProtestantAnswer12Screen';
+import ProtestantAnswer13Screen from './screens/ProtestantAnswer13Screen';
+import ProtestantAnswer14Screen from './screens/ProtestantAnswer14Screen';
+import ProtestantAnswer15Screen from './screens/ProtestantAnswer15Screen';
+import ProtestantAnswer16Screen from './screens/ProtestantAnswer16Screen';
+import ProtestantAnswer17Screen from './screens/ProtestantAnswer17Screen';
+import ProtestantAnswer18Screen from './screens/ProtestantAnswer18Screen';
+import ProtestantAnswer19Screen from './screens/ProtestantAnswer19Screen';
+import ProtestantAnswer20Screen from './screens/ProtestantAnswer20Screen';
+import ProtestantAnswer21Screen from './screens/ProtestantAnswer21Screen';
+import ProtestantAnswer22Screen from './screens/ProtestantAnswer22Screen';
 import AlmesmayaScreen from './screens/AlmesmayaScreen'; 
 import AmeHawaryatScreen from './screens/AmeHawaryatScreen'; 
 import HereneosScreen from './screens/HereneosScreen'; 
@@ -242,6 +261,9 @@ import CrossKillerOfFatherScreen from './screens/CrossKillerOfFatherScreen';
 
 import AnnouncementsScreen from "./screens/AnnouncementsScreen";
 
+// መሐረነ አብ (NEW)
+import MehareneAbScreen from './screens/MehareneAbScreen';
+
 const Stack = createNativeStackNavigator();
 
 // Light, centered header used by the teaching list screens
@@ -263,6 +285,7 @@ const menuItems = [
   { id: '6', title: 'መሠረታዊ ትምህርቶች', icon: 'book-open-variant', screen: 'Books' },     
   { id: '7', title: 'ኦርቶዶክሳዊ መልሶች', icon: 'help-circle-outline', screen: 'OrthodoxAnswers' }, 
   { id: '8', title: 'ሃይማኖተ አበው', icon: 'book-cross', screen: 'HaymanoteAbew' },      
+  { id: '13', title: 'መሐረነ አብ', icon: 'cross', screen: 'MehareneAb' },
   { id: '9', title: 'መዝሙራት', icon: 'music-note', screen: 'Hymns' },                     
   { id: '10', title: 'ግቢ ጉባኤውን ለመረዳት', icon: 'hand-heart', screen: 'Support' },    
   { id: '11', title: 'የግቢ ጉባኤውን ታሪክ እና ደረጃ', icon: 'history', screen: 'History' }, 
@@ -294,6 +317,8 @@ function HomeScreen({ navigation, isDarkMode, setIsDarkMode }) {
       navigation.navigate('Feedback'); 
     } else if (screen === 'HaymanoteAbew') {
       navigation.navigate('HaymanoteAbew');
+    } else if (screen === 'MehareneAb') {
+      navigation.navigate('MehareneAb');
     } else if (screen === 'OrthodoxAnswers') {
       navigation.navigate('OrthodoxAnswers');
     } else if (screen === 'Books') {
@@ -406,11 +431,31 @@ export default function App() {
           <Stack.Screen name="Support" component={SupportScreen} options={{ title: 'ግቢ ጉባኤውን ለመረዳት' }} />
           <Stack.Screen name="Feedback" component={QuestionSupportScreen} options={{ title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?' }} />
           <Stack.Screen name="HaymanoteAbew" component={HaymanoteAbewScreen} options={{ title: 'ሃይማኖተ አበው' }} />
+          <Stack.Screen name="MehareneAb" component={MehareneAbScreen} options={{ title: 'መሐረነ አብ' }} />
           <Stack.Screen name="OrthodoxAnswers" component={OrthodoxAnswersScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantQuestions" component={ProtestantQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantAnswer1" component={ProtestantAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantAnswer2" component={ProtestantAnswer2Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
           <Stack.Screen name="ProtestantAnswer3" component={ProtestantAnswer3Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="ProtestantAnswer4" component={ProtestantAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer5" component={ProtestantAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer6" component={ProtestantAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer7" component={ProtestantAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer8" component={ProtestantAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer9" component={ProtestantAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer10" component={ProtestantAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer11" component={ProtestantAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer12" component={ProtestantAnswer12Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer13" component={ProtestantAnswer13Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer14" component={ProtestantAnswer14Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer15" component={ProtestantAnswer15Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer16" component={ProtestantAnswer16Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer17" component={ProtestantAnswer17Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer18" component={ProtestantAnswer18Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer19" component={ProtestantAnswer19Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer20" component={ProtestantAnswer20Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer21" component={ProtestantAnswer21Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ProtestantAnswer22" component={ProtestantAnswer22Screen} options={{ headerShown: false }} />
           <Stack.Screen name="Departments" component={DepartmentsScreen} options={{ title: 'የግቢ ጉባኤ ክፍላትና አገልግሎቶች' }} />
           <Stack.Screen name="Announcements" component={AnnouncementsScreen} options={{ title: 'ማስታወቂያዎች' }} />
 
