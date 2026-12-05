@@ -17,7 +17,7 @@ import { C, styles } from './answersTheme';
    `screen` missing  → shows the "coming soon" alert and a small tag     */
 const CATEGORIES = [
   { id: '1', title: 'ከፕሮቴስታንት ለሚነሱ ጥያቄዎች መልስ', icon: 'book-cross', screen: 'ProtestantQuestions' },
-  { id: '2', title: 'ከእስልምና ለሚነሱ ጥያቄዎች መልስ', icon: 'star-crescent' },
+  { id: '2', title: 'ከእስልምና ለሚነሱ ጥያቄዎች መልስ', icon: 'star-crescent', screen: 'IslamQuestions' },
   { id: '3', title: 'ከOnly Jesus (Oneness) ለሚነሱ ጥያቄዎች መልስ', icon: 'numeric-1-circle-outline' },
   { id: '4', title: 'ለኤቴኢስቶችና ለዓለማውያን ፍልስፍናዎች መልስ', icon: 'head-question-outline' },
   { id: '5', title: 'ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች', icon: 'help-circle-outline' },
