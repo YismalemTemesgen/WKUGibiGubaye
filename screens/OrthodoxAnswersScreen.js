@@ -18,7 +18,7 @@ import { C, styles } from './answersTheme';
 const CATEGORIES = [
   { id: '1', title: 'ከፕሮቴስታንት ለሚነሱ ጥያቄዎች መልስ', icon: 'book-cross', screen: 'ProtestantQuestions' },
   { id: '2', title: 'ከእስልምና ለሚነሱ ጥያቄዎች መልስ', icon: 'star-crescent', screen: 'IslamQuestions' },
-  { id: '3', title: 'ከOnly Jesus (Oneness) ለሚነሱ ጥያቄዎች መልስ', icon: 'numeric-1-circle-outline' },
+  { id: '3', title: 'ከOnly Jesus (Oneness) ለሚነሱ ጥያቄዎች መልስ', icon: 'numeric-1-circle-outline', screen: 'OnlyJesusQuestions' },
   { id: '4', title: 'ለኤቴኢስቶችና ለዓለማውያን ፍልስፍናዎች መልስ', icon: 'head-question-outline' },
   { id: '5', title: 'ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች', icon: 'help-circle-outline' },
   { id: '6', title: 'በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች', icon: 'triangle-outline' },

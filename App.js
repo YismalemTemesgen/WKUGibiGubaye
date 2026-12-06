@@ -16,6 +16,22 @@ import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
 import OrthodoxAnswersScreen from './screens/OrthodoxAnswersScreen'; 
 import ProtestantQuestionsScreen from './screens/ProtestantQuestionsScreen';
 import IslamQuestionsScreen from './screens/IslamQuestionsScreen';
+import OnlyJesusQuestionsScreen from './screens/OnlyJesusQuestionsScreen';
+import OnlyJesusAnswer1Screen from './screens/OnlyJesusAnswer1Screen';
+import OnlyJesusAnswer2Screen from './screens/OnlyJesusAnswer2Screen';
+import OnlyJesusAnswer3Screen from './screens/OnlyJesusAnswer3Screen';
+import OnlyJesusAnswer4Screen from './screens/OnlyJesusAnswer4Screen';
+import OnlyJesusAnswer5Screen from './screens/OnlyJesusAnswer5Screen';
+import OnlyJesusAnswer6Screen from './screens/OnlyJesusAnswer6Screen';
+import OnlyJesusAnswer7Screen from './screens/OnlyJesusAnswer7Screen';
+import OnlyJesusAnswer8Screen from './screens/OnlyJesusAnswer8Screen';
+import OnlyJesusAnswer9Screen from './screens/OnlyJesusAnswer9Screen';
+import OnlyJesusAnswer10Screen from './screens/OnlyJesusAnswer10Screen';
+import OnlyJesusAnswer11Screen from './screens/OnlyJesusAnswer11Screen';
+import OnlyJesusAnswer12Screen from './screens/OnlyJesusAnswer12Screen';
+import OnlyJesusAnswer13Screen from './screens/OnlyJesusAnswer13Screen';
+import OnlyJesusAnswer14Screen from './screens/OnlyJesusAnswer14Screen';
+import OnlyJesusAnswer15Screen from './screens/OnlyJesusAnswer15Screen';
 import IslamAnswer1Screen from './screens/IslamAnswer1Screen';
 import IslamAnswer2Screen from './screens/IslamAnswer2Screen';
 import IslamAnswer3Screen from './screens/IslamAnswer3Screen';
@@ -38,6 +54,33 @@ import IslamAnswer19Screen from './screens/IslamAnswer19Screen';
 import IslamAnswer20Screen from './screens/IslamAnswer20Screen';
 import IslamAnswer21Screen from './screens/IslamAnswer21Screen';
 import IslamAnswer22Screen from './screens/IslamAnswer22Screen';
+import IslamAnswer23Screen from './screens/IslamAnswer23Screen';
+import IslamAnswer24Screen from './screens/IslamAnswer24Screen';
+import IslamAnswer25Screen from './screens/IslamAnswer25Screen';
+import IslamAnswer26Screen from './screens/IslamAnswer26Screen';
+import IslamAnswer27Screen from './screens/IslamAnswer27Screen';
+import IslamAnswer28Screen from './screens/IslamAnswer28Screen';
+import IslamAnswer29Screen from './screens/IslamAnswer29Screen';
+import IslamAnswer30Screen from './screens/IslamAnswer30Screen';
+import IslamAnswer31Screen from './screens/IslamAnswer31Screen';
+import IslamAnswer32Screen from './screens/IslamAnswer32Screen';
+import IslamAnswer33Screen from './screens/IslamAnswer33Screen';
+import IslamAnswer34Screen from './screens/IslamAnswer34Screen';
+import IslamAnswer35Screen from './screens/IslamAnswer35Screen';
+import IslamAnswer36Screen from './screens/IslamAnswer36Screen';
+import IslamAnswer37Screen from './screens/IslamAnswer37Screen';
+import IslamAnswer38Screen from './screens/IslamAnswer38Screen';
+import IslamAnswer39Screen from './screens/IslamAnswer39Screen';
+import IslamAnswer40Screen from './screens/IslamAnswer40Screen';
+import IslamAnswer41Screen from './screens/IslamAnswer41Screen';
+import IslamAnswer42Screen from './screens/IslamAnswer42Screen';
+import IslamAnswer43Screen from './screens/IslamAnswer43Screen';
+import IslamAnswer44Screen from './screens/IslamAnswer44Screen';
+import IslamAnswer45Screen from './screens/IslamAnswer45Screen';
+import IslamAnswer46Screen from './screens/IslamAnswer46Screen';
+import IslamAnswer47Screen from './screens/IslamAnswer47Screen';
+import IslamAnswer48Screen from './screens/IslamAnswer48Screen';
+import IslamAnswer49Screen from './screens/IslamAnswer49Screen';
 import ProtestantAnswer1Screen from './screens/ProtestantAnswer1Screen';
 import ProtestantAnswer2Screen from './screens/ProtestantAnswer2Screen.js';
 import ProtestantAnswer3Screen from './screens/ProtestantAnswer3Screen';
@@ -81,11 +124,11 @@ import ProtestantAnswer40Screen from './screens/ProtestantAnswer40Screen';
 import ProtestantAnswer41Screen from './screens/ProtestantAnswer41Screen';
 import ProtestantAnswer42Screen from './screens/ProtestantAnswer42Screen';
 import ProtestantAnswer43Screen from './screens/ProtestantAnswer43Screen';
-import AlmesmayaScreen from './screens/AlmesmayaScreen'; 
-import AmeHawaryatScreen from './screens/AmeHawaryatScreen'; 
-import HereneosScreen from './screens/HereneosScreen'; 
-import AtifosScreen from './screens/AtifosScreen';
 import SettingsModal from './components/SettingsModal';
+import AlmesmayaScreen from './screens/AlmesmayaScreen';
+import AmeHawaryatScreen from './screens/AmeHawaryatScreen';
+import HereneosScreen from './screens/HereneosScreen';
+import AtifosScreen from './screens/AtifosScreen';
 import ArkyaosScreen from './screens/ArkyaosScreen';
 import DiyonasayosScreen from './screens/DiyonasayosScreen';
 import IgnatyosScreen from './screens/IgnatyosScreen';
@@ -479,6 +522,22 @@ export default function App() {
           <Stack.Screen name="OrthodoxAnswers" component={OrthodoxAnswersScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantQuestions" component={ProtestantQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="IslamQuestions" component={IslamQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="OnlyJesusQuestions" component={OnlyJesusQuestionsScreen} options={listHeader('ከOnly Jesus (Oneness) ለሚነሱ ጥያቄዎች መልስ')} />
+          <Stack.Screen name="OnlyJesusAnswer1" component={OnlyJesusAnswer1Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer2" component={OnlyJesusAnswer2Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer3" component={OnlyJesusAnswer3Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer4" component={OnlyJesusAnswer4Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer5" component={OnlyJesusAnswer5Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer6" component={OnlyJesusAnswer6Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer7" component={OnlyJesusAnswer7Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer8" component={OnlyJesusAnswer8Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer9" component={OnlyJesusAnswer9Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer10" component={OnlyJesusAnswer10Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer11" component={OnlyJesusAnswer11Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer12" component={OnlyJesusAnswer12Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer13" component={OnlyJesusAnswer13Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer14" component={OnlyJesusAnswer14Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
+          <Stack.Screen name="OnlyJesusAnswer15" component={OnlyJesusAnswer15Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
           <Stack.Screen name="IslamAnswer1" component={IslamAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="IslamAnswer2" component={IslamAnswer2Screen} options={{ headerShown: false }} />
           <Stack.Screen name="IslamAnswer3" component={IslamAnswer3Screen} options={{ headerShown: false }} />
@@ -501,6 +560,33 @@ export default function App() {
           <Stack.Screen name="IslamAnswer20" component={IslamAnswer20Screen} options={{ headerShown: false }} />
           <Stack.Screen name="IslamAnswer21" component={IslamAnswer21Screen} options={{ headerShown: false }} />
           <Stack.Screen name="IslamAnswer22" component={IslamAnswer22Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer23" component={IslamAnswer23Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer24" component={IslamAnswer24Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer25" component={IslamAnswer25Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer26" component={IslamAnswer26Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer27" component={IslamAnswer27Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer28" component={IslamAnswer28Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer29" component={IslamAnswer29Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer30" component={IslamAnswer30Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer31" component={IslamAnswer31Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer32" component={IslamAnswer32Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer33" component={IslamAnswer33Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer34" component={IslamAnswer34Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer35" component={IslamAnswer35Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer36" component={IslamAnswer36Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer37" component={IslamAnswer37Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer38" component={IslamAnswer38Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer39" component={IslamAnswer39Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer40" component={IslamAnswer40Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer41" component={IslamAnswer41Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer42" component={IslamAnswer42Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer43" component={IslamAnswer43Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer44" component={IslamAnswer44Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer45" component={IslamAnswer45Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer46" component={IslamAnswer46Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer47" component={IslamAnswer47Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer48" component={IslamAnswer48Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="IslamAnswer49" component={IslamAnswer49Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantAnswer1" component={ProtestantAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantAnswer2" component={ProtestantAnswer2Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
           <Stack.Screen name="ProtestantAnswer3" component={ProtestantAnswer3Screen} options={listHeader('ኦርቶዶክሳዊ መልሶች')} />
