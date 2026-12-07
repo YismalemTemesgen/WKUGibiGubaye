@@ -1,25 +1,16 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Text,
   View,
   FlatList,
   Pressable,
   Alert,
-  StyleSheet,
+  TextInput,
   StatusBar,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-
-/* ───────────────────────── Colors ───────────────────────── */
-const COLORS = {
-  bg: '#F7F9FA',
-  card: '#FFFFFF',
-  ink: '#1B2430',
-  gold: '#F5A623',
-  goldSoft: '#FFF3E0',
-  goldLine: '#E8C77A',
-  teal: '#0F7B7B',
-};
+import { C, styles } from './answersTheme';
 
 /* ───────────────────────── Data ─────────────────────────
    `screen` = name of the answer screen (OnlyJesusAnswer1, OnlyJesusAnswer2 ...).
@@ -47,50 +38,122 @@ const QUESTIONS = [
   screen: `OnlyJesusAnswer${i + 1}`,
 }));
 
-/* ───────────────────────── Hero icon ───────────────────────── */
-function HeroIcon() {
+/* ───────────────────────── Decorative motif ───────────────────────── */
+function LatticeMotif() {
+  const sizes = [170, 128, 88, 50];
   return (
-    <View style={styles.heroRow}>
-      <View style={styles.heroLine}>
-        <Text style={styles.heroSpark}>✥</Text>
+    <View pointerEvents="none" style={styles.motif}>
+      {sizes.map((s, i) => (
+        <View
+          key={s}
+          style={[
+            styles.diamond,
+            {
+              width: s,
+              height: s,
+              borderColor: C.gold,
+              opacity: 0.2 + i * 0.1,
+              borderWidth: i === sizes.length - 1 ? 1.5 : 1,
+            },
+          ]}
+        />
+      ))}
+      <Text style={styles.motifCross}>✥</Text>
+    </View>
+  );
+}
+
+/* ───────────────────────── Hero header ───────────────────────── */
+function Hero({ onBack, count }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[styles.hero, { paddingTop: insets.top + 10 }]}>
+      <LatticeMotif />
+
+      <Pressable
+        onPress={onBack}
+        hitSlop={10}
+        style={({ pressed }) => [styles.backBtn, pressed && { opacity: 0.6 }]}
+        accessibilityRole="button"
+        accessibilityLabel="ተመለስ"
+      >
+        <MaterialCommunityIcons name="arrow-left" size={22} color={C.ink} />
+      </Pressable>
+
+      <View style={styles.pill}>
+        <MaterialCommunityIcons name="shield-cross-outline" size={13} color={C.burgundy} />
+        <Text style={styles.pillText}>ዕቅበተ እምነት</Text>
       </View>
-      <View style={styles.heroCircle}>
-        <MaterialCommunityIcons name="book-open-page-variant" size={38} color={COLORS.teal} />
-        <Text style={styles.heroCross}>✝</Text>
-      </View>
-      <View style={styles.heroLine}>
-        <Text style={styles.heroSpark}>✥</Text>
+
+      <Text style={styles.heroTitle}>ከOnly Jesus (Oneness) ለሚነሱ{'\n'}ጥያቄዎች መልስ</Text>
+      <Text style={styles.heroSub}>
+        ለእያንዳንዱ ጥያቄ ከመጽሐፍ ቅዱስና ከቤተ ክርስቲያን ትምህርት የተሰጠ ምላሽ
+      </Text>
+
+      <View style={styles.statRow}>
+        <View style={styles.statDot} />
+        <Text style={styles.statText}>{count} ጥያቄዎች</Text>
       </View>
     </View>
   );
 }
 
+/* ───────────────────────── Search ───────────────────────── */
+function SearchBar({ value, onChange }) {
+  return (
+    <View style={styles.searchWrap}>
+      <MaterialCommunityIcons name="magnify" size={22} color={C.burgundy} />
+      <TextInput
+        style={styles.searchInput}
+        placeholder="ጥያቄ ፈልግ..."
+        placeholderTextColor={C.muted}
+        value={value}
+        onChangeText={onChange}
+        returnKeyType="search"
+      />
+      {value !== '' && (
+        <Pressable onPress={() => onChange('')} hitSlop={10}>
+          <MaterialCommunityIcons name="close-circle" size={18} color={C.muted} />
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
 /* ───────────────────────── Question card ───────────────────────── */
-function QuestionCard({ title, onPress }) {
+function QuestionCard({ n, title, onPress }) {
   return (
     <Pressable
       onPress={onPress}
-      android_ripple={{ color: COLORS.goldSoft }}
+      android_ripple={{ color: C.goldSoft }}
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
       accessibilityRole="button"
       accessibilityLabel={title}
     >
-      <View style={styles.goldBar} />
-
-      <View style={styles.iconCircle}>
-        <MaterialCommunityIcons name="book-open-page-variant" size={26} color={COLORS.teal} />
-        <Text style={styles.iconCross}>✝</Text>
+      <View style={styles.badgeSlot}>
+        <View style={styles.badge}>
+          <Text style={styles.badgeText}>{String(n).padStart(2, '0')}</Text>
+        </View>
       </View>
 
       <Text style={styles.questionText}>{title}</Text>
 
-      <MaterialCommunityIcons name="chevron-right" size={26} color={COLORS.gold} />
+      <View style={styles.arrow}>
+        <MaterialCommunityIcons name="arrow-right" size={16} color={C.burgundy} />
+      </View>
     </Pressable>
   );
 }
 
 /* ───────────────────────── Screen ───────────────────────── */
 export default function OnlyJesusQuestionsScreen({ navigation }) {
+  const [query, setQuery] = useState('');
+
+  const data = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? QUESTIONS.filter((it) => it.title.toLowerCase().includes(q)) : QUESTIONS;
+  }, [query]);
+
   const openAnswer = (item) => {
     const registered = navigation.getState()?.routeNames || [];
     if (registered.includes(item.screen)) {
@@ -102,116 +165,32 @@ export default function OnlyJesusQuestionsScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.bg} />
+      <StatusBar barStyle="dark-content" backgroundColor={C.hero} />
       <FlatList
-        data={QUESTIONS}
+        data={data}
         keyExtractor={(it) => it.screen}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.listContent}
-        ListHeaderComponent={<HeroIcon />}
+        ListHeaderComponent={
+          <View style={{ marginBottom: 6 }}>
+            <Hero onBack={() => navigation.goBack()} count={QUESTIONS.length} />
+            <SearchBar value={query} onChange={setQuery} />
+            {query !== '' && (
+              <Text style={styles.resultCount}>{data.length} ውጤት</Text>
+            )}
+          </View>
+        }
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <MaterialCommunityIcons name="text-search" size={40} color={C.gold} />
+            <Text style={styles.emptyText}>ምንም ውጤት አልተገኘም</Text>
+          </View>
+        }
         renderItem={({ item }) => (
-          <QuestionCard title={item.title} onPress={() => openAnswer(item)} />
+          <QuestionCard n={item.n} title={item.title} onPress={() => openAnswer(item)} />
         )}
       />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.bg },
-  listContent: { paddingHorizontal: 14, paddingBottom: 30 },
-
-  /* hero */
-  heroRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 14,
-    marginBottom: 22,
-  },
-  heroLine: {
-    flex: 1,
-    height: 1.5,
-    backgroundColor: COLORS.goldLine,
-    marginHorizontal: 10,
-    justifyContent: 'center',
-  },
-  heroSpark: {
-    position: 'absolute',
-    color: COLORS.gold,
-    fontSize: 14,
-    backgroundColor: COLORS.bg,
-    paddingHorizontal: 2,
-  },
-  heroCircle: {
-    width: 84,
-    height: 84,
-    borderRadius: 42,
-    backgroundColor: '#FFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 6,
-  },
-  heroCross: {
-    position: 'absolute',
-    top: 8,
-    color: COLORS.gold,
-    fontSize: 14,
-  },
-
-  /* card */
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.card,
-    borderRadius: 22,
-    paddingVertical: 18,
-    paddingRight: 12,
-    paddingLeft: 18,
-    marginBottom: 14,
-    overflow: 'hidden',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-  },
-  cardPressed: { opacity: 0.85 },
-  goldBar: {
-    position: 'absolute',
-    left: 6,
-    top: 12,
-    bottom: 12,
-    width: 5,
-    borderRadius: 3,
-    backgroundColor: COLORS.gold,
-  },
-  iconCircle: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
-    backgroundColor: COLORS.goldSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 6,
-    marginRight: 14,
-  },
-  iconCross: {
-    position: 'absolute',
-    top: 8,
-    color: COLORS.gold,
-    fontSize: 10,
-  },
-  questionText: {
-    flex: 1,
-    fontSize: 17,
-    lineHeight: 28,
-    fontWeight: '700',
-    color: COLORS.ink,
-    marginRight: 6,
-  },
-});
