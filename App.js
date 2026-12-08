@@ -20,6 +20,10 @@ import OnlyJesusQuestionsScreen from './screens/OnlyJesusQuestionsScreen';
 import AtheistQuestionsScreen from './screens/AtheistQuestionsScreen';
 import GeneralFaithQuestionsScreen from './screens/GeneralFaithQuestionsScreen';
 import GeneralFaithAnswer1Screen from './screens/GeneralFaithAnswer1Screen';
+import GeneralFaithAnswer2Screen from './screens/GeneralFaithAnswer2Screen';
+import GeneralFaithAnswer3Screen from './screens/GeneralFaithAnswer3Screen';
+import GeneralFaithAnswer4Screen from './screens/GeneralFaithAnswer4Screen';
+import GeneralFaithAnswer5Screen from './screens/GeneralFaithAnswer5Screen';
 import AtheistAnswer1Screen from './screens/AtheistAnswer1Screen';
 import AtheistAnswer2Screen from './screens/AtheistAnswer2Screen';
 import AtheistAnswer3Screen from './screens/AtheistAnswer3Screen';
@@ -537,6 +541,10 @@ export default function App() {
           {/* ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች (NEW) */}
           <Stack.Screen name="GeneralFaithQuestions" component={GeneralFaithQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="GeneralFaithAnswer1" component={GeneralFaithAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer2" component={GeneralFaithAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer3" component={GeneralFaithAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer4" component={GeneralFaithAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer5" component={GeneralFaithAnswer5Screen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistAnswer1" component={AtheistAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistAnswer2" component={AtheistAnswer2Screen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistAnswer3" component={AtheistAnswer3Screen} options={{ headerShown: false }} />
