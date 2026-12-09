@@ -21,7 +21,7 @@ const CATEGORIES = [
   { id: '3', title: 'ከOnly Jesus (Oneness) ለሚነሱ ጥያቄዎች መልስ', icon: 'numeric-1-circle-outline', screen: 'OnlyJesusQuestions' },
   { id: '4', title: 'ለኤቴኢስቶችና ለዓለማውያን ፍልስፍናዎች መልስ', icon: 'head-question-outline', screen: 'AtheistQuestions' },
   { id: '5', title: 'ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች', icon: 'help-circle-outline', screen: 'GeneralFaithQuestions' },
-  { id: '6', title: 'በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች', icon: 'triangle-outline' },
+  { id: '6', title: 'በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች', icon: 'triangle-outline', screen: 'TrinityQuestions' },
   { id: '7', title: 'በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች', icon: 'cross-outline' },
   { id: '8', title: 'በነገረ ድኅነት (ስለ መዳን) የሚነሱ ጥያቄዎች', icon: 'shield-check-outline' },
   { id: '9', title: 'በወላዲተ አምላክ ማርያም ላይ የሚነሱ ጥያቄዎች', icon: 'flower-outline' },

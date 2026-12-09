@@ -19,11 +19,33 @@ import IslamQuestionsScreen from './screens/IslamQuestionsScreen';
 import OnlyJesusQuestionsScreen from './screens/OnlyJesusQuestionsScreen';
 import AtheistQuestionsScreen from './screens/AtheistQuestionsScreen';
 import GeneralFaithQuestionsScreen from './screens/GeneralFaithQuestionsScreen';
+import TrinityQuestionsScreen from './screens/TrinityQuestionsScreen';
+import TrinityAnswer1Screen from './screens/TrinityAnswer1Screen';
+import TrinityAnswer2Screen from './screens/TrinityAnswer2Screen';
+import TrinityAnswer3Screen from './screens/TrinityAnswer3Screen';
+import TrinityAnswer4Screen from './screens/TrinityAnswer4Screen';
+import TrinityAnswer5Screen from './screens/TrinityAnswer5Screen';
+import TrinityAnswer6Screen from './screens/TrinityAnswer6Screen';
+import TrinityAnswer7Screen from './screens/TrinityAnswer7Screen';
+import TrinityAnswer8Screen from './screens/TrinityAnswer8Screen';
+import TrinityAnswer9Screen from './screens/TrinityAnswer9Screen';
 import GeneralFaithAnswer1Screen from './screens/GeneralFaithAnswer1Screen';
 import GeneralFaithAnswer2Screen from './screens/GeneralFaithAnswer2Screen';
 import GeneralFaithAnswer3Screen from './screens/GeneralFaithAnswer3Screen';
 import GeneralFaithAnswer4Screen from './screens/GeneralFaithAnswer4Screen';
 import GeneralFaithAnswer5Screen from './screens/GeneralFaithAnswer5Screen';
+import GeneralFaithAnswer6Screen from './screens/GeneralFaithAnswer6Screen';
+import GeneralFaithAnswer7Screen from './screens/GeneralFaithAnswer7Screen';
+import GeneralFaithAnswer8Screen from './screens/GeneralFaithAnswer8Screen';
+import GeneralFaithAnswer9Screen from './screens/GeneralFaithAnswer9Screen';
+import GeneralFaithAnswer10Screen from './screens/GeneralFaithAnswer10Screen';
+import GeneralFaithAnswer11Screen from './screens/GeneralFaithAnswer11Screen';
+import GeneralFaithAnswer12Screen from './screens/GeneralFaithAnswer12Screen';
+import GeneralFaithAnswer13Screen from './screens/GeneralFaithAnswer13Screen';
+import GeneralFaithAnswer14Screen from './screens/GeneralFaithAnswer14Screen';
+import GeneralFaithAnswer15Screen from './screens/GeneralFaithAnswer15Screen';
+import GeneralFaithAnswer16Screen from './screens/GeneralFaithAnswer16Screen';
+import GeneralFaithAnswer17Screen from './screens/GeneralFaithAnswer17Screen';
 import AtheistAnswer1Screen from './screens/AtheistAnswer1Screen';
 import AtheistAnswer2Screen from './screens/AtheistAnswer2Screen';
 import AtheistAnswer3Screen from './screens/AtheistAnswer3Screen';
@@ -538,13 +560,38 @@ export default function App() {
           <Stack.Screen name="OnlyJesusQuestions" component={OnlyJesusQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistQuestions" component={AtheistQuestionsScreen} options={{ headerShown: false }} />
 
-          {/* ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች (NEW) */}
+          {/* በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች
+              (TrinityAnswer1..14 screens are registered here as you create them: 1-9 done) */}
+          <Stack.Screen name="TrinityQuestions" component={TrinityQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer1" component={TrinityAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer2" component={TrinityAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer3" component={TrinityAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer4" component={TrinityAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer5" component={TrinityAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer6" component={TrinityAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer7" component={TrinityAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer8" component={TrinityAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer9" component={TrinityAnswer9Screen} options={{ headerShown: false }} />
+
+          {/* ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች */}
           <Stack.Screen name="GeneralFaithQuestions" component={GeneralFaithQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="GeneralFaithAnswer1" component={GeneralFaithAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GeneralFaithAnswer2" component={GeneralFaithAnswer2Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GeneralFaithAnswer3" component={GeneralFaithAnswer3Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GeneralFaithAnswer4" component={GeneralFaithAnswer4Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GeneralFaithAnswer5" component={GeneralFaithAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer6" component={GeneralFaithAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer7" component={GeneralFaithAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer8" component={GeneralFaithAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer9" component={GeneralFaithAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer10" component={GeneralFaithAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer11" component={GeneralFaithAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer12" component={GeneralFaithAnswer12Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer13" component={GeneralFaithAnswer13Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer14" component={GeneralFaithAnswer14Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer15" component={GeneralFaithAnswer15Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer16" component={GeneralFaithAnswer16Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GeneralFaithAnswer17" component={GeneralFaithAnswer17Screen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistAnswer1" component={AtheistAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistAnswer2" component={AtheistAnswer2Screen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistAnswer3" component={AtheistAnswer3Screen} options={{ headerShown: false }} />
@@ -756,7 +803,6 @@ export default function App() {
           <Stack.Screen name="TheologyList" component={TheologyListScreen} options={listHeader('ነገረ መለኮት')} />
           <Stack.Screen name="ChristologyList" component={ChristologyListScreen} options={listHeader('ነገረ ክርስቶስ')} />
           <Stack.Screen name="SalvationList" component={SalvationListScreen} options={listHeader('ኦርቶዶክሳዊ የድኅነት ትምህርት')} />
-
           <Stack.Screen name="ReligionNature" component={ReligionNatureScreen} options={{ title: 'የሃይማኖት ምንነትና አስፈላጊነት' }} />
           <Stack.Screen name="FaithAndReligion" component={FaithAndReligionScreen} options={{ title: 'እምነት እና ሃይማኖት' }} />
           <Stack.Screen name="HowFaithReligion" component={HowFaithReligionScreen} options={{ title: 'አንዲት እምነት / ሃይማኖት' }} />
@@ -769,7 +815,6 @@ export default function App() {
           <Stack.Screen name="BahriyEgziabiher" component={BahriyEgziabiherScreen} options={{ title: 'ባሕርየ እግዚአብሔር' }} />
           <Stack.Screen name="HolyTrinity" component={HolyTrinityScreen} options={{ title: 'ምሥጢረ ሥላሴ' }} />
           <Stack.Screen name="HolySpiritGlory" component={HolySpiritGloryScreen} options={{ title: 'የመንፈስ ቅዱስ መለኮታዊ ክብር' }} />
-
           <Stack.Screen name="Christology" component={ChristologyScreen} options={{ title: 'የነገረ ክርስቶስ መግቢያ' }} />
           <Stack.Screen name="Miaphysitism" component={MiaphysitismScreen} options={{ title: 'ነገረ ተዋሕዶ' }} />
           <Stack.Screen name="OneIncarnateNature" component={OneIncarnateNatureScreen} options={{ title: 'አንድ ባሕርይ' }} />
@@ -787,7 +832,6 @@ export default function App() {
           <Stack.Screen name="Heb57" component={Heb57Screen} options={{ title: 'ጸሎትንና ምልጃን አቀረበ' }} />
           <Stack.Screen name="Heb924" component={Heb924Screen} options={{ title: 'ስለ እኛ አሁን ይታይ ዘንድ' }} />
           <Stack.Screen name="AcceptChrist" component={AcceptChristScreen} options={{ title: 'ክርስቶስን አዳኝ አድርገው ተቀብለውታል?' }} />
-
 
           {/* የድኅነት ትምህርት ስክሪኖች (Stack.Screens) */}
           <Stack.Screen name="FallAndNature" component={FallAndNatureScreen} options={{ title: 'የሰውን ልጅ ውድቀትና የባሕርይ መታደስ' }} />
@@ -812,7 +856,6 @@ export default function App() {
           <Stack.Screen name="SacramentRepentance" component={SacramentRepentanceScreen} options={listHeader('ምሥጢረ ንስሐ')} />
           <Stack.Screen name="SacramentUnction" component={SacramentUnctionScreen} options={listHeader('ምሥጢረ ቀንዲል')} />
 
-
           {/* ክብረ ቅድስት ድንግል ማርያም */}
           <Stack.Screen name="MaryList" component={MaryListScreen} options={listHeader('ክብረ ቅድስት ድንግል ማርያም')} />
           <Stack.Screen name="MaryPurity" component={MaryPurityScreen} options={{ title: 'የእመቤታችን ንጽሕናዋና ቅድስናዋ' }} />
@@ -830,7 +873,6 @@ export default function App() {
           <Stack.Screen name="WhyKidaneMihret" component={WhyKidaneMihretScreen} options={listHeader('ለምን ኪዳነ ምህረት ትባላለች?')} />
           <Stack.Screen name="WomanOfRevelation" component={WomanOfRevelationScreen} options={listHeader('ሴቲቱ ማን ናት?[ራእይ 12፥1]')} />
 
-
           {/* ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት */}
           <Stack.Screen name="SaintsList" component={SaintsListScreen} options={listHeader('ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት')} />
           <Stack.Screen name="SaintsWhyLearn" component={SaintsWhyLearnScreen} options={listHeader('ነገረ ቅዱሳን: ለምን ስለቅዱስን እንማራለን?')} />
@@ -841,14 +883,12 @@ export default function App() {
           <Stack.Screen name="SaintsIntercessionInSoul" component={SaintsIntercessionInSoulScreen} options={listHeader('አማላጅነታቸው በአጸደ ነፍስ')} />
           <Stack.Screen name="LivingDogBetterThanDeadLion" component={LivingDogBetterThanDeadLionScreen} options={listHeader('ያልሞተ ውሻ ከሞተ አንበሳ ይሻላል[መክ 9:4]')} />
 
-
           {/* ክብረ መላእክተ ቅዱሳን */}
           <Stack.Screen name="AngelsList" component={AngelsListScreen} options={listHeader('ክብረ መላእክተ ቅዱሳን')} />
           <Stack.Screen name="AngelsDoctrine" component={AngelsDoctrineScreen} options={listHeader('ነገረ መላእክት')} />
           <Stack.Screen name="AngelsIntercession" component={AngelsIntercessionScreen} options={listHeader('የቅዱሳን መላእክት አማላጅነት')} />
           <Stack.Screen name="BowingToAngels" component={BowingToAngelsScreen} options={listHeader('ስግደት ለቅዱሳን መላእክት')} />
           <Stack.Screen name="Rev1910" component={Rev1910Screen} options={listHeader('አትስገድልኝ [ራእ 19÷10]')} />
-
 
           {/* ቤተ ክርስቲያን እና ዓለምአቀፍ ጉባኤያት */}
           <Stack.Screen name="ChurchCouncilsList" component={ChurchCouncilsListScreen} options={listHeader('ቤተ ክርስቲያን እና ጉባኤያት')} />
@@ -861,7 +901,6 @@ export default function App() {
           <Stack.Screen name="CouncilEphesus" component={CouncilEphesusScreen} options={{ title: 'ጉባኤ ኤፌሶን' }} />
           <Stack.Screen name="CouncilChalcedon" component={CouncilChalcedonScreen} options={{ title: 'ጉባኤ ኬልቄዶንና የአባቶች ተጋድሎ' }} />
           <Stack.Screen name="TrueChurchVoice" component={TrueChurchVoiceScreen} options={{ title: 'እውነተኛው የቤተ ክርስቲያን ድምፅ የትኛው ነው?' }} />
-
 
           {/* ሥርዓተ ቤተ ክርስቲያን */}
           <Stack.Screen name="ChurchOrderList" component={ChurchOrderListScreen} options={listHeader('ሥርዓተ ቤተ ክርስቲያን')} />
@@ -879,13 +918,11 @@ export default function App() {
           <Stack.Screen name="OrderIncense" component={OrderIncenseScreen} options={listHeader('ዕጣን መንፈሳዊ አገልግሎት')} />
           <Stack.Screen name="OrderLamps" component={OrderLampsScreen} options={listHeader('መብራት (ጧፍ፣ ሻማ)')} />
 
-
           {/* ታቦት በሐዲስ ኪዳን */}
           <Stack.Screen name="TabotList" component={TabotListScreen} options={listHeader('ታቦት በሐዲስ ኪዳን')} />
           <Stack.Screen name="TabotInNewTestament" component={TabotInNewTestamentScreen} options={listHeader('ታቦት በሐዲስ ኪዳን?')} />
           <Stack.Screen name="TabotOrigin" component={TabotOriginScreen} options={listHeader('እነዚህ ሁሉ ታቦቶች ከየት መጡ?')} />
           <Stack.Screen name="TabotSaintsNames" component={TabotSaintsNamesScreen} options={listHeader('ታቦቱ በቤተ ክርስትያን(በቅዱሳን ስም ይሰየማል?)')} />
-
 
           {/* መጽሐፍ ቅዱስና ቀኖና */}
           <Stack.Screen name="BibleCanonList" component={BibleCanonListScreen} options={listHeader('መጽሐፍ ቅዱስና ቀኖና')} />
@@ -894,7 +931,6 @@ export default function App() {
           <Stack.Screen name="OldTestamentBooks" component={OldTestamentBooksScreen} options={{ title: 'የብሉይ ኪዳን መጽሐፍት ዝርዝር ጥናት' }} />
           <Stack.Screen name="NewTestamentBooks" component={NewTestamentBooksScreen} options={{ title: 'የሐዲስ ኪዳን መጽሐፍት ዝርዝር ጥናት' }} />
           <Stack.Screen name="OrthodoxBibleUnderstanding" component={OrthodoxBibleUnderstandingScreen} options={{ title: 'ኦርቶዶክሳዊ የመጽሐፍ ቅዱስ አረዳድ' }} />
-
 
           {/* አዋልድ መጽሐፍት፣ ትውፊት */}
           <Stack.Screen name="ApocryphaList" component={ApocryphaListScreen} options={listHeader('አዋልድ መጽሐፍት፣ ትውፊት')} />
@@ -905,7 +941,6 @@ export default function App() {
           <Stack.Screen name="Gedlat" component={GedlatScreen} options={listHeader('ገድላት')} />
           <Stack.Screen name="Dersanat" component={DersanatScreen} options={listHeader('ድርሳናት')} />
           <Stack.Screen name="Senkesar" component={SenkesarScreen} options={listHeader('ስንክሳር')} />
-
 
           {/* ክብረ ቅዱስ መስቀል */}
           <Stack.Screen name="HolyCrossList" component={HolyCrossListScreen} options={listHeader('ክብረ ቅዱስ መስቀል')} />
