@@ -29,6 +29,11 @@ import TrinityAnswer6Screen from './screens/TrinityAnswer6Screen';
 import TrinityAnswer7Screen from './screens/TrinityAnswer7Screen';
 import TrinityAnswer8Screen from './screens/TrinityAnswer8Screen';
 import TrinityAnswer9Screen from './screens/TrinityAnswer9Screen';
+import TrinityAnswer10Screen from './screens/TrinityAnswer10Screen';
+import TrinityAnswer11Screen from './screens/TrinityAnswer11Screen';
+import TrinityAnswer12Screen from './screens/TrinityAnswer12Screen';
+import TrinityAnswer13Screen from './screens/TrinityAnswer13Screen';
+import TrinityAnswer14Screen from './screens/TrinityAnswer14Screen';
 import GeneralFaithAnswer1Screen from './screens/GeneralFaithAnswer1Screen';
 import GeneralFaithAnswer2Screen from './screens/GeneralFaithAnswer2Screen';
 import GeneralFaithAnswer3Screen from './screens/GeneralFaithAnswer3Screen';
@@ -365,6 +370,36 @@ import BlessingWithCrossScreen from './screens/BlessingWithCrossScreen';
 import MaatebScreen from './screens/MaatebScreen';
 import CrossKillerOfFatherScreen from './screens/CrossKillerOfFatherScreen';
 
+import ChristologyQuestionsScreen from './screens/ChristologyQuestionsScreen';
+import ChristologyAnswer1Screen from './screens/ChristologyAnswer1Screen';
+import ChristologyAnswer2Screen from './screens/ChristologyAnswer2Screen';
+import ChristologyAnswer3Screen from './screens/ChristologyAnswer3Screen';
+import ChristologyAnswer4Screen from './screens/ChristologyAnswer4Screen';
+import ChristologyAnswer5Screen from './screens/ChristologyAnswer5Screen';
+import ChristologyAnswer6Screen from './screens/ChristologyAnswer6Screen';
+import ChristologyAnswer7Screen from './screens/ChristologyAnswer7Screen';
+import ChristologyAnswer8Screen from './screens/ChristologyAnswer8Screen';
+import ChristologyAnswer9Screen from './screens/ChristologyAnswer9Screen';
+import ChristologyAnswer10Screen from './screens/ChristologyAnswer10Screen';
+import ChristologyAnswer11Screen from './screens/ChristologyAnswer11Screen';
+import ChristologyAnswer12Screen from './screens/ChristologyAnswer12Screen';
+import ChristologyAnswer13Screen from './screens/ChristologyAnswer13Screen';
+import ChristologyAnswer14Screen from './screens/ChristologyAnswer14Screen';
+import ChristologyAnswer15Screen from './screens/ChristologyAnswer15Screen';
+import ChristologyAnswer16Screen from './screens/ChristologyAnswer16Screen';
+import ChristologyAnswer17Screen from './screens/ChristologyAnswer17Screen';
+import ChristologyAnswer18Screen from './screens/ChristologyAnswer18Screen';
+import ChristologyAnswer19Screen from './screens/ChristologyAnswer19Screen';
+import ChristologyAnswer20Screen from './screens/ChristologyAnswer20Screen';
+
+import SalvationQuestionsScreen from './screens/SalvationQuestionsScreen';
+import SalvationAnswer1Screen from './screens/SalvationAnswer1Screen';
+import SalvationAnswer2Screen from './screens/SalvationAnswer2Screen';
+import SalvationAnswer3Screen from './screens/SalvationAnswer3Screen';
+import SalvationAnswer4Screen from './screens/SalvationAnswer4Screen';
+import SalvationAnswer5Screen from './screens/SalvationAnswer5Screen';
+import SalvationAnswer6Screen from './screens/SalvationAnswer6Screen';
+import SalvationAnswer7Screen from './screens/SalvationAnswer7Screen';
 import {
   BasicTeachingsScreen,
   ReligionListScreen,
@@ -560,8 +595,7 @@ export default function App() {
           <Stack.Screen name="OnlyJesusQuestions" component={OnlyJesusQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistQuestions" component={AtheistQuestionsScreen} options={{ headerShown: false }} />
 
-          {/* በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች
-              (TrinityAnswer1..14 screens are registered here as you create them: 1-9 done) */}
+          {/* በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="TrinityQuestions" component={TrinityQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="TrinityAnswer1" component={TrinityAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="TrinityAnswer2" component={TrinityAnswer2Screen} options={{ headerShown: false }} />
@@ -572,6 +606,35 @@ export default function App() {
           <Stack.Screen name="TrinityAnswer7" component={TrinityAnswer7Screen} options={{ headerShown: false }} />
           <Stack.Screen name="TrinityAnswer8" component={TrinityAnswer8Screen} options={{ headerShown: false }} />
           <Stack.Screen name="TrinityAnswer9" component={TrinityAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer10" component={TrinityAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer11" component={TrinityAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer12" component={TrinityAnswer12Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer13" component={TrinityAnswer13Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="TrinityAnswer14" component={TrinityAnswer14Screen} options={{ headerShown: false }} />
+
+          {/* በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች
+              (ChristologyAnswer{n} screens are registered here as you create them: 1-14) */}
+          <Stack.Screen name="ChristologyQuestions" component={ChristologyQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer1" component={ChristologyAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer2" component={ChristologyAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer3" component={ChristologyAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer4" component={ChristologyAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer5" component={ChristologyAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer6" component={ChristologyAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer7" component={ChristologyAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer8" component={ChristologyAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer9" component={ChristologyAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer10" component={ChristologyAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer11" component={ChristologyAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer12" component={ChristologyAnswer12Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer13" component={ChristologyAnswer13Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer14" component={ChristologyAnswer14Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer15" component={ChristologyAnswer15Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer16" component={ChristologyAnswer16Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer17" component={ChristologyAnswer17Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer18" component={ChristologyAnswer18Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer19" component={ChristologyAnswer19Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChristologyAnswer20" component={ChristologyAnswer20Screen} options={{ headerShown: false }} />
 
           {/* ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች */}
           <Stack.Screen name="GeneralFaithQuestions" component={GeneralFaithQuestionsScreen} options={{ headerShown: false }} />
@@ -821,14 +884,15 @@ export default function App() {
           <Stack.Screen name="WhoIsJesus" component={WhoIsJesusScreen} options={{ title: 'ኢየሱስ ክርስቶስ ማን ነው?' }} />
           <Stack.Screen name="ChristReconciliation" component={ChristReconciliationScreen} options={{ title: 'የክርስቶስ የማስታረቅ አገልግሎት' }} />
           <Stack.Screen name="John2017" component={John2017Screen} options={{ title: 'ወደ አምላኬና ወደ አምላካችሁ' }} />
-          <Stack.Screen name="John1427" component={John1427Screen} options={{ title: 'ከእኔ አብ ይበልጣል' }} />
+          <Stack.Screen name="John1427" component={ChristologyAnswer12Screen} options={{ headerShown: false }} />
           <Stack.Screen name="Matt2746" component={Matt2746Screen} options={{ title: 'አምላኬ አምላኬ ለምን ተውኸኝ' }} />
           <Stack.Screen name="Eph13" component={Eph13Screen} options={{ title: 'የኢየሱስ ክርስቶስ አምላክና አባት' }} />
           <Stack.Screen name="John146" component={John146Screen} options={{ title: 'በእርሱ በቀር ወደ አብ የሚመጣ የለም' }} />
-          <Stack.Screen name="Rom834" component={Rom834Screen} options={{ title: 'ስለ እኛ የሚማልደው' }} />
-          <Stack.Screen name="Heb724" component={Heb724Screen} options={{ title: 'ስለ እርሱ ሊማለድ' }} />
-          <Stack.Screen name="John121Screen" component={John121Screen} options={{ title: 'ከአብ ዘንድ ጠበቃ አለን' }} />
-          <Stack.Screen name="Tim25" component={Tim25Screen} options={{ title: 'የአዲስ ኪዳን መካከለኛ' }} />
+          <Stack.Screen name="Rom834" component={ChristologyAnswer10Screen} options={{ headerShown: false }} />
+          {/* Heb724 now opens the new Answer-9 screen (same UI as the other Christology answers) */}
+          <Stack.Screen name="Heb724" component={ChristologyAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="John121Screen" component={ChristologyAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="Tim25" component={ChristologyAnswer14Screen} options={{ headerShown: false }} />
           <Stack.Screen name="Heb57" component={Heb57Screen} options={{ title: 'ጸሎትንና ምልጃን አቀረበ' }} />
           <Stack.Screen name="Heb924" component={Heb924Screen} options={{ title: 'ስለ እኛ አሁን ይታይ ዘንድ' }} />
           <Stack.Screen name="AcceptChrist" component={AcceptChristScreen} options={{ title: 'ክርስቶስን አዳኝ አድርገው ተቀብለውታል?' }} />
@@ -951,6 +1015,15 @@ export default function App() {
           <Stack.Screen name="BlessingWithCross" component={BlessingWithCrossScreen} options={listHeader('በመስቀል መባረክ')} />
           <Stack.Screen name="Maateb" component={MaatebScreen} options={listHeader('ማዕተብ')} />
           <Stack.Screen name="CrossKillerOfFather" component={CrossKillerOfFatherScreen} options={listHeader('መስቀል የአባታችን ገዳይ ነው?')} />
+
+          <Stack.Screen name="SalvationQuestions" component={SalvationQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer1" component={SalvationAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer2" component={SalvationAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer3" component={SalvationAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer4" component={SalvationAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer5" component={SalvationAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer6" component={SalvationAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer7" component={SalvationAnswer7Screen} options={{ headerShown: false }} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

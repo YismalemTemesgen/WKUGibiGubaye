@@ -12,9 +12,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { C, styles } from './answersTheme';
 
-/* ───────────────────────── Data ─────────────────────────
-   `screen` present  → opens that screen
-   `screen` missing  → shows the "coming soon" alert and a small tag     */
 const CATEGORIES = [
   { id: '1', title: 'ከፕሮቴስታንት ለሚነሱ ጥያቄዎች መልስ', icon: 'book-cross', screen: 'ProtestantQuestions' },
   { id: '2', title: 'ከእስልምና ለሚነሱ ጥያቄዎች መልስ', icon: 'star-crescent', screen: 'IslamQuestions' },
@@ -22,8 +19,8 @@ const CATEGORIES = [
   { id: '4', title: 'ለኤቴኢስቶችና ለዓለማውያን ፍልስፍናዎች መልስ', icon: 'head-question-outline', screen: 'AtheistQuestions' },
   { id: '5', title: 'ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች', icon: 'help-circle-outline', screen: 'GeneralFaithQuestions' },
   { id: '6', title: 'በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች', icon: 'triangle-outline', screen: 'TrinityQuestions' },
-  { id: '7', title: 'በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች', icon: 'cross-outline' },
-  { id: '8', title: 'በነገረ ድኅነት (ስለ መዳን) የሚነሱ ጥያቄዎች', icon: 'shield-check-outline' },
+  { id: '7', title: 'በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች', icon: 'cross-outline', screen: 'ChristologyQuestions' },
+  { id: '8', title: 'በነገረ ድኅነት (ስለ መዳን) የሚነሱ ጥያቄዎች', icon: 'shield-check-outline', screen: 'SalvationQuestions' },
   { id: '9', title: 'በወላዲተ አምላክ ማርያም ላይ የሚነሱ ጥያቄዎች', icon: 'flower-outline' },
   { id: '10', title: 'በቅዱሳን፤ መላእክትና አማላጅነት ላይ የሚነሱ ጥያቄዎች', icon: 'star-four-points-outline' },
   { id: '11', title: 'ስለ ቤተ ክርስቲያንና ሐዋርያዊ ቅብብሎሽ የሚነሱ ጥያቄዎች', icon: 'church-outline' },
@@ -116,9 +113,7 @@ function SearchBar({ value, onChange }) {
   );
 }
 
-/* ───────────────────────── Category card ─────────────────────────
-   Diamond badge holds a topic-specific icon, so each category is
-   recognisable at a glance. Not-yet-published topics get a soft tag.  */
+/* ───────────────────────── Category card ───────────────────────── */
 function CategoryCard({ item, onPress }) {
   const soon = !item.screen;
   return (
