@@ -400,6 +400,64 @@ import SalvationAnswer4Screen from './screens/SalvationAnswer4Screen';
 import SalvationAnswer5Screen from './screens/SalvationAnswer5Screen';
 import SalvationAnswer6Screen from './screens/SalvationAnswer6Screen';
 import SalvationAnswer7Screen from './screens/SalvationAnswer7Screen';
+import SalvationAnswer8Screen from './screens/SalvationAnswer8Screen';
+import SalvationAnswer9Screen from './screens/SalvationAnswer9Screen';
+import SalvationAnswer10Screen from './screens/SalvationAnswer10Screen';
+import SalvationAnswer11Screen from './screens/SalvationAnswer11Screen';
+import SalvationAnswer12Screen from './screens/SalvationAnswer12Screen';
+import SalvationAnswer13Screen from './screens/SalvationAnswer13Screen';
+import SalvationAnswer14Screen from './screens/SalvationAnswer14Screen';
+
+import MaryQuestionsScreen from './screens/MaryQuestionsScreen';
+import MaryAnswer1Screen from './screens/MaryAnswer1Screen';
+import MaryAnswer2Screen from './screens/MaryAnswer2Screen';
+import MaryAnswer3Screen from './screens/MaryAnswer3Screen';
+import MaryAnswer4Screen from './screens/MaryAnswer4Screen';
+import MaryAnswer5Screen from './screens/MaryAnswer5Screen';
+import MaryAnswer6Screen from './screens/MaryAnswer6Screen';
+import MaryAnswer7Screen from './screens/MaryAnswer7Screen';
+import MaryAnswer8Screen from './screens/MaryAnswer8Screen';
+import MaryAnswer9Screen from './screens/MaryAnswer9Screen';
+import MaryAnswer10Screen from './screens/MaryAnswer10Screen';
+import MaryAnswer11Screen from './screens/MaryAnswer11Screen';
+import MaryAnswer12Screen from './screens/MaryAnswer12Screen';
+
+import SaintsQuestionsScreen from './screens/SaintsQuestionsScreen';
+import SaintsAnswer1Screen from './screens/SaintsAnswer1Screen';
+import SaintsAnswer2Screen from './screens/SaintsAnswer2Screen';
+import SaintsAnswer3Screen from './screens/SaintsAnswer3Screen';
+import SaintsAnswer4Screen from './screens/SaintsAnswer4Screen';
+import SaintsAnswer5Screen from './screens/SaintsAnswer5Screen';
+import SaintsAnswer6Screen from './screens/SaintsAnswer6Screen';
+import SaintsAnswer7Screen from './screens/SaintsAnswer7Screen';
+import SaintsAnswer8Screen from './screens/SaintsAnswer8Screen';
+import SaintsAnswer9Screen from './screens/SaintsAnswer9Screen';
+
+import ChurchQuestionsScreen from './screens/ChurchQuestionsScreen';
+import ChurchAnswer1Screen from './screens/ChurchAnswer1Screen';
+import ChurchAnswer2Screen from './screens/ChurchAnswer2Screen';
+import ChurchAnswer3Screen from './screens/ChurchAnswer3Screen';
+import ChurchAnswer4Screen from './screens/ChurchAnswer4Screen';
+import ChurchAnswer5Screen from './screens/ChurchAnswer5Screen';
+import ChurchAnswer6Screen from './screens/ChurchAnswer6Screen';
+import ChurchAnswer7Screen from './screens/ChurchAnswer7Screen';
+import ChurchAnswer8Screen from './screens/ChurchAnswer8Screen';
+import ChurchAnswer9Screen from './screens/ChurchAnswer9Screen';
+import ChurchAnswer10Screen from './screens/ChurchAnswer10Screen';
+import ChurchAnswer11Screen from './screens/ChurchAnswer11Screen';
+
+import GedlatDersanatQuestionsScreen from './screens/GedlatDersanatQuestionsScreen';
+import GedlatDersanatAnswer1Screen from './screens/GedlatDersanatAnswer1Screen';
+import GedlatDersanatAnswer2Screen from './screens/GedlatDersanatAnswer2Screen';
+import GedlatDersanatAnswer3Screen from './screens/GedlatDersanatAnswer3Screen';
+import GedlatDersanatAnswer4Screen from './screens/GedlatDersanatAnswer4Screen';
+import GedlatDersanatAnswer5Screen from './screens/GedlatDersanatAnswer5Screen';
+import GedlatDersanatAnswer6Screen from './screens/GedlatDersanatAnswer6Screen';
+import GedlatDersanatAnswer7Screen from './screens/GedlatDersanatAnswer7Screen';
+import GedlatDersanatAnswer8Screen from './screens/GedlatDersanatAnswer8Screen';
+
+
+
 import {
   BasicTeachingsScreen,
   ReligionListScreen,
@@ -613,7 +671,7 @@ export default function App() {
           <Stack.Screen name="TrinityAnswer14" component={TrinityAnswer14Screen} options={{ headerShown: false }} />
 
           {/* በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች
-              (ChristologyAnswer{n} screens are registered here as you create them: 1-14) */}
+              (ChristologyAnswer{n} screens are registered here as you create them: 1-20) */}
           <Stack.Screen name="ChristologyQuestions" component={ChristologyQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ChristologyAnswer1" component={ChristologyAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChristologyAnswer2" component={ChristologyAnswer2Screen} options={{ headerShown: false }} />
@@ -1024,6 +1082,65 @@ export default function App() {
           <Stack.Screen name="SalvationAnswer5" component={SalvationAnswer5Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SalvationAnswer6" component={SalvationAnswer6Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SalvationAnswer7" component={SalvationAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer8" component={SalvationAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer9" component={SalvationAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer10" component={SalvationAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer11" component={SalvationAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer12" component={SalvationAnswer12Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer13" component={SalvationAnswer13Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SalvationAnswer14" component={SalvationAnswer14Screen} options={{ headerShown: false }} />
+
+          {/* በወላዲተ አምላክ ማርያም ላይ የሚነሱ ጥያቄዎች */}
+          <Stack.Screen name="MaryQuestions" component={MaryQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer1" component={MaryAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer2" component={MaryAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer3" component={MaryAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer4" component={MaryAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer5" component={MaryAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer6" component={MaryAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer7" component={MaryAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer8" component={MaryAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer9" component={MaryAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer10" component={MaryAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer11" component={MaryAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="MaryAnswer12" component={MaryAnswer12Screen} options={{ headerShown: false }} />
+
+          {/* በቅዱሳን፤ መላእክትና አማላጅነት ላይ የሚነሱ ጥያቄዎች (SaintsAnswer{n} screens are registered here as you create them: 1-9) */}
+          <Stack.Screen name="SaintsQuestions" component={SaintsQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer1" component={SaintsAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer2" component={SaintsAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer3" component={SaintsAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer4" component={SaintsAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer5" component={SaintsAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer6" component={SaintsAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer7" component={SaintsAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer8" component={SaintsAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="SaintsAnswer9" component={SaintsAnswer9Screen} options={{ headerShown: false }} />
+
+          {/* ስለ ቤተ ክርስቲያንና ሐዋርያዊ ቅብብሎሽ የሚነሱ ጥያቄዎች (ChurchAnswer{n} screens are registered here as you create them: 1-11) */}
+          <Stack.Screen name="ChurchQuestions" component={ChurchQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer1" component={ChurchAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer2" component={ChurchAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer3" component={ChurchAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer4" component={ChurchAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer5" component={ChurchAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer6" component={ChurchAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer7" component={ChurchAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer8" component={ChurchAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer9" component={ChurchAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer10" component={ChurchAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="ChurchAnswer11" component={ChurchAnswer11Screen} options={{ headerShown: false }} />
+
+                  {/* በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች */}
+          <Stack.Screen name="GedlatDersanatQuestions" component={GedlatDersanatQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer1" component={GedlatDersanatAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer2" component={GedlatDersanatAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer3" component={GedlatDersanatAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer4" component={GedlatDersanatAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer5" component={GedlatDersanatAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer6" component={GedlatDersanatAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer7" component={GedlatDersanatAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer8" component={GedlatDersanatAnswer8Screen} options={{ headerShown: false }} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
