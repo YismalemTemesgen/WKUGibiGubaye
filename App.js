@@ -455,8 +455,54 @@ import GedlatDersanatAnswer5Screen from './screens/GedlatDersanatAnswer5Screen';
 import GedlatDersanatAnswer6Screen from './screens/GedlatDersanatAnswer6Screen';
 import GedlatDersanatAnswer7Screen from './screens/GedlatDersanatAnswer7Screen';
 import GedlatDersanatAnswer8Screen from './screens/GedlatDersanatAnswer8Screen';
+import GedlatDersanatAnswer9Screen from './screens/GedlatDersanatAnswer9Screen';
+import GedlatDersanatAnswer10Screen from './screens/GedlatDersanatAnswer10Screen';
+import GedlatDersanatAnswer11Screen from './screens/GedlatDersanatAnswer11Screen';
+import GedlatDersanatAnswer12Screen from './screens/GedlatDersanatAnswer12Screen';
+import GedlatDersanatAnswer13Screen from './screens/GedlatDersanatAnswer13Screen';
+import GedlatDersanatAnswer14Screen from './screens/GedlatDersanatAnswer14Screen';
+import GedlatDersanatAnswer15Screen from './screens/GedlatDersanatAnswer15Screen';
+import GedlatDersanatAnswer16Screen from './screens/GedlatDersanatAnswer16Screen';
+
+import PrayerQuestionsScreen from './screens/PrayerQuestionsScreen';
+import PrayerAnswer1Screen from './screens/PrayerAnswer1Screen';
+import PrayerAnswer2Screen from './screens/PrayerAnswer2Screen';
+import PrayerAnswer3Screen from './screens/PrayerAnswer3Screen';
+import PrayerAnswer4Screen from './screens/PrayerAnswer4Screen';
+import PrayerAnswer5Screen from './screens/PrayerAnswer5Screen';
+import PrayerAnswer6Screen from './screens/PrayerAnswer6Screen';
+import PrayerAnswer7Screen from './screens/PrayerAnswer7Screen';
+import PrayerAnswer8Screen from './screens/PrayerAnswer8Screen';
+import PrayerAnswer9Screen from './screens/PrayerAnswer9Screen';
+import PrayerAnswer10Screen from './screens/PrayerAnswer10Screen';
+import PrayerAnswer11Screen from './screens/PrayerAnswer11Screen';
+import PrayerAnswer12Screen from './screens/PrayerAnswer12Screen';
+
+import CommunionQuestionsScreen from './screens/CommunionQuestionsScreen';
+import CommunionAnswer1Screen from './screens/CommunionAnswer1Screen';
+import CommunionAnswer2Screen from './screens/CommunionAnswer2Screen';
+import CommunionAnswer3Screen from './screens/CommunionAnswer3Screen';
+import CommunionAnswer4Screen from './screens/CommunionAnswer4Screen';
+import CommunionAnswer5Screen from './screens/CommunionAnswer5Screen';
+import CommunionAnswer6Screen from './screens/CommunionAnswer6Screen';
+import CommunionAnswer7Screen from './screens/CommunionAnswer7Screen';
+import CommunionAnswer8Screen from './screens/CommunionAnswer8Screen';
+import CommunionAnswer9Screen from './screens/CommunionAnswer9Screen';
+import CommunionAnswer10Screen from './screens/CommunionAnswer10Screen';
+import CommunionAnswer11Screen from './screens/CommunionAnswer11Screen';
+import CommunionAnswer12Screen from './screens/CommunionAnswer12Screen';
+import CommunionAnswer13Screen from './screens/CommunionAnswer13Screen';
 
 
+import RepentanceQuestionsScreen from './screens/RepentanceQuestionsScreen';
+import RepentanceAnswer1Screen from './screens/RepentanceAnswer1Screen';
+import RepentanceAnswer2Screen from './screens/RepentanceAnswer2Screen';
+import RepentanceAnswer3Screen from './screens/RepentanceAnswer3Screen';
+import RepentanceAnswer4Screen from './screens/RepentanceAnswer4Screen';
+import RepentanceAnswer5Screen from './screens/RepentanceAnswer5Screen';
+import RepentanceAnswer6Screen from './screens/RepentanceAnswer6Screen';
+
+import BaptismQuestionsScreen from './screens/BaptismQuestionsScreen';
 
 import {
   BasicTeachingsScreen,
@@ -1131,7 +1177,7 @@ export default function App() {
           <Stack.Screen name="ChurchAnswer10" component={ChurchAnswer10Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChurchAnswer11" component={ChurchAnswer11Screen} options={{ headerShown: false }} />
 
-                  {/* በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች */}
+          {/* በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች (GedlatDersanatAnswer{n} screens are registered here as you create them: 1-16) */}
           <Stack.Screen name="GedlatDersanatQuestions" component={GedlatDersanatQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer1" component={GedlatDersanatAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer2" component={GedlatDersanatAnswer2Screen} options={{ headerShown: false }} />
@@ -1141,6 +1187,56 @@ export default function App() {
           <Stack.Screen name="GedlatDersanatAnswer6" component={GedlatDersanatAnswer6Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer7" component={GedlatDersanatAnswer7Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer8" component={GedlatDersanatAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer9" component={GedlatDersanatAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer10" component={GedlatDersanatAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer11" component={GedlatDersanatAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer12" component={GedlatDersanatAnswer12Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer13" component={GedlatDersanatAnswer13Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer14" component={GedlatDersanatAnswer14Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer15" component={GedlatDersanatAnswer15Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="GedlatDersanatAnswer16" component={GedlatDersanatAnswer16Screen} options={{ headerShown: false }} />
+
+          {/* ስለ ጸሎትና ጸሎተ ፍትሐት የሚነሱ ጥያቄዎች (PrayerAnswer{n} screens are registered here as you create them: 1-12) */}
+          <Stack.Screen name="PrayerQuestions" component={PrayerQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer1" component={PrayerAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer2" component={PrayerAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer3" component={PrayerAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer4" component={PrayerAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer5" component={PrayerAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer6" component={PrayerAnswer6Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer7" component={PrayerAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer8" component={PrayerAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer9" component={PrayerAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer10" component={PrayerAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer11" component={PrayerAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="PrayerAnswer12" component={PrayerAnswer12Screen} options={{ headerShown: false }} />
+
+          {/* በምሥጢረ ቁርባን ላይ የሚነሱ ጥያቄዎች (CommunionAnswer{n} screens are registered here as you create them: 1-13) */}
+          <Stack.Screen name="CommunionQuestions" component={CommunionQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer1" component={CommunionAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer2" component={CommunionAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer3" component={CommunionAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer4" component={CommunionAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer5" component={CommunionAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer6" component={CommunionAnswer6Screen} options={{ headerShown: false }} />  
+          <Stack.Screen name="CommunionAnswer7" component={CommunionAnswer7Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer8" component={CommunionAnswer8Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer9" component={CommunionAnswer9Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer10" component={CommunionAnswer10Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer11" component={CommunionAnswer11Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer12" component={CommunionAnswer12Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="CommunionAnswer13" component={CommunionAnswer13Screen} options={{ headerShown: false }} />
+
+          <Stack.Screen name="RepentanceQuestions" component={RepentanceQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="RepentanceAnswer1" component={RepentanceAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="RepentanceAnswer2" component={RepentanceAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="RepentanceAnswer3" component={RepentanceAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="RepentanceAnswer4" component={RepentanceAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="RepentanceAnswer5" component={RepentanceAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="RepentanceAnswer6" component={RepentanceAnswer6Screen} options={{ headerShown: false }} />
+
+          {/* ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች (BaptismAnswer{n} screens are registered here as you create them: 1-6) */}
+          <Stack.Screen name="BaptismQuestions" component={BaptismQuestionsScreen} options={{ headerShown: false }} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

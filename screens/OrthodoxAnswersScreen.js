@@ -25,10 +25,10 @@ const CATEGORIES = [
   { id: '10', title: 'በቅዱሳን፤ መላእክትና አማላጅነት ላይ የሚነሱ ጥያቄዎች', icon: 'star-four-points-outline', screen: 'SaintsQuestions' },
   { id: '11', title: 'ስለ ቤተ ክርስቲያንና ሐዋርያዊ ቅብብሎሽ የሚነሱ ጥያቄዎች', icon: 'church-outline', screen: 'ChurchQuestions' },
   { id: '12', title: 'በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች', icon: 'script-text-outline', screen: 'GedlatDersanatQuestions' },
-  { id: '13', title: 'ስለ ጸሎትና ጸሎተ ፍትሐት የሚነሱ ጥያቄዎች', icon: 'candle' },
-  { id: '14', title: 'በምሥጢረ ቁርባን ላይ የሚነሱ ጥያቄዎች', icon: 'bread-slice-outline' },
-  { id: '15', title: 'በምሥጢረ ንስሐ ላይ የሚነሱ ጥያቄዎች', icon: 'hand-heart-outline' },
-  { id: '16', title: 'ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች', icon: 'water-outline' },
+  { id: '13', title: 'ስለ ጸሎትና ጸሎተ ፍትሐት የሚነሱ ጥያቄዎች', icon: 'candle', screen: 'PrayerQuestions' },
+  { id: '14', title: 'በምሥጢረ ቁርባን ላይ የሚነሱ ጥያቄዎች', icon: 'bread-slice-outline', screen: 'CommunionQuestions' },
+  { id: '15', title: 'በምሥጢረ ንስሐ ላይ የሚነሱ ጥያቄዎች', icon: 'hand-heart-outline', screen: 'RepentanceQuestions' },
+  { id: '16', title: 'ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች', icon: 'water-outline', screen: 'BaptismQuestions' },
 ];
 
 /* ───────────────────────── Decorative motif ───────────────────────── */
