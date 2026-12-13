@@ -503,6 +503,12 @@ import RepentanceAnswer5Screen from './screens/RepentanceAnswer5Screen';
 import RepentanceAnswer6Screen from './screens/RepentanceAnswer6Screen';
 
 import BaptismQuestionsScreen from './screens/BaptismQuestionsScreen';
+import BaptismAnswer1Screen from './screens/BaptismAnswer1Screen';
+import BaptismAnswer2Screen from './screens/BaptismAnswer2Screen';
+import BaptismAnswer3Screen from './screens/BaptismAnswer3Screen';
+import BaptismAnswer4Screen from './screens/BaptismAnswer4Screen';
+import BaptismAnswer5Screen from './screens/BaptismAnswer5Screen';
+import BaptismAnswer6Screen from './screens/BaptismAnswer6Screen';
 
 import {
   BasicTeachingsScreen,
@@ -1218,7 +1224,7 @@ export default function App() {
           <Stack.Screen name="CommunionAnswer3" component={CommunionAnswer3Screen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer4" component={CommunionAnswer4Screen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer5" component={CommunionAnswer5Screen} options={{ headerShown: false }} />
-          <Stack.Screen name="CommunionAnswer6" component={CommunionAnswer6Screen} options={{ headerShown: false }} />  
+          <Stack.Screen name="CommunionAnswer6" component={CommunionAnswer6Screen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer7" component={CommunionAnswer7Screen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer8" component={CommunionAnswer8Screen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer9" component={CommunionAnswer9Screen} options={{ headerShown: false }} />
@@ -1237,6 +1243,12 @@ export default function App() {
 
           {/* ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች (BaptismAnswer{n} screens are registered here as you create them: 1-6) */}
           <Stack.Screen name="BaptismQuestions" component={BaptismQuestionsScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="BaptismAnswer1" component={BaptismAnswer1Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="BaptismAnswer2" component={BaptismAnswer2Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="BaptismAnswer3" component={BaptismAnswer3Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="BaptismAnswer4" component={BaptismAnswer4Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="BaptismAnswer5" component={BaptismAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="BaptismAnswer6" component={BaptismAnswer6Screen} options={{ headerShown: false }} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

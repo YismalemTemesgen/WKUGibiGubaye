@@ -1,28 +1,41 @@
 import React, { useState } from 'react';
-import { 
-  StyleSheet, 
-  Text, 
-  View, 
-  TextInput, 
-  TouchableOpacity, 
-  ScrollView, 
-  Alert, 
-  ActivityIndicator 
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  Alert,
+  ActivityIndicator,
+  Image,
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import QRCode from 'react-native-qrcode-svg';
 
 // Telegram Integration Keys from .env
 const BOT_TOKEN = process.env.EXPO_PUBLIC_BOT_TOKEN_CASE;
 const CHAT_ID = process.env.EXPO_PUBLIC_CHAT_ID;
 
 const batches = [
-  'First Year', 
-  'Second Year', 
-  'Third Year', 
-  'Fourth Year', 
-  'Fifth Year', 
-  'Other'
+  'First Year',
+  'Second Year',
+  'Third Year',
+  'Fourth Year',
+  'Fifth Year',
+  'Other',
 ];
+
+// Telegram Markdown ውስጥ ችግር የሚፈጥሩ ምልክቶችን ማጽዳት
+const clean = (s) => String(s).replace(/[*_`\[\]]/g, '');
+
+// ልዩ የኬዝ መለያ ቁጥር (ምሳሌ፦ CASE-4F7K2Q)
+const makeCaseId = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let id = '';
+  for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
+  return `CASE-${id}`;
+};
 
 export default function CaseFormScreen({ navigation }) {
   const [fullName, setFullName] = useState('');
@@ -34,46 +47,66 @@ export default function CaseFormScreen({ navigation }) {
   const [telegramUsername, setTelegramUsername] = useState('');
   const [caseDetail, setCaseDetail] = useState('');
   const [loading, setLoading] = useState(false);
+  const [receipt, setReceipt] = useState(null); // { caseId, name, batch, department, qr }
+
+  const resetForm = () => {
+    setFullName('');
+    setSelectedBatch('First Year');
+    setDepartment('');
+    setSection('');
+    setDormitory('');
+    setPhoneNumber('');
+    setTelegramUsername('');
+    setCaseDetail('');
+  };
 
   const handleSubmit = async () => {
-    // Input Validations
     if (!fullName.trim()) {
-      Alert.alert("ትኩረት", "እባክዎን ሙሉ ስምዎን ያስገቡ!");
+      Alert.alert('ትኩረት', 'እባክዎን ሙሉ ስምዎን ያስገቡ!');
       return;
     }
     if (!caseDetail.trim()) {
-      Alert.alert("ትኩረት", "እባክዎን የኬዙን ዝርዝር መረጃ ያስገቡ!");
+      Alert.alert('ትኩረት', 'እባክዎን የኬዙን ዝርዝር መረጃ ያስገቡ!');
       return;
     }
-
     if (!BOT_TOKEN) {
-      Alert.alert("ስህተት", "የቦት ቶከን (Bot Token) በ .env ፋይል ውስጥ አልተገኘም!");
+      Alert.alert('ስህተት', 'የቦት ቶከን (Bot Token) በ .env ፋይል ውስጥ አልተገኘም!');
+      return;
+    }
+    if (!CHAT_ID) {
+      Alert.alert('ስህተት', 'Chat ID በ .env ፋይል ውስጥ አልተገኘም!');
       return;
     }
 
     setLoading(true);
 
-    // Telegram Message Formatting
-    const message = 
+    const caseId = makeCaseId();
+    const name = fullName.trim();
+    const phone = phoneNumber.trim();
+    const dept = department.trim();
+
+    // QR ኮዱ የሚይዘው መረጃ (የኬዝ ዝርዝር አይካተትም - ግላዊነት ለመጠበቅ)
+    const qrValue = `WKUGG-CASE|${caseId}|${name}|${phone}`;
+
+    const message =
 `📌 *አዲስ የኬዝ መመዝገቢያ ፎርም*
 
-👤 *ስም:* ${fullName.trim()}
+🆔 *የኬዝ ቁጥር:* ${caseId}
+👤 *ስም:* ${clean(name)}
 🎓 *Batch:* ${selectedBatch}
-📚 *Department:* ${department.trim() || 'ያልተጠቀሰ'}
-🏢 *Section:* ${section.trim() || 'ያልተጠቀሰ'}
-🏠 *Dormitory:* ${dormitory.trim() || 'ያልተጠቀሰ'}
-📞 *Phone:* ${phoneNumber.trim() || 'ያልተጠቀሰ'}
-✈️ *Telegram:* ${telegramUsername.trim() || 'ያልተጠቀሰ'}
+📚 *Department:* ${clean(dept) || 'ያልተጠቀሰ'}
+🏢 *Section:* ${clean(section.trim()) || 'ያልተጠቀሰ'}
+🏠 *Dormitory:* ${clean(dormitory.trim()) || 'ያልተጠቀሰ'}
+📞 *Phone:* ${clean(phone) || 'ያልተጠቀሰ'}
+✈️ *Telegram:* ${clean(telegramUsername.trim()) || 'ያልተጠቀሰ'}
 
 📝 *የኬዝ ዝርዝር:*
-${caseDetail.trim()}`;
+${clean(caseDetail.trim()).slice(0, 3000)}`;
 
     try {
       const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           chat_id: CHAT_ID,
           text: message,
@@ -82,39 +115,86 @@ ${caseDetail.trim()}`;
       });
 
       const data = await response.json();
-      console.log("Telegram API Response:", data);
+      console.log('Telegram API Response:', data);
 
       if (response.ok && data.ok) {
-        Alert.alert(
-          "ተሳክቷል! 🎉", 
-          "የኬዝ መረጃዎ በስኬት ለአስተዳዳሪው ተልኳል። በቅርብ ቀን ያገኙዎታል!",
-          [{ text: "እሺ", onPress: () => navigation.goBack() }]
-        );
-        // Clear Form Fields
-        setFullName('');
-        setDepartment('');
-        setSection('');
-        setDormitory('');
-        setPhoneNumber('');
-        setTelegramUsername('');
-        setCaseDetail('');
+        setReceipt({
+          caseId,
+          name,
+          batch: selectedBatch,
+          department: dept,
+          qr: qrValue,
+        });
+        resetForm();
       } else {
         Alert.alert(
-          "Telegram Error", 
+          'Telegram Error',
           `Error Code: ${data.error_code || 'Unknown'}\nDescription: ${data.description || 'ያልታወቀ ስህተት አጋጥሟል'}`
         );
       }
     } catch (error) {
-      console.error("Network Error:", error);
-      Alert.alert("Network Error", "የኔትወርክ ችግር አጋጥሟል። እባክዎን የኢንተርኔት ግንኙነትዎን ያረጋግጡ።");
+      console.error('Network Error:', error);
+      Alert.alert('Network Error', 'የኔትወርክ ችግር አጋጥሟል። እባክዎን የኢንተርኔት ግንኙነትዎን ያረጋግጡ።');
     } finally {
       setLoading(false);
     }
   };
 
+  /* ───────────── ከተላከ በኋላ የሚታይ የኬዝ ካርድ (QR) ───────────── */
+  if (receipt) {
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <View style={styles.successBox}>
+          <Text style={styles.successText}>
+            🎉 የኬዝ መረጃዎ በስኬት ለአስተዳዳሪው ተልኳል። በቅርብ ቀን ያገኙዎታል!
+          </Text>
+        </View>
+
+        <View style={styles.cardWrap}>
+          <View style={styles.cardHeader}>
+            <Image
+              source={require('../assets/wku-logo.jpg')}
+              style={styles.cardLogo}
+              resizeMode="contain"
+            />
+            <View>
+              <Text style={styles.cardOrg}>የወልቂጤ ዩኒቨርሲቲ</Text>
+              <Text style={styles.cardOrgSub}>GIBI GUBAYE • ዕቅበተ እምነት</Text>
+            </View>
+          </View>
+
+          <Text style={styles.cardName}>{receipt.name}</Text>
+          <Text style={styles.cardDept}>
+            {receipt.batch}
+            {receipt.department ? ` • ${receipt.department}` : ''}
+          </Text>
+
+          <View style={styles.qrBox}>
+            <QRCode value={receipt.qr} size={190} color="#000" backgroundColor="#FFF" />
+          </View>
+
+          <Text style={styles.caseId}>{receipt.caseId}</Text>
+          <Text style={styles.showCode}>SHOW THIS CODE WHEN YOU MEET THE TEAM</Text>
+        </View>
+
+        <View style={styles.buttonRow}>
+          <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
+            <MaterialCommunityIcons name="arrow-left" size={20} color="#333" />
+            <Text style={styles.backBtnText}>ተመለስ</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.submitBtn} onPress={() => setReceipt(null)}>
+            <MaterialCommunityIcons name="plus" size={18} color="#FFF" style={{ marginRight: 6 }} />
+            <Text style={styles.submitBtnText}>አዲስ ኬዝ</Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  /* ───────────── የኬዝ መመዝገቢያ ፎርም ───────────── */
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-      
       {/* Name Input */}
       <View style={styles.inputGroup}>
         <Text style={styles.label}>ስም <Text style={styles.required}>*</Text></Text>
@@ -140,10 +220,10 @@ ${caseDetail.trim()}`;
                 onPress={() => setSelectedBatch(batch)}
                 activeOpacity={0.7}
               >
-                <MaterialCommunityIcons 
-                  name={isSelected ? "radiobox-marked" : "radiobox-blank"} 
-                  size={20} 
-                  color={isSelected ? "#004D40" : "#777"} 
+                <MaterialCommunityIcons
+                  name={isSelected ? 'radiobox-marked' : 'radiobox-blank'}
+                  size={20}
+                  color={isSelected ? '#004D40' : '#777'}
                 />
                 <Text style={[styles.radioText, isSelected && styles.radioTextSelected]}>
                   {batch}
@@ -234,8 +314,8 @@ ${caseDetail.trim()}`;
 
       {/* Actions */}
       <View style={styles.buttonRow}>
-        <TouchableOpacity 
-          style={styles.backBtn} 
+        <TouchableOpacity
+          style={styles.backBtn}
           onPress={() => navigation.goBack()}
           disabled={loading}
         >
@@ -243,8 +323,8 @@ ${caseDetail.trim()}`;
           <Text style={styles.backBtnText}>ተመለስ</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity 
-          style={styles.submitBtn} 
+        <TouchableOpacity
+          style={styles.submitBtn}
           onPress={handleSubmit}
           disabled={loading}
         >
@@ -258,7 +338,6 @@ ${caseDetail.trim()}`;
           )}
         </TouchableOpacity>
       </View>
-
     </ScrollView>
   );
 }
@@ -315,4 +394,45 @@ const styles = StyleSheet.create({
     borderRadius: 25,
   },
   submitBtnText: { color: '#FFF', fontWeight: 'bold', fontSize: 15 },
+
+  /* Case card */
+  successBox: {
+    backgroundColor: '#E0F2F1',
+    borderColor: '#B2DFDB',
+    borderWidth: 1,
+    padding: 12,
+    borderRadius: 10,
+    marginBottom: 20,
+  },
+  successText: { color: '#004D40', fontSize: 13, fontWeight: 'bold', textAlign: 'center' },
+  cardWrap: {
+    backgroundColor: '#FFF',
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: '#E8DFC8',
+    paddingVertical: 24,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+  },
+  cardHeader: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginBottom: 18 },
+  cardLogo: { width: 44, height: 44, borderRadius: 22, marginRight: 10 },
+  cardOrg: { fontSize: 15, fontWeight: '800', color: '#1B2A4A' },
+  cardOrgSub: { fontSize: 10, color: '#8A8F98', letterSpacing: 0.5 },
+  cardName: { fontSize: 20, fontWeight: '800', color: '#1B2A4A', textAlign: 'center', marginBottom: 4 },
+  cardDept: { fontSize: 13, color: '#6B7280', textAlign: 'center', marginBottom: 2 },
+  qrBox: {
+    marginTop: 18,
+    padding: 16,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#E8DFC8',
+    backgroundColor: '#FFF',
+  },
+  caseId: { marginTop: 14, fontSize: 15, fontWeight: '800', color: '#004D40', letterSpacing: 1 },
+  showCode: { marginTop: 8, fontSize: 10, color: '#6B7280', letterSpacing: 1 },
 });

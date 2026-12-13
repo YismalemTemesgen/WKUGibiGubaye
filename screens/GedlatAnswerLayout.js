@@ -3,17 +3,35 @@ import { StyleSheet, Text, View, ScrollView, Pressable, StatusBar } from 'react-
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-/* **...** marks the teal highlighted words */
-const rich = (text) =>
-  text.split('**').map((part, i) =>
-    i % 2 ? <Text key={i} style={styles.hl}>{part}</Text> : part
-  );
+/* **...** marks the teal highlighted words.
+   Works with plain strings AND mixed children (strings + <B>/<Text> elements). */
+const rich = (node) => {
+  if (node === null || node === undefined || typeof node === 'boolean') return null;
+
+  if (typeof node === 'string') {
+    if (!node.includes('**')) return node;
+    return node.split('**').map((part, i) =>
+      i % 2 ? <Text key={i} style={styles.hl}>{part}</Text> : part
+    );
+  }
+
+  if (Array.isArray(node)) {
+    return node.map((child, i) =>
+      typeof child === 'string'
+        ? <React.Fragment key={i}>{rich(child)}</React.Fragment>
+        : child
+    );
+  }
+
+  // single element (e.g. <B>), number, etc.
+  return node;
+};
 
 export const P = ({ children }) => <Text style={styles.p}>{rich(children)}</Text>;
 
 export const Quote = ({ children }) => (
   <View style={styles.quote}>
-    <Text style={styles.quoteText}>{children}</Text>
+    <Text style={styles.quoteText}>{rich(children)}</Text>
   </View>
 );
 
