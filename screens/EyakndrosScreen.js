@@ -1,96 +1,33 @@
-import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React from "react";
+import HaymanoteReaderTemplate from "../components/HaymanoteReaderTemplate";
 
-const eyakndrosData = {
-  title: "ሃይማኖተ አበው ዘቅዱስ እያክንድሮስ",
-  chapter: "ምዕራፍ ፲፮",
-  sections: [
-    {
-      sectionTitle: "ክፍል ፩",
-      verses: [
-        "፩፤ የቅዱስ እያክንድሮስ ትምህርትና ሃይማኖታዊ ምስክርነት በዚህ ክፍል ይጀምራል።",
-        "፪፤ (የቅዱስ እያክንድሮስን የትምህርት ጽሑፍ እዚህ ጋር ማካተት ይቻላል)..."
-      ]
-    }
-  ]
-};
+// Text transcribed from the reader screenshots. [[..]] marks words shown in red in the source.
+const EYAKNDROS_SECTIONS = [
+  {
+    id: "eyakndros_1",
+    bannerTitle: "ሃይማኖተ አበው ዘቅዱስ አዮክንድዮስ።",
+    chapterLabel: "ክፍል ፩።",
+    paragraphs: [
+      "፩ ፤ ወደ ኤላ ኤጲስ ቆጶስ ወደ ቅዱስ ሳዊርያኖስ በላከው በደገኛው መልእክቱ የሮም ሊቀ ጳጳሳት አዮክንድዮስ እንዲህ አለ።",
+      "፪ ፤ [[እግዚአብሔር]] ከሰማይ በወረደ ጊዜ በእመቤታችን በቅድስት [[ድንግል ማርያም]] ማሕፀንም በአደረ ጊዜ፤ ከርሷም ሥጋን ነፍስን ነሥቶ ሰው በሆነ ጊዜ ከሰማይ ሥጋን ይዞ አልመጣም፤ መለኮቱም ከምድር አልተገኘም፤ ቀዳማዊ አምላክ ነው እንጂ።",
+      "፫ ፤ እርሱም ሥጋውን በድንግል ማሕፀን ፈጠረ፤ ሥጋውንም በመፍጠር ማንም ማን አጋዥ አልሆነውም እርሱ ራሱ ፈጠረው እንጂ።",
+      "፬ ፤ ሥጋ በሥራው ሥራ ሁሉ መለኮት አንዲት ሰዓት ስንኳን በማናቸውም ሥራ ከርሱ እንዳልተለየ እናምናለን፤ ጌታችን መድኃኒታችን ሰው በሆነ ጊዜ መለኮቱን ከሥጋ ጋር በተዋሕዶ አንድ እንደ አደረገ እናምናለን።",
+      "፭ ፤ መለኮትም ከትስብእት ጋር ከተዋሐደ በኋላ ከሥራ በማናቸውም ሥራ አንድነታቸው ፈጽሞ አልተለየም፤ መለየት የለባቸውምና ለመለኮት ጥንት እንደሌለው ከትንግሔው በኋላ ለትስብእትም እንዲሁ ፍጻሜ የለውም። ዕብ ፲፫፥፰።",
+      "፮ ፤ መለኮት በማይመረመር ተዋሕዶ ከሥጋ ጋር አንድ ሆኖ ከድንግል ወተትን ጠባ የመለኮት መገኘት [[እግዚአብሔር]] ቃል በዮሐንስ እጅ ይጠመቅ ዘንድ ወደ ዮርዳኖስ ሔዶ የአብ ቃልም ከሰማይ ከተነገረለት ዮሐንስም ከሰማ ወዲህ ነው አትበል እንዲህ አይደለም፤ ጥንት ሳይኖረው በእመቤታችን በቅድስት [[ድንግል ማርያም]] ማሕፀን በአደረ ጊዜ ሥጋ ከመለኮት ጋር በተዋሕዶ አንድ ሆነ እንጂ መለኮትም ትስብእትን መለወጥ፤ መለየት በሌለበት ተዋሕዶ ተዋሐደው እንጂ።",
+      "፯ ፤ በመስቀል ተሰቅሎ ሳለ ለመለኮት ከሥጋ መለየት የለበትም፤ አንዲት ሰዓት የዐይን ጥቅሻ ያህል ስንኳ ቢሆንም መለኮት ከትስብእት አልተለየም፤ በመቃብር ውስጥ ሳለም መለኮት ከትስብእት አልተለየም።",
+      "፰ ፤ ከእመቤታችን ከቅድስት [[ድንግል ማርያም]] በነሣው ሥጋም ወደ ሰማይ ዐረገ በአባቱ ዕሪና ተቀመጠ፤ የቀና ሃይማኖት ይህ ነው።",
+      "፱ ፤ እንዲህ ብሎ የማያምን ቢኖር ሐዋርያት የሰበሰቡዋት ቅድስት ቤተ ክርስቲያን ትለየዋለች፤ ፈጣሪዋ [[እግዚአብሔርም]] ይለየዋል።",
+    ],
+  },
+];
 
-export default function EyakndrosScreen({ navigation }) {
-  const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
-  const currentSection = eyakndrosData.sections[currentSectionIndex];
-
-  // የስልኩን Physical Back Button መቆጣጠሪያ
-  useEffect(() => {
-    const backAction = () => {
-      navigation.navigate('HaymanoteAbew');
-      return true;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction
-    );
-
-    return () => backHandler.remove();
-  }, [navigation]);
-
-  const handleNext = () => {
-    if (currentSectionIndex < eyakndrosData.sections.length - 1) {
-      setCurrentSectionIndex(currentSectionIndex + 1);
-    } else {
-      // ለቀጣዩ አባት (ቅዱስ ስልብስትሮስ) ገጽ ሲዘጋጅ ወደ እሱ ይወስዳል
-      navigation.navigate('SelbestrosScreen');
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentSectionIndex > 0) {
-      setCurrentSectionIndex(currentSectionIndex - 1);
-    } else {
-      navigation.navigate('AbulidisScreen');
-    }
-  };
-
+export default function EyakndrosBatch2Screen({ route, userId = "guest" }) {
   return (
-    <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>{eyakndrosData.title}</Text>
-        <Text style={styles.chapterTitle}>
-          {eyakndrosData.chapter} - {currentSection.sectionTitle}
-        </Text>
-      </View>
-
-      {/* Content */}
-      <ScrollView style={styles.contentContainer} showsVerticalScrollIndicator={false}>
-        {currentSection.verses.map((verse, index) => (
-          <Text key={index} style={styles.verseText}>{verse}</Text>
-        ))}
-      </ScrollView>
-
-      {/* Navigation Buttons */}
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button} onPress={handlePrevious}>
-          <Text style={styles.buttonText}>‹ ቀደመ (Prev)</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.button} onPress={handleNext}>
-          <Text style={styles.buttonText}>ቀጣይ (Next) ›</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
+    <HaymanoteReaderTemplate
+      screenKey="eyakndros"
+      title="ሃይማኖተ አበው ዘቅዱስ አዮክንድዮስ።"
+      sections={EYAKNDROS_SECTIONS}
+      userId={route?.params?.userId || userId}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FAF9F6' },
-  header: { padding: 16, backgroundColor: '#004D40', alignItems: 'center' },
-  headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' },
-  chapterTitle: { fontSize: 14, color: '#FFD700', marginTop: 4, fontWeight: '600' },
-  contentContainer: { flex: 1, padding: 18 },
-  verseText: { fontSize: 16, color: '#222222', marginBottom: 16, lineHeight: 28, textAlign: 'left' },
-  buttonContainer: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#E0E0E0' },
-  button: { backgroundColor: '#004D40', paddingVertical: 12, paddingHorizontal: 22, borderRadius: 8 },
-  buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
-});

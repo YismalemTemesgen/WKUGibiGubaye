@@ -1,96 +1,40 @@
-import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React from "react";
+import HaymanoteReaderTemplate from "../components/HaymanoteReaderTemplate";
 
-const tewodosyosData = {
-  title: "ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ",
-  chapter: "ምዕራፍ ፳፬",
-  sections: [
-    {
-      sectionTitle: "ክፍል ፩",
-      verses: [
-        "፩፤ የቅዱስ ቴዎዶስዮስ ትምህርትና ሃይማኖታዊ ምስክርነት በዚህ ክፍል ይጀምራል።",
-        "፪፤ (የቅዱስ ቴዎዶስዮስን የትምህርት ጽሑፍ እዚህ ጋር ማካተት ይቻላል)..."
-      ]
-    }
-  ]
-};
+// Text transcribed from the reader screenshots. [[..]] marks words shown in red in the source.
+const TEWODOSIOS_SECTIONS = [
+  {
+    id: "tewodosios_1",
+    bannerTitle: "ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ።",
+    chapterLabel: "ምዕራፍ ፵፯። - ክፍል ፩።",
+    paragraphs: [
+      "፩ ፤ የአንጾኪያ ሊቀ ጳጳሳት ቅዱስ ቴዎዶስዮስ ወደ እስክንድርያው ሊቀ ጳጳሳት ወደ ቅዱስ አባ ሚካኤል ብላ በላከው መልእክቱ በእውነት አንድ አምላክ በሚሆን፤ በምናውቀው በአብ በወልድ በመንፈስ ቅዱስ በቃል በልቡና እናምናለን አለ፤ አንድ ባሕርይ አንድ ጌትነት አንድ ኀይል አንድ አገዛዝ አንድ ሥራ ናቸው።",
+      "፪ ፤ የሚሰገድላቸው ሦስቱ ስሞች የማይቀላቀሉ ሦስቱ አካላት በአንድ ፈቃድ በአንድ ጌትነት በአንድ ሥልጣን በአንድ ሥራ ጸንተው የሚኖሩ እንደሆኑ እንታመናለን፤ ከእርሱ አንዱንም አንዱን በተለየ አካሉ ብናውቀው፤ እርሱስ አስገኝ ገዢ የነበረ ያለ የሚኖር ነው፣ እናውቀዋለን፣ አንድ አምላክ ነው።",
+      "፫ ፤ ሰዎች ሌላ ህላዌን እንደ አስተማሩ፤ ነገር በማብዛት አእምሮ በማጣት የምናስተምር አይደለም፤ በሥራ፤ በመለኮት በባሕርይ አንድ እንላለን እንጂ፤ አይሁድና ሰባልዮስ እንደ ሚያምኑት እምነት አንድ አካል አንልም፤ እውነተኛውን በመረዳትም ከአይሁድ ክሕደት፤ ሰባልዮስ ከሚያምነው እምነትም (አንድ ገጽ ከማለት) እንራቅ፤ እርሱ ሦስቱም አንድ አካል እንደሆኑ ከእነርሱ አንዱም አንዱ በአካል ልዩ እንዳይደለ በአፉም በልቡም ያምናልና።",
+      "፬ ፤ እኛስ ሦስቱ በሦስትነት እንዳምናለን የሦስትነታቸውም በባሕርይ፤ በመለኮት አይደለም፤ በተለዩ እካላት ነው እንጂ፤ ክሕደቱ የጸና፤ ስሙ የከፋ አርዮስ እንደሚታመናቸው አረማውያንም እንደሚያመልኳቸው ብዙ አማልክት አሉ ከማለት ፈጽመን እንራቅ፤ ዳግመኛም ጽኑዓን አካላት በየራሳቸው እንዳሉ እናምናለን፤ የአብ አካል ወላዲ፤ የወልድ አካል ተወላዲ፤ ያመንፈስ ቅዱስ አካል ሠራጺ ነውና።",
+      "፭ ፤ የአካላትም ልዩነት ባሕርይን አይከፍልም፤ ሦስቱ በአካል ይለያሉ እንጂ በእርሱም ይታወቃሉ፤ ለአብ ልጅ አለውና፤ እርሱ ግን አልተዋሐደም፤ አልሠረጸም፤ ወልድ ተወለደ፤ መንፈስ ቅዱስም ሠረጸ፤ ዳግመኛም በአውናምዮስ ትምህርት አንድ እንዳንሆን፤ የሚታመም ሥጋ ለመለኮት አካል ሁለተኛ እንደ ሆነ ማመንን ከሃይማኖታችን ፈጽመን እናርቅ፤ እርሱ መለኮትን ትስብእት፤ ትስብእትን መለኮት ይላልና።",
+      "፮ ፤ የባሕርይ አምላክነትን ከሌላ ላልተሾመ ለአብ ሰጥተን እንናገራለን፤ አስገኝ ይባላል፤ አስስገኝም እንደ ሆነ ይታወቃል፤ ጥንቱም ብርሃን ነቅዕ እንደ መሆኑ አስገኝ ነው፤ የተወለደ አይደለም፤ ለተወለደ ለወልድም የባሕርይ አምላክነትን ሰጥተን እንናገራለን፤ እንዲሁ ከሌላም አልተሾመም፤ ሁሉን ፈጥሮ የሚገዛ ነው እንጂ፤ ከአብ ለተገኘ ከሌላ ላልተሾመ ለመንፈስ ቅዱስ የባሕርይ አምላክነትን እንናገርለታለን፤ ፍጹማን የሚሆኑ ሦስቱ በአካል ፍጹም ሦስት እንደሆኑ እናምናለን።",
+      "፯ ፤ በመንፈስ ቅዱስ ተቃኝተው የሚኖሩ በኒቅያ አገር የተሰበሰቡ እነዚያ ሦስት መቶ አሥራ ስምንት ንጹሐን አባቶች አቅንተው እንደ ወሰኑ በዚህ ሃይማኖት ወሰን ብቻ አምላክ በአናገረው ቃልና ሥርዓትም ጸንተን እንኑር፤ ከዚህ ዘመን አኗኗር በሞት አስክለይ ድረስ በዚህ እውነት በቀናችውም የሃይማኖት ትምህርት በእርሱ ጸንቼ እንድኖር፣ ለእሱም ጠባቂ እንድሆን እጸልያለሁ።",
+      "፰ ፤ ይህንንም ሃይማኖት መንፈስ ቅዱስን የካዱትን፤ እውነትን ሕግን የለወጡትን ሊከራከሩ በንጉሥ መዲና በቀ፥ስጥንጥንያ የተሰበሰቡ መቶ ሃምሳ ሊቃውንት አስረድተዋል፤ ሃይማኖትን ያስረዱ እሊህ መቶ አምሳው ብቻ አይደሉም፤ የሰው ግዙ የሆነ የንስጥሮስን ሃይማኖት ያርቁ ዘንድ በኤፌሶን የተሰበሰቡ ሁለት መቶ ቅዱሳን ሊቃውንትም አስረዱ እንጂ።",
+      "፱ ፤ ከእነዚህም ጋር ዐላዋቂ፤ ከሐዲ ልዮን የጻፈውን፤ የኬልቄዶን ጉባኤ የወሰነውን ሃይማኖት ሊያጠፋ የወደደ፤ [[እግዚአብሔርን]] በማምለክ ጸንቶ የሚኖር ዘይኑን ንጉሥ የሰበሰባት የቤተ ክርስቲያን ጉባኤ የጻፈችውንም እቀበላለሁ፤ ከአብ የተወለደ ዓለም ሳይፈጠር የነበረ፣ አባት ከሌለው አባት የተገኘ ተቀዳሚ ተከታይ የሌለው ልጅ ከአብ ጋርመረ በቅድምና የነበረ፤ ከእርሱም ጋር አንድ ባሕርይ የሚሆን፤ ከብርሃን የተገኘ ብርሃን፤ የማይለወጥ ሕያው አምላክ፤ የማይታይ ሁሉ በሥልጣኑ የተፈጠረ፤ ሁሉ በእርሱ ጸንቶ የሚኖር የአብ ቃል በኋላ ዘመን በኋላ ቀን በጊዜው ሁሉ ድንግል ከምትሆን ከቅድስት [[ማርያም]] በግብረ መንፈስ ቅዱስ ፍጹም ሰው እንደሆነ የምትናገር፤ የምታውቅ ነፍሰ ያለችው፤ የእኛ ባሕርይ ያለ መለወጥ፤ ያለ መቀላቀል ነሥቶ ሕፃናት በሚገኙበት አካል እንደ ተፀነሰ እምናለሁ።",
+      "፲ ፤ የእኛን ባሕርይ ገንዘብ አደረገ፤ ተዋሕዶ የሚገባ እንደ መሆኑ ሳይለወጥ በተዋሕዶ ጸንቶ አለ፤ የእኛን ባሕርይ ነሥቶ ስለ እኛ ሰው በሆነ ጊዜም ከባሕርዩ አልተለወጠም፤ በተዋሕዶ ምሥጢር ከእኛ የነሣውንም ባሕርይ፤ በአካል በባሕርይ ተዋሕዶ ገንዘብ አደረገው።",
+      "፲፩ ፤ ዘመን ሳይቀድመው፤ ሳይወሰን [[ከእግዚአብሔር]] አብ የተወለደ እርሱ ነው፤ በማይመረመር ምሥጢር ከድንግል ሁለተኛ ልደትን በሥጋ የተወለደ እርሱ ብቻ ነው፣ ስለዚህም የወለደች ንጽሕት ድንግል በእውነት በድንግልና ጸንታ ኖረች፤ እርስዋም [[እግዚአብሔር]] ቃልን የወለደች እንደሆነች እናምናለን፤ ወላዲተ አምላከ እንደሆነች እንዲህ በጎላ በተረዳ ነገር እናውቃታለን።",
+      "፲፪ ፤ በሥጋ ከእርስዋ የተወለደው እርሱ ፍጹም አምላክ ነው፤ ፍጹም ሰው ነው፤ ከሁለት አካላት አንድ አካል እንደሆነ ከሁለት ባሕርያትም አንድ ባሕርይ እንደሆነ እናውቀዋለን፤ ከተዋሕዶ በኋላም እርሱ አንድ ወልድ፤ አንድ ገዥ አንድ [[ክርስቶስ]] ነው።",
+      "፲፫ ፤ ሰው ከመሆኑ አስቀድሞ፤ ሰው ከሆነ በኋላም ከአብ ጋር በባሕርይ አንድ የሚሆን የተመሰገነ እርሱ በእውነት ከሦስት አካላት አንዱ አካል ነው፤ እርሱ ለሥላሴ በቀሩጥር አራተኛ አልሆነምና ከአብ ባሕርይ የተገኘ ስለሆነ የማይታምም ነው፤ ዳግመኛም ባሕርያችንን ነሥቶ ሰው ሆነ፤ በሥጋ የሚታመም እንደሆነ እናውቃለን፤ [[የእግዚአብሔር]] ቃልስ በባሕርየ መለኮቱ አይታመምም፤ ከእኛ ባሕርይ በነሣው ሥጋ እንደ እኛ ታመመ እንጂ።",
+      "፲፬ ፤ ስለዚህም አንድነትን ሦስትነትን የተናረ ጎርጎርዮስ አስረድቶ መሰከረ፤ እርሱስ ከእኛ በነሣው ሥጋ ታመም እንጂ በመለኮቱ የማይታመም ነው፤ አንዱ እርሱ ብቻ ተአምራትን ያደርጋል እርሱ ብቻ መከራን ይቀበላል አለ፤ ኃጢአት የሌለበት እርሱ የእኛን ሕማም በተዋሕዶ ገንዘብ አደረገ፤ በሚታመም በሚሞት ሥጋ በፈቃዱ ተቀበለው፤ ይኸውም በምትናገር በምታውቅ ነፍስ ሕያው የሚሆን ከእኛ በሕርይ የተገኘ ሥጋ ነው።",
+      "፲፭ ፤ ይታመም ዘንድ በተጋባው በሥጋው ነውና የሌለበትን ሕማም በፈቃዱ በእውነት ተቀበለ እንጂ፤ በምትሐት እንዳልታመመ እናገራለሁ፤ እንደ ሕማሙ ሞትንም በመስቀል ላይ ተቀበለ፣ ለአምላክነቱ በሚገባ ድንቅ በሚያሰኝ ትንሣኤውም የጌትነቱን ሥልጣን ገለጠ ሥጋውንም የማይሞት አደረገ፤ ከኃጢአት በራቀ በንጹሕ ማሕፀን በተዋሐደው ጊዜ ለመለኮት ገንዘብ ስለሆነ በሥራው ሁሉ አይለወጥም።",
+      "፲፮ ፤ የታዋሐዱ የእነዚህን የመለኮትንና የትስብእትን ባሕርይ ካወቅን አንድ ባሕርይ የሆኑትን ሁለት ባሕርይ በማለት አንለያያቸውም፤ የመለኮትና የትስብእት ተዋሕዶ እንዳይፈርስ የማይለይ የማይከፈል፤ የዚህ የአንዱ ሥራ ሁለት ባሕርይ አይሆንም።",
+    ],
+  },
+];
 
-export default function TewodosyosScreen({ navigation }) {
-  const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
-  const currentSection = tewodosyosData.sections[currentSectionIndex];
-
-  // የስልኩን Physical Back Button መቆጣጠሪያ
-  useEffect(() => {
-    const backAction = () => {
-      navigation.navigate('HaymanoteAbew');
-      return true;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction
-    );
-
-    return () => backHandler.remove();
-  }, [navigation]);
-
-  const handleNext = () => {
-    if (currentSectionIndex < tewodosyosData.sections.length - 1) {
-      setCurrentSectionIndex(currentSectionIndex + 1);
-    } else {
-      // ለቀጣዩ አባት ገጽ ሲዘጋጅ ወደ እሱ ይወስዳል
-      navigation.navigate('EpifanyosScreen');
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentSectionIndex > 0) {
-      setCurrentSectionIndex(currentSectionIndex - 1);
-    } else {
-      navigation.navigate('YohannesScreen');
-    }
-  };
-
+export default function TewodosiosScreen({ route, userId = "guest" }) {
   return (
-    <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>{tewodosyosData.title}</Text>
-        <Text style={styles.chapterTitle}>
-          {tewodosyosData.chapter} - {currentSection.sectionTitle}
-        </Text>
-      </View>
-
-      {/* Content */}
-      <ScrollView style={styles.contentContainer} showsVerticalScrollIndicator={false}>
-        {currentSection.verses.map((verse, index) => (
-          <Text key={index} style={styles.verseText}>{verse}</Text>
-        ))}
-      </ScrollView>
-
-      {/* Navigation Buttons */}
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button} onPress={handlePrevious}>
-          <Text style={styles.buttonText}>‹ ቀደመ (Prev)</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.button} onPress={handleNext}>
-          <Text style={styles.buttonText}>ቀጣይ (Next) ›</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
+    <HaymanoteReaderTemplate
+      screenKey="tewodosios"
+      title="ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ።"
+      sections={TEWODOSIOS_SECTIONS}
+      userId={route?.params?.userId || userId}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FAF9F6' },
-  header: { padding: 16, backgroundColor: '#004D40', alignItems: 'center' },
-  headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' },
-  chapterTitle: { fontSize: 14, color: '#FFD700', marginTop: 4, fontWeight: '600' },
-  contentContainer: { flex: 1, padding: 18 },
-  verseText: { fontSize: 16, color: '#222222', marginBottom: 16, lineHeight: 28, textAlign: 'left' },
-  buttonContainer: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#E0E0E0' },
-  button: { backgroundColor: '#004D40', paddingVertical: 12, paddingHorizontal: 22, borderRadius: 8 },
-  buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
-});
