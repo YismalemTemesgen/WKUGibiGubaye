@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable, StatusBar, StyleSheet } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { C } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 const QUESTION = 'ኢየሱስ ክርስቶስ ብቻ አስታራቂ ሆኖ ሳለ ፣ እናንተ ግን ለቅዱሳንና ለእመቤታችን ድንግል ማርያም የምትጸልዩትና የምትለምኑት ለምንድነው?';
 
@@ -93,7 +94,7 @@ export default function ProtestantAnswer5Screen({ navigation }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = themedCreate({
   container: { flex: 1, backgroundColor: C.parchment },
   header: {
     flexDirection: 'row',

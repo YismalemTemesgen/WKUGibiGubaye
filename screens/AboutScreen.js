@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 export default function AboutScreen({ navigation }) {
   return (
@@ -9,7 +10,7 @@ export default function AboutScreen({ navigation }) {
       {/* Top Banner */}
       <View style={styles.bannerCard}>
         <View style={styles.bannerIconBox}>
-          <MaterialCommunityIcons name="information-outline" size={28} color="#FFF" />
+          <MaterialCommunityIcons name="information-outline" size={28} color={tc('#FFF')} />
         </View>
         <View style={styles.bannerTextContainer}>
           <Text style={styles.bannerTitle}>ስለ ወልቂጤ ዩኒቨርሲቲ እና ስለ ግቢ ጉባኤያችን</Text>
@@ -25,7 +26,7 @@ export default function AboutScreen({ navigation }) {
     >
         <View style={styles.cardLeft}>
           <View style={styles.iconCircle}>
-            <MaterialCommunityIcons name="office-building" size={24} color="#FFF" />
+            <MaterialCommunityIcons name="office-building" size={24} color={tc('#FFF')} />
           </View>
           <View style={styles.cardTextContainer}>
             <Text style={styles.optionLabel}>አማራጭ 1</Text>
@@ -33,7 +34,7 @@ export default function AboutScreen({ navigation }) {
             <Text style={styles.optionSubtitle}>About Wolkite University</Text>
           </View>
         </View>
-        <MaterialCommunityIcons name="chevron-right" size={24} color="#008744" />
+        <MaterialCommunityIcons name="chevron-right" size={24} color={tc('#008744')} />
       </TouchableOpacity>
 
       {/* Option 2 Card */}
@@ -44,7 +45,7 @@ export default function AboutScreen({ navigation }) {
       >
         <View style={styles.cardLeft}>
           <View style={styles.iconCircle}>
-            <MaterialCommunityIcons name="church" size={24} color="#FFF" />
+            <MaterialCommunityIcons name="church" size={24} color={tc('#FFF')} />
           </View>
           <View style={styles.cardTextContainer}>
             <Text style={styles.optionLabel}>አማራጭ 2</Text>
@@ -52,14 +53,14 @@ export default function AboutScreen({ navigation }) {
             <Text style={styles.optionSubtitle}>About Our Gibi Gubaye</Text>
           </View>
         </View>
-        <MaterialCommunityIcons name="chevron-right" size={24} color="#008744" />
+        <MaterialCommunityIcons name="chevron-right" size={24} color={tc('#008744')} />
       </TouchableOpacity>
 
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: {
     flex: 1,
     backgroundColor: '#FAF9F5',

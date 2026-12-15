@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { themedCreate } from '../ThemeContext';
 
 const COLORS = {
   bg: '#FFFFFF',
@@ -53,7 +54,7 @@ export default function ZenaAbewScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: COLORS.bg },
   content: { paddingHorizontal: 16, paddingTop: 28, paddingBottom: 50 },
 

@@ -1,24 +1,33 @@
-import React, { useState } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, StatusBar, Image } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
+// Theme (light / dark) shared by every screen
+import { ThemeProvider, useTheme } from './ThemeContext';
+
+// Local notifications (prayer reminders + always-on Friday reminder)
+import { initNotifications } from './notificationService';
+
+import SettingsModal from './components/SettingsModal';
+
 // Screens
-import SupportScreen from './screens/SupportScreen';
-import WolkiteInfoScreen from './screens/WolkiteInfoScreen';
+import AboutScreen from './screens/AboutScreen';
+import AboutMahibereKidusanScreen from './screens/AboutMahibereKidusanScreen';
 import RegisterScreen from './screens/RegisterScreen';
 import CaseFormScreen from './screens/CaseFormScreen';
-import AboutScreen from './screens/AboutScreen';
+import WolkiteInfoScreen from './screens/WolkiteInfoScreen';
+import SupportScreen from './screens/SupportScreen';
 import QuestionSupportScreen from './screens/QuestionSupportScreen';
 import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
+import MehareneAbScreen from './screens/MehareneAbScreen';
 import OrthodoxAnswersScreen from './screens/OrthodoxAnswersScreen';
 import ProtestantQuestionsScreen from './screens/ProtestantQuestionsScreen';
 import IslamQuestionsScreen from './screens/IslamQuestionsScreen';
 import OnlyJesusQuestionsScreen from './screens/OnlyJesusQuestionsScreen';
 import AtheistQuestionsScreen from './screens/AtheistQuestionsScreen';
-import GeneralFaithQuestionsScreen from './screens/GeneralFaithQuestionsScreen';
 import TrinityQuestionsScreen from './screens/TrinityQuestionsScreen';
 import TrinityAnswer1Screen from './screens/TrinityAnswer1Screen';
 import TrinityAnswer2Screen from './screens/TrinityAnswer2Screen';
@@ -34,6 +43,28 @@ import TrinityAnswer11Screen from './screens/TrinityAnswer11Screen';
 import TrinityAnswer12Screen from './screens/TrinityAnswer12Screen';
 import TrinityAnswer13Screen from './screens/TrinityAnswer13Screen';
 import TrinityAnswer14Screen from './screens/TrinityAnswer14Screen';
+import ChristologyQuestionsScreen from './screens/ChristologyQuestionsScreen';
+import ChristologyAnswer1Screen from './screens/ChristologyAnswer1Screen';
+import ChristologyAnswer2Screen from './screens/ChristologyAnswer2Screen';
+import ChristologyAnswer3Screen from './screens/ChristologyAnswer3Screen';
+import ChristologyAnswer4Screen from './screens/ChristologyAnswer4Screen';
+import ChristologyAnswer5Screen from './screens/ChristologyAnswer5Screen';
+import ChristologyAnswer6Screen from './screens/ChristologyAnswer6Screen';
+import ChristologyAnswer7Screen from './screens/ChristologyAnswer7Screen';
+import ChristologyAnswer8Screen from './screens/ChristologyAnswer8Screen';
+import ChristologyAnswer9Screen from './screens/ChristologyAnswer9Screen';
+import ChristologyAnswer10Screen from './screens/ChristologyAnswer10Screen';
+import ChristologyAnswer11Screen from './screens/ChristologyAnswer11Screen';
+import ChristologyAnswer12Screen from './screens/ChristologyAnswer12Screen';
+import ChristologyAnswer13Screen from './screens/ChristologyAnswer13Screen';
+import ChristologyAnswer14Screen from './screens/ChristologyAnswer14Screen';
+import ChristologyAnswer15Screen from './screens/ChristologyAnswer15Screen';
+import ChristologyAnswer16Screen from './screens/ChristologyAnswer16Screen';
+import ChristologyAnswer17Screen from './screens/ChristologyAnswer17Screen';
+import ChristologyAnswer18Screen from './screens/ChristologyAnswer18Screen';
+import ChristologyAnswer19Screen from './screens/ChristologyAnswer19Screen';
+import ChristologyAnswer20Screen from './screens/ChristologyAnswer20Screen';
+import GeneralFaithQuestionsScreen from './screens/GeneralFaithQuestionsScreen';
 import GeneralFaithAnswer1Screen from './screens/GeneralFaithAnswer1Screen';
 import GeneralFaithAnswer2Screen from './screens/GeneralFaithAnswer2Screen';
 import GeneralFaithAnswer3Screen from './screens/GeneralFaithAnswer3Screen';
@@ -186,13 +217,19 @@ import ProtestantAnswer40Screen from './screens/ProtestantAnswer40Screen';
 import ProtestantAnswer41Screen from './screens/ProtestantAnswer41Screen';
 import ProtestantAnswer42Screen from './screens/ProtestantAnswer42Screen';
 import ProtestantAnswer43Screen from './screens/ProtestantAnswer43Screen';
-import SettingsModal from './components/SettingsModal';
-import MehareneAbScreen from './screens/MehareneAbScreen';
 import DepartmentsScreen from './screens/DepartmentsScreen';
+import AnnouncementsScreen from './screens/AnnouncementsScreen';
 import ExecutiveOfficeScreen from './screens/ExecutiveOfficeScreen';
 import EducationServiceScreen from './screens/EducationServiceScreen';
 import LanguageServiceScreen from './screens/LanguageServiceScreen';
 import MemberCareServiceScreen from './screens/MemberCareServiceScreen';
+import MezmurServiceScreen from './screens/MezmurServiceScreen';
+import DevelopmentServiceScreen from './screens/DevelopmentServiceScreen';
+import PropertyServiceScreen from './screens/PropertyServiceScreen';
+import BachCoordinatinServiceScreen from './screens/bach_coordinatinService';
+import ProfessionAndCharityServiceScreen from './screens/professionandcharityservice';
+import MonitoringServiceScreen from './screens/moniteringservice';
+import AuditServiceScreen from './screens/auditservice';
 import AlmesmayaScreen from './screens/AlmesmayaScreen';
 import AmeHawaryatScreen from './screens/AmeHawaryatScreen';
 import HereneosScreen from './screens/HereneosScreen';
@@ -270,14 +307,9 @@ import OneIncarnateNatureScreen from './screens/OneIncarnateNatureScreen';
 import WhoIsJesusScreen from './screens/WhoIsJesusScreen';
 import ChristReconciliationScreen from './screens/ChristReconciliationScreen';
 import John2017Screen from './screens/John2017Screen';
-import John1427Screen from './screens/John1427Screen';
 import Matt2746Screen from './screens/Matt2746Screen';
 import Eph13Screen from './screens/Eph13Screen';
 import John146Screen from './screens/John146Screen';
-import Rom834Screen from './screens/Rom834Screen';
-import Heb724Screen from './screens/Heb724Screen';
-import John121Screen from './screens/John121Screen';
-import Tim25Screen from './screens/Tim25Screen';
 import Heb57Screen from './screens/Heb57Screen';
 import Heb924Screen from './screens/Heb924Screen';
 import AcceptChristScreen from './screens/AcceptChristScreen';
@@ -369,29 +401,6 @@ import KissingTheCrossScreen from './screens/KissingTheCrossScreen';
 import BlessingWithCrossScreen from './screens/BlessingWithCrossScreen';
 import MaatebScreen from './screens/MaatebScreen';
 import CrossKillerOfFatherScreen from './screens/CrossKillerOfFatherScreen';
-
-import ChristologyQuestionsScreen from './screens/ChristologyQuestionsScreen';
-import ChristologyAnswer1Screen from './screens/ChristologyAnswer1Screen';
-import ChristologyAnswer2Screen from './screens/ChristologyAnswer2Screen';
-import ChristologyAnswer3Screen from './screens/ChristologyAnswer3Screen';
-import ChristologyAnswer4Screen from './screens/ChristologyAnswer4Screen';
-import ChristologyAnswer5Screen from './screens/ChristologyAnswer5Screen';
-import ChristologyAnswer6Screen from './screens/ChristologyAnswer6Screen';
-import ChristologyAnswer7Screen from './screens/ChristologyAnswer7Screen';
-import ChristologyAnswer8Screen from './screens/ChristologyAnswer8Screen';
-import ChristologyAnswer9Screen from './screens/ChristologyAnswer9Screen';
-import ChristologyAnswer10Screen from './screens/ChristologyAnswer10Screen';
-import ChristologyAnswer11Screen from './screens/ChristologyAnswer11Screen';
-import ChristologyAnswer12Screen from './screens/ChristologyAnswer12Screen';
-import ChristologyAnswer13Screen from './screens/ChristologyAnswer13Screen';
-import ChristologyAnswer14Screen from './screens/ChristologyAnswer14Screen';
-import ChristologyAnswer15Screen from './screens/ChristologyAnswer15Screen';
-import ChristologyAnswer16Screen from './screens/ChristologyAnswer16Screen';
-import ChristologyAnswer17Screen from './screens/ChristologyAnswer17Screen';
-import ChristologyAnswer18Screen from './screens/ChristologyAnswer18Screen';
-import ChristologyAnswer19Screen from './screens/ChristologyAnswer19Screen';
-import ChristologyAnswer20Screen from './screens/ChristologyAnswer20Screen';
-
 import SalvationQuestionsScreen from './screens/SalvationQuestionsScreen';
 import SalvationAnswer1Screen from './screens/SalvationAnswer1Screen';
 import SalvationAnswer2Screen from './screens/SalvationAnswer2Screen';
@@ -407,7 +416,6 @@ import SalvationAnswer11Screen from './screens/SalvationAnswer11Screen';
 import SalvationAnswer12Screen from './screens/SalvationAnswer12Screen';
 import SalvationAnswer13Screen from './screens/SalvationAnswer13Screen';
 import SalvationAnswer14Screen from './screens/SalvationAnswer14Screen';
-
 import MaryQuestionsScreen from './screens/MaryQuestionsScreen';
 import MaryAnswer1Screen from './screens/MaryAnswer1Screen';
 import MaryAnswer2Screen from './screens/MaryAnswer2Screen';
@@ -421,7 +429,6 @@ import MaryAnswer9Screen from './screens/MaryAnswer9Screen';
 import MaryAnswer10Screen from './screens/MaryAnswer10Screen';
 import MaryAnswer11Screen from './screens/MaryAnswer11Screen';
 import MaryAnswer12Screen from './screens/MaryAnswer12Screen';
-
 import SaintsQuestionsScreen from './screens/SaintsQuestionsScreen';
 import SaintsAnswer1Screen from './screens/SaintsAnswer1Screen';
 import SaintsAnswer2Screen from './screens/SaintsAnswer2Screen';
@@ -432,7 +439,6 @@ import SaintsAnswer6Screen from './screens/SaintsAnswer6Screen';
 import SaintsAnswer7Screen from './screens/SaintsAnswer7Screen';
 import SaintsAnswer8Screen from './screens/SaintsAnswer8Screen';
 import SaintsAnswer9Screen from './screens/SaintsAnswer9Screen';
-
 import ChurchQuestionsScreen from './screens/ChurchQuestionsScreen';
 import ChurchAnswer1Screen from './screens/ChurchAnswer1Screen';
 import ChurchAnswer2Screen from './screens/ChurchAnswer2Screen';
@@ -445,7 +451,6 @@ import ChurchAnswer8Screen from './screens/ChurchAnswer8Screen';
 import ChurchAnswer9Screen from './screens/ChurchAnswer9Screen';
 import ChurchAnswer10Screen from './screens/ChurchAnswer10Screen';
 import ChurchAnswer11Screen from './screens/ChurchAnswer11Screen';
-
 import GedlatDersanatQuestionsScreen from './screens/GedlatDersanatQuestionsScreen';
 import GedlatDersanatAnswer1Screen from './screens/GedlatDersanatAnswer1Screen';
 import GedlatDersanatAnswer2Screen from './screens/GedlatDersanatAnswer2Screen';
@@ -463,7 +468,6 @@ import GedlatDersanatAnswer13Screen from './screens/GedlatDersanatAnswer13Screen
 import GedlatDersanatAnswer14Screen from './screens/GedlatDersanatAnswer14Screen';
 import GedlatDersanatAnswer15Screen from './screens/GedlatDersanatAnswer15Screen';
 import GedlatDersanatAnswer16Screen from './screens/GedlatDersanatAnswer16Screen';
-
 import PrayerQuestionsScreen from './screens/PrayerQuestionsScreen';
 import PrayerAnswer1Screen from './screens/PrayerAnswer1Screen';
 import PrayerAnswer2Screen from './screens/PrayerAnswer2Screen';
@@ -477,7 +481,6 @@ import PrayerAnswer9Screen from './screens/PrayerAnswer9Screen';
 import PrayerAnswer10Screen from './screens/PrayerAnswer10Screen';
 import PrayerAnswer11Screen from './screens/PrayerAnswer11Screen';
 import PrayerAnswer12Screen from './screens/PrayerAnswer12Screen';
-
 import CommunionQuestionsScreen from './screens/CommunionQuestionsScreen';
 import CommunionAnswer1Screen from './screens/CommunionAnswer1Screen';
 import CommunionAnswer2Screen from './screens/CommunionAnswer2Screen';
@@ -492,8 +495,6 @@ import CommunionAnswer10Screen from './screens/CommunionAnswer10Screen';
 import CommunionAnswer11Screen from './screens/CommunionAnswer11Screen';
 import CommunionAnswer12Screen from './screens/CommunionAnswer12Screen';
 import CommunionAnswer13Screen from './screens/CommunionAnswer13Screen';
-
-
 import RepentanceQuestionsScreen from './screens/RepentanceQuestionsScreen';
 import RepentanceAnswer1Screen from './screens/RepentanceAnswer1Screen';
 import RepentanceAnswer2Screen from './screens/RepentanceAnswer2Screen';
@@ -501,7 +502,6 @@ import RepentanceAnswer3Screen from './screens/RepentanceAnswer3Screen';
 import RepentanceAnswer4Screen from './screens/RepentanceAnswer4Screen';
 import RepentanceAnswer5Screen from './screens/RepentanceAnswer5Screen';
 import RepentanceAnswer6Screen from './screens/RepentanceAnswer6Screen';
-
 import BaptismQuestionsScreen from './screens/BaptismQuestionsScreen';
 import BaptismAnswer1Screen from './screens/BaptismAnswer1Screen';
 import BaptismAnswer2Screen from './screens/BaptismAnswer2Screen';
@@ -529,17 +529,15 @@ import {
   HolyCrossListScreen,
 } from './screens/TeachingScreens';
 
-import AnnouncementsScreen from "./screens/AnnouncementsScreen";
-
 const Stack = createNativeStackNavigator();
 
-// Light, centered header used by the teaching list screens
-const listHeader = (title) => ({
+// Centered header used by the teaching list screens (light / dark aware)
+const makeListHeader = (isDark) => (title) => ({
   title,
   headerTitleAlign: 'center',
   headerShadowVisible: false,
-  headerStyle: { backgroundColor: '#F7F9FA' },
-  headerTintColor: '#1B2430',
+  headerStyle: { backgroundColor: isDark ? '#1E1E1E' : '#F7F9FA' },
+  headerTintColor: isDark ? '#EEEEEE' : '#1B2430',
   headerTitleStyle: { fontWeight: '800', fontSize: 18 },
 });
 
@@ -555,11 +553,14 @@ const menuItems = [
   { id: '13', title: 'መሐረነ አብ', icon: 'cross', screen: 'MehareneAb' },
   { id: '9', title: 'መዝሙራት', icon: 'music-note', screen: 'Hymns' },
   { id: '10', title: 'ግቢ ጉባኤውን ለመረዳት', icon: 'hand-heart', screen: 'Support' },
+  { id: '14', title: 'ስለ ማኅበረ ቅዱሳን', icon: 'account-group', screen: 'AboutMahibereKidusan' },
   { id: '11', title: 'የግቢ ጉባኤውን ታሪክ እና ደረጃ', icon: 'history', screen: 'History' },
   { id: '12', title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?', icon: 'comment-question-outline', screen: 'Feedback' },
 ];
 
-function HomeScreen({ navigation, isDarkMode, setIsDarkMode }) {
+function HomeScreen({ navigation }) {
+  // Dark mode now comes from the shared theme context
+  const { isDarkMode, setIsDarkMode } = useTheme();
   const [modalVisible, setModalVisible] = useState(false);
 
   const dynamicStyles = {
@@ -594,6 +595,8 @@ function HomeScreen({ navigation, isDarkMode, setIsDarkMode }) {
       navigation.navigate('Departments');
     } else if (screen === 'Announcements') {
       navigation.navigate('Announcements');
+    } else if (screen === 'AboutMahibereKidusan') {
+      navigation.navigate('AboutMahibereKidusan');
     } else {
       alert(`${title} ገጽ በቅርብ ቀን ይዘጋጃል!`);
     }
@@ -673,31 +676,47 @@ function HomeScreen({ navigation, isDarkMode, setIsDarkMode }) {
   );
 }
 
-export default function App() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+function AppNavigator() {
+  const { isDarkMode } = useTheme();
+  const listHeader = makeListHeader(isDarkMode);
+
+  // Ask for notification permission and re-apply saved reminders + the Friday reminder on every app start
+  useEffect(() => {
+    initNotifications();
+  }, []);
+
+  const baseTheme = isDarkMode ? DarkTheme : DefaultTheme;
+  const navTheme = {
+    ...baseTheme,
+    colors: {
+      ...baseTheme.colors,
+      background: isDarkMode ? '#121212' : '#FAF9F6',
+      card: isDarkMode ? '#00332C' : '#004D40',
+      text: '#FFFFFF',
+    },
+  };
 
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
+      <NavigationContainer key={isDarkMode ? 'dark' : 'light'} theme={navTheme}>
         <Stack.Navigator
           initialRouteName="Home"
           screenOptions={{
-            headerStyle: { backgroundColor: '#004D40' },
+            headerStyle: { backgroundColor: isDarkMode ? '#00332C' : '#004D40' },
             headerTintColor: '#fff',
             headerTitleStyle: { fontWeight: 'bold' },
+            contentStyle: { backgroundColor: isDarkMode ? '#121212' : '#FAF9F6' },
           }}
         >
-          <Stack.Screen name="Home" options={{ headerShown: false }}>
-            {(props) => <HomeScreen {...props} isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />}
-          </Stack.Screen>
-
+          <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
           <Stack.Screen name="About" component={AboutScreen} options={{ title: 'ስለ ወልቂጤ ዩኒቨርሲቲ' }} />
+          <Stack.Screen name="AboutMahibereKidusan" component={AboutMahibereKidusanScreen} options={{ title: 'ስለ ማኅበረ ቅዱሳን' }} />
           <Stack.Screen name="Register" component={RegisterScreen} options={{ title: 'አዲስ ተመዝጋቢ' }} />
           <Stack.Screen name="CaseForm" component={CaseFormScreen} options={{ title: 'የኬዝ መመዝገቢያ ፎርም' }} />
           <Stack.Screen name="WolkiteInfo" component={WolkiteInfoScreen} options={{ title: 'ስለ ወልቂጤ ዩኒቨርሲቲ' }} />
           <Stack.Screen name="Support" component={SupportScreen} options={{ title: 'ግቢ ጉባኤውን ለመረዳት' }} />
           <Stack.Screen name="Feedback" component={QuestionSupportScreen} options={{ title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?' }} />
-          <Stack.Screen name="HaymanoteAbew" component={HaymanoteAbewScreen} options={{ title: 'ሃይማኖተ አበው' }} />
+          <Stack.Screen name="HaymanoteAbew" component={HaymanoteAbewScreen} options={{ title: 'ሃይማኖተ አበው', headerStyle: { backgroundColor: isDarkMode ? '#141C36' : '#1F2F5C' } }} />
           <Stack.Screen name="MehareneAb" component={MehareneAbScreen} options={{ title: 'መሐረነ አብ' }} />
           <Stack.Screen name="OrthodoxAnswers" component={OrthodoxAnswersScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantQuestions" component={ProtestantQuestionsScreen} options={{ headerShown: false }} />
@@ -722,8 +741,7 @@ export default function App() {
           <Stack.Screen name="TrinityAnswer13" component={TrinityAnswer13Screen} options={{ headerShown: false }} />
           <Stack.Screen name="TrinityAnswer14" component={TrinityAnswer14Screen} options={{ headerShown: false }} />
 
-          {/* በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች
-              (ChristologyAnswer{n} screens are registered here as you create them: 1-20) */}
+          {/* በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="ChristologyQuestions" component={ChristologyQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ChristologyAnswer1" component={ChristologyAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChristologyAnswer2" component={ChristologyAnswer2Screen} options={{ headerShown: false }} />
@@ -908,6 +926,13 @@ export default function App() {
           <Stack.Screen name="EducationService" component={EducationServiceScreen} options={{ title: 'የትምህርትና ሐዋርያዊ አገልግሎት ክፍል' }} />
           <Stack.Screen name="LanguageService" component={LanguageServiceScreen} options={{ title: 'የቋንቋዎችና ልዩ ፍላጎቶች አገልግሎት ክፍል' }} />
           <Stack.Screen name="MemberCareService" component={MemberCareServiceScreen} options={{ title: 'የአባላት እንክብካቤ፣ ምክክርና አቅም ማጎልበቻ ክፍል' }} />
+          <Stack.Screen name="MezmurService" component={MezmurServiceScreen} options={{ title: 'የመዝሙርና ኪነ ጥበብ አገልግሎት ክፍል' }} />
+          <Stack.Screen name="DevelopmentService" component={DevelopmentServiceScreen} options={{ title: 'የልማትና ኢንቨስትመንት አገልግሎት ክፍል' }} />
+          <Stack.Screen name="PropertyService" component={PropertyServiceScreen} options={{ title: 'የንብረት አስተዳደር አገልግሎት ክፍል' }} />
+          <Stack.Screen name="BachCoordinatinService" component={BachCoordinatinServiceScreen} options={{ title: 'የባች ማስተባበሪያ አገልግሎት ክፍል' }} />
+          <Stack.Screen name="ProfessionAndCharityService" component={ProfessionAndCharityServiceScreen} options={{ title: 'የሙያና በጎ አድራጎት አገልግሎት ክፍል' }} />
+          <Stack.Screen name="MonitoringService" component={MonitoringServiceScreen} options={{ title: 'የቁጥጥርና ክትትል አገልግሎት ክፍል' }} />
+          <Stack.Screen name="AuditService" component={AuditServiceScreen} options={{ title: 'የኦዲት አገልግሎት ክፍል' }} />
 
           {/* ሃይማኖተ አበው የንባብ ገጾች */}
           <Stack.Screen name="AlmesmayaScreen" component={AlmesmayaScreen} options={{ title: 'እልመስጦአግያ' }} />
@@ -999,7 +1024,6 @@ export default function App() {
           <Stack.Screen name="Eph13" component={Eph13Screen} options={{ title: 'የኢየሱስ ክርስቶስ አምላክና አባት' }} />
           <Stack.Screen name="John146" component={John146Screen} options={{ title: 'በእርሱ በቀር ወደ አብ የሚመጣ የለም' }} />
           <Stack.Screen name="Rom834" component={ChristologyAnswer10Screen} options={{ headerShown: false }} />
-          {/* Heb724 now opens the new Answer-9 screen (same UI as the other Christology answers) */}
           <Stack.Screen name="Heb724" component={ChristologyAnswer9Screen} options={{ headerShown: false }} />
           <Stack.Screen name="John121Screen" component={ChristologyAnswer11Screen} options={{ headerShown: false }} />
           <Stack.Screen name="Tim25" component={ChristologyAnswer14Screen} options={{ headerShown: false }} />
@@ -1157,7 +1181,7 @@ export default function App() {
           <Stack.Screen name="MaryAnswer11" component={MaryAnswer11Screen} options={{ headerShown: false }} />
           <Stack.Screen name="MaryAnswer12" component={MaryAnswer12Screen} options={{ headerShown: false }} />
 
-          {/* በቅዱሳን፤ መላእክትና አማላጅነት ላይ የሚነሱ ጥያቄዎች (SaintsAnswer{n} screens are registered here as you create them: 1-9) */}
+          {/* በቅዱሳን፤ መላእክትና አማላጅነት ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="SaintsQuestions" component={SaintsQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="SaintsAnswer1" component={SaintsAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SaintsAnswer2" component={SaintsAnswer2Screen} options={{ headerShown: false }} />
@@ -1169,7 +1193,7 @@ export default function App() {
           <Stack.Screen name="SaintsAnswer8" component={SaintsAnswer8Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SaintsAnswer9" component={SaintsAnswer9Screen} options={{ headerShown: false }} />
 
-          {/* ስለ ቤተ ክርስቲያንና ሐዋርያዊ ቅብብሎሽ የሚነሱ ጥያቄዎች (ChurchAnswer{n} screens are registered here as you create them: 1-11) */}
+          {/* ስለ ቤተ ክርስቲያንና ሐዋርያዊ ቅብብሎሽ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="ChurchQuestions" component={ChurchQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ChurchAnswer1" component={ChurchAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChurchAnswer2" component={ChurchAnswer2Screen} options={{ headerShown: false }} />
@@ -1183,7 +1207,7 @@ export default function App() {
           <Stack.Screen name="ChurchAnswer10" component={ChurchAnswer10Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChurchAnswer11" component={ChurchAnswer11Screen} options={{ headerShown: false }} />
 
-          {/* በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች (GedlatDersanatAnswer{n} screens are registered here as you create them: 1-16) */}
+          {/* በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="GedlatDersanatQuestions" component={GedlatDersanatQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer1" component={GedlatDersanatAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer2" component={GedlatDersanatAnswer2Screen} options={{ headerShown: false }} />
@@ -1202,7 +1226,7 @@ export default function App() {
           <Stack.Screen name="GedlatDersanatAnswer15" component={GedlatDersanatAnswer15Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer16" component={GedlatDersanatAnswer16Screen} options={{ headerShown: false }} />
 
-          {/* ስለ ጸሎትና ጸሎተ ፍትሐት የሚነሱ ጥያቄዎች (PrayerAnswer{n} screens are registered here as you create them: 1-12) */}
+          {/* ስለ ጸሎትና ጸሎተ ፍትሐት የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="PrayerQuestions" component={PrayerQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="PrayerAnswer1" component={PrayerAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="PrayerAnswer2" component={PrayerAnswer2Screen} options={{ headerShown: false }} />
@@ -1217,7 +1241,7 @@ export default function App() {
           <Stack.Screen name="PrayerAnswer11" component={PrayerAnswer11Screen} options={{ headerShown: false }} />
           <Stack.Screen name="PrayerAnswer12" component={PrayerAnswer12Screen} options={{ headerShown: false }} />
 
-          {/* በምሥጢረ ቁርባን ላይ የሚነሱ ጥያቄዎች (CommunionAnswer{n} screens are registered here as you create them: 1-13) */}
+          {/* በምሥጢረ ቁርባን ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="CommunionQuestions" component={CommunionQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer1" component={CommunionAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer2" component={CommunionAnswer2Screen} options={{ headerShown: false }} />
@@ -1241,7 +1265,7 @@ export default function App() {
           <Stack.Screen name="RepentanceAnswer5" component={RepentanceAnswer5Screen} options={{ headerShown: false }} />
           <Stack.Screen name="RepentanceAnswer6" component={RepentanceAnswer6Screen} options={{ headerShown: false }} />
 
-          {/* ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች (BaptismAnswer{n} screens are registered here as you create them: 1-6) */}
+          {/* ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="BaptismQuestions" component={BaptismQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer1" component={BaptismAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer2" component={BaptismAnswer2Screen} options={{ headerShown: false }} />
@@ -1249,9 +1273,19 @@ export default function App() {
           <Stack.Screen name="BaptismAnswer4" component={BaptismAnswer4Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer5" component={BaptismAnswer5Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer6" component={BaptismAnswer6Screen} options={{ headerShown: false }} />
+
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
+  );
+}
+
+// Root: wraps the whole navigator in the theme provider so every screen can read dark mode
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppNavigator />
+    </ThemeProvider>
   );
 }
 

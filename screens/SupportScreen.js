@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Alert, Clipboard } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 export default function SupportScreen({ navigation }) {
   const accountNumber = '1000467682028';
@@ -16,7 +17,7 @@ export default function SupportScreen({ navigation }) {
       {/* Top Banner Card */}
       <View style={styles.bannerCard}>
         <View style={styles.bannerIconBox}>
-          <MaterialCommunityIcons name="hand-heart" size={28} color="#FFF" />
+          <MaterialCommunityIcons name="hand-heart" size={28} color={tc('#FFF')} />
         </View>
         <View style={styles.bannerTextContainer}>
           <Text style={styles.bannerTitle}>ግቢ ጉባኤውን ለመረዳት</Text>
@@ -38,7 +39,7 @@ export default function SupportScreen({ navigation }) {
         {/* Account Box */}
         <View style={styles.accountBox}>
           <View style={styles.accountHeaderRow}>
-            <MaterialCommunityIcons name="bank" size={22} color="#004D40" />
+            <MaterialCommunityIcons name="bank" size={22} color={tc('#004D40')} />
             <Text style={styles.accountHeaderTitle}>የባንክ አካውንት መረጃ</Text>
           </View>
           
@@ -50,7 +51,7 @@ export default function SupportScreen({ navigation }) {
           </Text>
 
           <TouchableOpacity style={styles.copyButton} onPress={copyToClipboard}>
-            <MaterialCommunityIcons name="content-copy" size={16} color="#FFF" />
+            <MaterialCommunityIcons name="content-copy" size={16} color={tc('#FFF')} />
             <Text style={styles.copyButtonText}>አካውንት ቁጥር ቅዳ (Copy)</Text>
           </TouchableOpacity>
         </View>
@@ -70,7 +71,7 @@ export default function SupportScreen({ navigation }) {
           style={styles.backButton} 
           onPress={() => navigation.goBack()}
         >
-          <MaterialCommunityIcons name="arrow-left" size={18} color="#004D40" />
+          <MaterialCommunityIcons name="arrow-left" size={18} color={tc('#004D40')} />
           <Text style={styles.backButtonText}>ወደ ዋናው ገጽ ተመለስ</Text>
         </TouchableOpacity>
 
@@ -80,7 +81,7 @@ export default function SupportScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: {
     flex: 1,
     backgroundColor: '#FAF9F5',

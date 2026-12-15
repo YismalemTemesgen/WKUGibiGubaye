@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import QRCode from 'react-native-qrcode-svg';
+import { themedCreate, tc } from '../ThemeContext';
 
 // Telegram Integration Keys from .env
 const BOT_TOKEN = process.env.EXPO_PUBLIC_BOT_TOKEN_CASE;
@@ -179,12 +180,12 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
 
         <View style={styles.buttonRow}>
           <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
-            <MaterialCommunityIcons name="arrow-left" size={20} color="#333" />
+            <MaterialCommunityIcons name="arrow-left" size={20} color={tc('#333')} />
             <Text style={styles.backBtnText}>ተመለስ</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.submitBtn} onPress={() => setReceipt(null)}>
-            <MaterialCommunityIcons name="plus" size={18} color="#FFF" style={{ marginRight: 6 }} />
+            <MaterialCommunityIcons name="plus" size={18} color={tc('#FFF')} style={{ marginRight: 6 }} />
             <Text style={styles.submitBtnText}>አዲስ ኬዝ</Text>
           </TouchableOpacity>
         </View>
@@ -319,7 +320,7 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
           onPress={() => navigation.goBack()}
           disabled={loading}
         >
-          <MaterialCommunityIcons name="arrow-left" size={20} color="#333" />
+          <MaterialCommunityIcons name="arrow-left" size={20} color={tc('#333')} />
           <Text style={styles.backBtnText}>ተመለስ</Text>
         </TouchableOpacity>
 
@@ -329,10 +330,10 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
           disabled={loading}
         >
           {loading ? (
-            <ActivityIndicator color="#FFF" />
+            <ActivityIndicator color={tc('#FFF')} />
           ) : (
             <>
-              <MaterialCommunityIcons name="send" size={18} color="#FFF" style={{ marginRight: 6 }} />
+              <MaterialCommunityIcons name="send" size={18} color={tc('#FFF')} style={{ marginRight: 6 }} />
               <Text style={styles.submitBtnText}>አስገባ</Text>
             </>
           )}
@@ -342,7 +343,7 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
   scrollContent: { padding: 16 },
   inputGroup: { marginBottom: 16 },

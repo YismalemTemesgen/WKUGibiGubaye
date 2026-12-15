@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 export default function QuestionSupportScreen() {
   const [activeTab, setActiveTab] = useState('tiyakewoch'); // 'tiyakewoch' | 'teyik' | 'melis'
@@ -110,13 +111,13 @@ export default function QuestionSupportScreen() {
             {!userProfile ? (
               /* ገና ካልገባ የ Google መግቢያ ያሳያል */
               <View style={styles.authCard}>
-                <MaterialCommunityIcons name="google" size={48} color="#EA4335" />
+                <MaterialCommunityIcons name="google" size={48} color={tc('#EA4335')} />
                 <Text style={styles.authTitle}>እባክዎን ይግቡ</Text>
                 <Text style={styles.authSub}>
                   ጥያቄ ለመጠየቅ አሊያም ለሌሎች መልስ ለመስጠት እባክዎን በ Google አካውንትዎ ይግቡ።
                 </Text>
                 <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin}>
-                  <MaterialCommunityIcons name="google" size={20} color="#004D40" />
+                  <MaterialCommunityIcons name="google" size={20} color={tc('#004D40')} />
                   <Text style={styles.googleButtonText}>በ Google ይጠቀሙ</Text>
                 </TouchableOpacity>
               </View>
@@ -145,13 +146,13 @@ export default function QuestionSupportScreen() {
             {!userProfile ? (
               /* ገና ካልገባ የ Google መግቢያ ያሳያል */
               <View style={styles.authCard}>
-                <MaterialCommunityIcons name="shield-account" size={48} color="#004D40" />
+                <MaterialCommunityIcons name="shield-account" size={48} color={tc('#004D40')} />
                 <Text style={styles.authTitle}>የመምህራን መግቢያ</Text>
                 <Text style={styles.authSub}>
                   ያልተመለሱ ጥያቄዎችን ለመመለስ በ Google አካውንትዎ ይግቡ።
                 </Text>
                 <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin}>
-                  <MaterialCommunityIcons name="google" size={20} color="#004D40" />
+                  <MaterialCommunityIcons name="google" size={20} color={tc('#004D40')} />
                   <Text style={styles.googleButtonText}>በ Google ይጠቀሙ</Text>
                 </TouchableOpacity>
               </View>
@@ -232,7 +233,7 @@ export default function QuestionSupportScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
   mainContent: { flex: 1, padding: 14 },
   topBanner: { backgroundColor: '#004D40', padding: 16, borderRadius: 16, marginBottom: 14 },

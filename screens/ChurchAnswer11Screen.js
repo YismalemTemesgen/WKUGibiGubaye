@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import AnswerLayout, { P } from './AnswerLayout';
+import { themedCreate } from '../ThemeContext';
 
 const Hl = ({ children }) => <Text style={styles.hl}>{children}</Text>;
 
@@ -59,7 +60,7 @@ export default function ChurchAnswer11Screen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   hl: { color: '#00897B', fontWeight: '700' },
   verseBox: {
     backgroundColor: '#F0FAF8',

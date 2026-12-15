@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 const departmentItems = [
   { id: '2', title: 'የሥራ አስፈጻሚ ጽ/ቤት', screen: 'ExecutiveOffice' },
@@ -37,7 +38,7 @@ export default function DepartmentsScreen({ navigation }) {
             onPress={() => handlePress(item.screen, item.title)}
           >
             <View style={styles.iconBox}>
-              <MaterialCommunityIcons name="book-open-page-variant" size={24} color="#004D40" />
+              <MaterialCommunityIcons name="book-open-page-variant" size={24} color={tc('#004D40')} />
             </View>
             <Text style={styles.cardTitle}>{item.title}</Text>
             <Text style={styles.arrowText}>›</Text>
@@ -48,7 +49,7 @@ export default function DepartmentsScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
   scrollContainer: { padding: 16 },
   card: {

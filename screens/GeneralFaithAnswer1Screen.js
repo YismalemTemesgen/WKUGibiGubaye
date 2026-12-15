@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import AnswerLayout, { P, B } from './AnswerLayout';
+import { themedCreate } from '../ThemeContext';
 
 /* Highlighted Bible verse box (teal bar on the left) */
 function Verse({ children }) {
@@ -90,7 +91,7 @@ export default function GeneralFaithAnswer1Screen({ navigation }) {
   );
 }
 
-const local = StyleSheet.create({
+const local = themedCreate({
   verseBox: {
     backgroundColor: '#F0FBFA',
     borderLeftWidth: 5,

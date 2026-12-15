@@ -12,6 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { C, styles } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 /* ───────────────────────── Data ─────────────────────────
    Each question opens `ChristologyAnswer{n}`, unless a second value
@@ -205,7 +206,7 @@ export default function ChristologyQuestionsScreen({ navigation }) {
 }
 
 /* Only the number text is styled locally; everything else comes from answersTheme */
-const local = StyleSheet.create({
+const local = themedCreate({
   badgeNum: {
     fontSize: 15,
     fontWeight: '800',

@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, ScrollView, Pressable, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 /* **...** marks the teal highlighted words.
    Works with plain strings AND mixed children (strings + <B>/<Text> elements). */
@@ -41,7 +42,7 @@ export default function GedlatAnswerLayout({ navigation, question, children }) {
       <StatusBar barStyle="dark-content" backgroundColor="#EDE9E3" />
       <View style={styles.header}>
         <Pressable onPress={() => navigation.goBack()} hitSlop={12} style={styles.back}>
-          <MaterialCommunityIcons name="arrow-left" size={24} color="#26211F" />
+          <MaterialCommunityIcons name="arrow-left" size={24} color={tc('#26211F')} />
         </Pressable>
         <Text style={styles.headerTitle}>ኦርቶዶክሳዊ መልሶች</Text>
         <View style={styles.back} />
@@ -58,7 +59,7 @@ export default function GedlatAnswerLayout({ navigation, question, children }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#F7F5F0' },
   header: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#EDE9E3', padding: 14, borderBottomWidth: 1, borderBottomColor: '#DDD8D0' },
   back: { width: 32 },

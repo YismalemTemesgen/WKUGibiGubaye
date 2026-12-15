@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 export default function WolkiteInfoScreen({ navigation }) {
   return (
@@ -9,7 +10,7 @@ export default function WolkiteInfoScreen({ navigation }) {
       {/* Top Banner */}
       <View style={styles.bannerCard}>
         <View style={styles.bannerIconBox}>
-          <MaterialCommunityIcons name="office-building" size={28} color="#FFF" />
+          <MaterialCommunityIcons name="office-building" size={28} color={tc('#FFF')} />
         </View>
         <View style={styles.bannerTextContainer}>
           <Text style={styles.optionTag}>አማራጭ 1</Text>
@@ -59,7 +60,7 @@ export default function WolkiteInfoScreen({ navigation }) {
           style={styles.backButtonContainer} 
           onPress={() => navigation.goBack()}
         >
-          <MaterialCommunityIcons name="arrow-left" size={20} color="#008744" />
+          <MaterialCommunityIcons name="arrow-left" size={20} color={tc('#008744')} />
           <Text style={styles.backButtonText}>ወደ ንኡስ ምርጫ ተመለስ</Text>
         </TouchableOpacity>
 
@@ -69,7 +70,7 @@ export default function WolkiteInfoScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: {
     flex: 1,
     backgroundColor: '#FAF9F5',

@@ -3,6 +3,7 @@ import { Text, View, ScrollView, Pressable, StatusBar, StyleSheet } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { C, styles } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 /* ───────────────────────── Text helpers ─────────────────────────
    <P>      paragraph
@@ -75,7 +76,7 @@ export default function AnswerLayout({ navigation, question, children }) {
   );
 }
 
-const local = StyleSheet.create({
+const local = themedCreate({
   header: {
     backgroundColor: C.hero,
     flexDirection: 'row',

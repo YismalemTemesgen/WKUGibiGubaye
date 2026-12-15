@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable, StatusBar, StyleSheet } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { C } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 const QUESTION = "ኢየሱስ 'የሰው ልጅ' (Son of Man) ተብሎ መጠራቱ ፍጹም ፍጡር መሆኑን አያረጋግጥም?";
 
@@ -113,7 +114,7 @@ export default function IslamAnswer19Screen({ navigation }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = themedCreate({
   container: { flex: 1, backgroundColor: C.parchment },
   header: {
     flexDirection: 'row',

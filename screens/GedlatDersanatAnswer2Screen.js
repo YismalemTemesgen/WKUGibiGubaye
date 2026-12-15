@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, ScrollView, Pressable, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 const QUESTION = 'ድርሳን ምንድነው? በቤተ ክርስቲያን ሥርዓተ አምልኮና አስተምህሮ ያለው ሥፍራ ምን ያህል ነው?';
 
@@ -22,7 +23,7 @@ const Point = ({ n, title, children }) => (
 
 const Bullet = ({ children }) => (
   <View style={styles.bulletRow}>
-    <MaterialCommunityIcons name="rhombus-outline" size={13} color="#00796B" style={styles.bulletIcon} />
+    <MaterialCommunityIcons name="rhombus-outline" size={13} color={tc('#00796B')} style={styles.bulletIcon} />
     <Text style={styles.bulletText}>{children}</Text>
   </View>
 );
@@ -34,7 +35,7 @@ export default function GedlatDersanatAnswer2Screen({ navigation }) {
 
       <View style={styles.header}>
         <Pressable onPress={() => navigation.goBack()} hitSlop={12} style={styles.back}>
-          <MaterialCommunityIcons name="arrow-left" size={24} color="#26211F" />
+          <MaterialCommunityIcons name="arrow-left" size={24} color={tc('#26211F')} />
         </Pressable>
         <Text style={styles.headerTitle}>ኦርቶዶክሳዊ መልሶች</Text>
         <View style={styles.back} />
@@ -67,7 +68,7 @@ export default function GedlatDersanatAnswer2Screen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#F7F5F0' },
   header: {
     flexDirection: 'row',

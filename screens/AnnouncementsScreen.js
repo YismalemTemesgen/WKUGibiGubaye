@@ -9,6 +9,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
 import { db } from "../firebaseConfig";
+import { themedCreate, tc } from '../ThemeContext';
 
 export default function AnnouncementsScreen() {
   const [announcements, setAnnouncements] = useState([]);
@@ -75,7 +76,7 @@ export default function AnnouncementsScreen() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#1E3A8A" />
+        <ActivityIndicator size="large" color={tc('#1E3A8A')} />
         <Text style={styles.loadingText}>ማስታወቂያዎችን በመጫን ላይ...</Text>
       </View>
     );
@@ -97,7 +98,7 @@ export default function AnnouncementsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: {
     flex: 1,
     backgroundColor: "#F3F4F6",

@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 export default function ChristologyScreen() {
   return (
@@ -81,14 +82,14 @@ export default function ChristologyScreen() {
           </Text>
 
           <View style={styles.bulletRow}>
-            <MaterialCommunityIcons name="checkbox-marked-circle" size={18} color="#004D40" style={styles.bulletIcon} />
+            <MaterialCommunityIcons name="checkbox-marked-circle" size={18} color={tc('#004D40')} style={styles.bulletIcon} />
             <Text style={styles.bulletText}>
               <Text style={styles.boldText}>ቀዳማዊው ልደት፡</Text> ከዘመናት አስቀድሞ ያለ እናት ከአብ ብቻ የተወለደበት ሲሆን፣ ይህ የመለኮታዊ ባሕርይ፣ ዘለዓለማዊነትንና ከአብ ጋር ያለውን የአንድነት ምሥጢር ያረጋግጣል።
             </Text>       
           </View>
 
           <View style={styles.bulletRow}>
-            <MaterialCommunityIcons name="checkbox-marked-circle" size={18} color="#004D40" style={styles.bulletIcon} />
+            <MaterialCommunityIcons name="checkbox-marked-circle" size={18} color={tc('#004D40')} style={styles.bulletIcon} />
             <Text style={styles.bulletText}>
               <Text style={styles.boldText}>ድኅራዊው ልደት፡</Text> በዘመኑ ፍጻሜ ያለ አባት ከእመቤታችን ከቅድስት ድንግል ማርያም የሥጋ ልደት ነው። ይህ ደግሞ እግዚአብሔር ለድኅነታችን ሲል የሰውን ባሕርይ ገንዘቡ ያደረገበትን ሥጋዌ ምሥጢር ያስረዳል።
             </Text>
@@ -212,7 +213,7 @@ export default function ChristologyScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
   scrollContainer: { padding: 16, paddingBottom: 30 },
   mainTitle: { 

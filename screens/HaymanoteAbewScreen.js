@@ -1,263 +1,206 @@
 import React from 'react';
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Alert } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Text, View, FlatList, TouchableOpacity } from 'react-native';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
-// ከምስሎቹ የተወጡት 58ቱ የቅዱሳን አበው ስሞች
-const fathersList = [
-  'እልመስጦአግያ',
-  'አመ ሐዋርያት',
-  'ሃይማኖተ አበው ዘቅዱስ ሄሬኔዎስ',
-  'ሃይማኖተ አበው ዘቅዱስ አጢፎስ',
-  'ሃይማኖተ አበው ዘቅዱስ አርክያኦስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዲዮናስዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ እግናጥዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ገርጎሪዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ እስክንድሮስ',
-  'ሃይማኖተ አበው ዘሠለስቱ ምዕት',
-  'ሃይማኖተ አበው ዘቅዱስ አትናቴዎስ',
-  'ሃይማኖተ አበው ዘቅዱስ ባስልዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ገርጎሪዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ፊሊክስ',
-  'ሃይማኖተ አበው ዘቅዱስ አቡሊዲስ',
-  'ሃይማኖተ አበው ዘቅዱስ እያክንድሮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ሰልብስትሮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ቪጣሊስ',
-  'ሃይማኖተ አበው ዘቅዱስ ኤፍሬም',
-  'ሃይማኖተ አበው ዘቅዱስ ኤራቅሊስ',
-  'ሃይማኖተ አበው ዘቅዱስ ሳዌርያኖስ',
-  'ሃይማኖተ አበው ዘቅዱስ አፍሮንዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ',
-  'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ኤጲፋንዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዘገርጎሪዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ አፈወርቅ',
-  'ሃይማኖተ አበው ዘቅዱስ ቴዎፍሎስ',
-  'ሃይማኖተ አበው ዘቅዱስ ቄርሎስ',
-  'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ሳይረስ',
-  'ሃይማኖተ አበው ዘቅዱስ ያዕቆብ',
-  'ሃይማኖተ አበው ዘቅዱስ ብንያሚ',
-  'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ',
-  'ሃይማኖተ አበው ዘቅዱስ ኪራኮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ',
-  'ሃይማኖተ አበው ዘአባ ገብርኤል',
-  'ሃይማኖተ አበው ዘቅዱስ ቆዝሞስ',
-  'ሃይማኖተ አበው ዘቅዱስ ባስልዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ቆዝሞስ',
-  'ሃይማኖተ አበው ዘቅዱስ መቃርስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ሚናስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ',
-  'ሃይማኖተ አበው ዘቅዱስ ፊላታዎስ',
-  'ሃይማኖተ አበው ዘቅዱስ አትናቴዎስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዘካርያስ',
-  'ሃይማኖተ አበው ዘቅዱስ ሰኑትዩ',
-  'ሃይማኖተ አበው ዘቅዱስ ዲዮናስዮስ',
-  'ሃይማኖተ አበው ዘቅዱስ አክርስቶዶሎስ',
-  'ሃይማኖተ አበው ዘቅዱስ ዘዮሐንስ',
-  'ሃይማኖተ አበው ዘቅዱስ ሐቢብ',
-  'ሃይማኖተ አበው ዘዘካርያስ ይህያ',
-  'ቃለ ግዘት',
-  'ስምዓት'
+const COLORS = {
+  bg: '#F7F9FA',
+  card: '#FFFFFF',
+  teal: '#0F7B72',
+  tealSoft: '#E4F2F1',
+  gold: '#D4A82C',
+  text: '#1B2430',
+  // header banner (deep navy + gold instead of green)
+  navy: '#1F2F5C',
+  navySoft: '#C9D3F0',
+  goldBright: '#FFD76A',
+};
+
+// Each father: the title shown on the card + the screen registered in App.js.
+// Navigation is by screen name (not by matching text), so duplicate names
+// (ዮሐንስ, ቴዎዶስዮስ, ዲዮስቆሮስ ...) always open the correct screen.
+const FATHERS = [
+  { title: 'እልመስጦአግያ', screen: 'AlmesmayaScreen' },
+  { title: 'አመ ሐዋርያት', screen: 'AmeHawaryatScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ሄሬኔዎስ', screen: 'HereneosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ አጢፎስ', screen: 'AtifosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ አርክያኦስ', screen: 'ArkyaosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዲዮናስዮስ', screen: 'DiyonasayosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ እግናጥዮስ', screen: 'IgnatyosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ገርጎሪዮስ', screen: 'GergoriosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ እስክንድሮስ', screen: 'EskendrosScreen' },
+  { title: 'ሃይማኖተ አበው ዘሠለስቱ ምዕት', screen: 'SelesTuMietScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ አትናቴዎስ', screen: 'AtnatewosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ባስልዮስ', screen: 'BasleyosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ገርጎሪዮስ', screen: 'Gergorios2Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ፊሊክስ', screen: 'FeliksScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ አቡሊዲስ', screen: 'AbulidisScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ እያክንድሮስ', screen: 'EyakndrosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ሰልብስትሮስ', screen: 'SelbestrosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ቪጣሊስ', screen: 'VetalisScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ኤፍሬም', screen: 'EfremScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ኤራቅሊስ', screen: 'EraqlisScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ሳዌርያኖስ', screen: 'SablinosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ አፍሮንዮስ', screen: 'AfronyosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ', screen: 'YohannesScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ', screen: 'TewodosyosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ኤጲፋንዮስ', screen: 'EpifanyosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዘገርጎሪዮስ', screen: 'ZegergoriosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ አፈወርቅ', screen: 'YohannesAfeworkScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ቴዎፍሎስ', screen: 'TewoflosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ቄርሎስ', screen: 'QerlosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ', screen: 'Tewodosyos2Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ሳይረስ', screen: 'SayresScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ያዕቆብ', screen: 'YaqobScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ብንያሚ', screen: 'BinyamiScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ', screen: 'Yohannes2Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ኪራኮስ', screen: 'KiriosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ', screen: 'Tewodosyos3Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ', screen: 'DiosqorosScreen' },
+  { title: 'ሃይማኖተ አበው ዘአባ ገብርኤል', screen: 'AbaGebrielScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ቆዝሞስ', screen: 'QozmosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ባስልዮስ', screen: 'Baslios2Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ቆዝሞስ', screen: 'Qozmos2Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ መቃርስ', screen: 'MaqaresScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ', screen: 'Diosqoros2Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ሚናስ', screen: 'MinasScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ', screen: 'Diosqoros3Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ', screen: 'Yohannes3Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ፊላታዎስ', screen: 'FiltawosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ አትናቴዎስ', screen: 'Atnatewos2Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ', screen: 'Yohannes4Screen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዘካርያስ', screen: 'ZekariasScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ሰኑትዩ', screen: 'SenutiyuScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዲዮናስዮስ', screen: 'DionasyosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ አክርስቶዶሎስ', screen: 'AkristodolosScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ዘዮሐንስ', screen: 'ZeyohannesScreen' },
+  { title: 'ሃይማኖተ አበው ዘቅዱስ ሐቢብ', screen: 'HabibScreen' },
+  { title: 'ሃይማኖተ አበው ዘዘካርያስ ይህያ', screen: 'ZekariasYihyaScreen' },
+  { title: 'ቃለ ግዘት', screen: 'QalGizetScreen' },
+  { title: 'ስምዓት', screen: 'SemaatScreen' },
 ];
 
-export default function HaymanoteAbewScreen({ navigation }) {
+/* Banner at the top of the list (scrolls with the cards) */
+function HeaderBanner() {
   return (
-    <View style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContainer}>
-        <View style={styles.headerBanner}>
-          <MaterialCommunityIcons name="book-cross" size={36} color="#FFD700" />
-          <Text style={styles.headerTitle}>ሃይማኖተ አበው በቪዲዮና በጽሑፍ</Text>
-          <Text style={styles.headerSub}>የቅዱሳን አበው ትምህርትና ሃይማኖታዊ ምስክርነት</Text>
-        </View>
-
-        {fathersList.map((name, index) => (
-          <TouchableOpacity
-            key={index}
-            style={styles.fatherCard}
-            activeOpacity={0.7}
-            onPress={() => {
-              if (name === 'እልመስጦአግያ' || name === 'እልመስማእያ') {
-                navigation.navigate('AlmesmayaScreen');
-              } else if (name === 'አመ ሐዋርያት') {
-                navigation.navigate('AmeHawaryatScreen');
-              } else if (name === 'ሃይማኖተ አበው ዘቅዱስ ሄሬኔዎስ') {
-                navigation.navigate('HereneosScreen');
-              } else if (name === 'ሃይማኖተ አበው ዘቅዱስ አጢፎስ') {
-                navigation.navigate('AtifosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ አርክያኦስ') {
-                navigation.navigate('ArkyaosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዲዮናስዮስ') {
-                navigation.navigate('DiyonasayosScreen');
-              } else if (name === 'ሃይማኖተ አበው ዘቅዱስ እግናጥዮስ') {
-                navigation.navigate('IgnatyosScreen');
-              } else if (name === 'ሃይማኖተ አበው ዘቅዱስ ገርጎሪዮስ') {
-                    if (index === 12) {
-                      navigation.navigate('Gergorios2Screen');
-                    } else {
-                      navigation.navigate('GergoriosScreen');
-                    }
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ እስክንድሮስ') {
-                navigation.navigate('EskendrosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘሠለስቱ ምዕት') {
-                navigation.navigate('SelesTuMietScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ አትናቴዎስ') {
-                navigation.navigate('AtnatewosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ባስልዮስ') {
-                navigation.navigate('BasleyosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ፊሊክስ') {
-                navigation.navigate('FeliksScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ አቡሊዲስ') {
-                navigation.navigate('AbulidisScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ እያክንድሮስ') {
-                navigation.navigate('EyakndrosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ስልብስትሮስ') {
-                navigation.navigate('SelbestrosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ቪጣሊስ') {
-                navigation.navigate('VetalisScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ኤፍሬም') {
-                navigation.navigate('EfremScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ኤራቅሊስ') {
-                navigation.navigate('EraqlisScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ሳብሊኖስ') {
-                navigation.navigate('SablinosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ አፍሮንዮስ') {
-                navigation.navigate('AfronyosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ') {
-                navigation.navigate('YohannesScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ') {
-                navigation.navigate('TewodosyosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ኤጲፋንዮስ') {
-                navigation.navigate('EpifanyosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዘገርጎሪዮስ') {
-                navigation.navigate('ZegergoriosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ አፈወርቅ') {
-                navigation.navigate('YohannesAfeworkScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ቴዎፍሎስ') {
-                navigation.navigate('TewoflosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ቄርሎስ') {
-                navigation.navigate('QerlosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ' && index === 29) { 
-                  navigation.navigate('Tewodosyos2Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ሳይረስ') {
-                navigation.navigate('SayresScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ያዕቆብ') {
-                navigation.navigate('YaqobScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ብንያሚ') {
-                navigation.navigate('BinyamiScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ' && index === 33) {
-                navigation.navigate('Yohannes2Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ኪሪኦስ') {
-                navigation.navigate('KiriosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ቴዎዶስዮስ' && index === 35) {
-                navigation.navigate('Tewodosyos3Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ') {
-                navigation.navigate('DiosqorosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘአባ ገብርኤል') {
-                navigation.navigate('AbaGebrielScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ቆዝሞስ') {
-                navigation.navigate('QozmosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ባስልዮስ' && index === 39) {
-                navigation.navigate('Baslios2Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ቆዝሞስ' && index === 40) {
-                navigation.navigate('Qozmos2Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ መቃርስ') {
-                navigation.navigate('MaqaresScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ' && index === 42) {
-                navigation.navigate('Diosqoros2Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ሚናስ') {
-                navigation.navigate('MinasScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዲዮስቆሮስ' && index === 44) {
-                navigation.navigate('Diosqoros3Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ' && index === 45) {
-                navigation.navigate('Yohannes3Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ፊልታዎስ') {
-                navigation.navigate('FiltawosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ እግናጥዮስ' && index === 47) {
-                navigation.navigate('Egnatios2Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ አትናቴዎስ' && index === 48) {
-                navigation.navigate('Atnatewos2Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ' && index === 49) {
-                navigation.navigate('Yohannes4Screen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዘካርያስ' && index === 50) {
-                navigation.navigate('ZekariasScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ሰኑትዩ') {
-                navigation.navigate('SenutiyuScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዲዮናስዮስ') {
-                navigation.navigate('DionasyosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ አክርስቶዶሎስ') {
-                navigation.navigate('AkristodolosScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ዘዮሐንስ') {
-                navigation.navigate('ZeyohannesScreen');
-              }else if (name === 'ሃይማኖተ አበው ዘቅዱስ ሐቢብ') {
-                navigation.navigate('HabibScreen');
-              } 
-              else if (name === 'ሃይማኖተ አበው ዘዘካርያስ ይህያ') {
-                navigation.navigate('ZekariasYihyaScreen');
-              } 
-              else if (name === 'ቃለ ግዘት') {
-                navigation.navigate('QalGizetScreen');
-              } 
-              else if (name === 'ስምዓት') {
-                navigation.navigate('SemaatScreen');
-              } else {
-                  Alert.alert(name, 'HaymanoteAbew');
-              }
-            }}
-          >
-            <View style={styles.iconCircle}>
-              <MaterialCommunityIcons name="book-open-page-variant" size={20} color="#004D40" />
-            </View>
-            <Text style={styles.fatherName}>{name}</Text>
-            <MaterialCommunityIcons name="chevron-right" size={22} color="#888" />
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+    <View style={styles.headerBanner}>
+      <View style={styles.bannerIconCircle}>
+        <MaterialCommunityIcons name="book-cross" size={34} color={tc(COLORS.goldBright)} />
+      </View>
+      <Text style={styles.headerTitle}>ሃይማኖተ አበው በቪዲዮና በጽሑፍ</Text>
+      <View style={styles.bannerDivider} />
+      <Text style={styles.headerSub}>የቅዱሳን አበው ትምህርትና ሃይማኖታዊ ምስክርነት</Text>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FAF9F6' },
-  scrollContainer: { padding: 14 },
+/* Same card as the teaching lists: accent bar | icon box | title | chevron */
+function FatherCard({ title, onPress }) {
+  return (
+    <TouchableOpacity style={styles.card} activeOpacity={0.8} onPress={onPress}>
+      <View style={styles.accentBar} />
+      <View style={styles.iconBox}>
+        <Ionicons name="book-outline" size={26} color={COLORS.teal} />
+        <Text style={styles.iconCross}>✥</Text>
+      </View>
+      <Text style={styles.cardText}>{title}</Text>
+      <Ionicons name="chevron-forward" size={22} color={COLORS.teal} />
+    </TouchableOpacity>
+  );
+}
+
+export default function HaymanoteAbewScreen({ navigation }) {
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={FATHERS}
+        keyExtractor={(item) => item.screen}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.listContent}
+        ListHeaderComponent={HeaderBanner}
+        renderItem={({ item }) => (
+          <FatherCard title={item.title} onPress={() => navigation.navigate(item.screen)} />
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = themedCreate({
+  container: { flex: 1, backgroundColor: COLORS.bg },
+  listContent: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 30 },
+
+  // header banner
   headerBanner: {
-    backgroundColor: '#004D40',
-    padding: 18,
-    borderRadius: 16,
+    backgroundColor: COLORS.navy,
+    paddingVertical: 22,
+    paddingHorizontal: 18,
+    borderRadius: 22,
     alignItems: 'center',
-    marginBottom: 16,
-    elevation: 2,
+    marginBottom: 20,
+    borderWidth: 1.5,
+    borderColor: COLORS.gold,
+    elevation: 4,
+    shadowColor: COLORS.navy,
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
   },
-  headerTitle: { color: '#FFF', fontSize: 18, fontWeight: 'bold', marginTop: 8 },
-  headerSub: { color: '#E0F2F1', fontSize: 12, marginTop: 4 },
-  fatherCard: {
-    backgroundColor: '#FFF',
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 12,
-    marginBottom: 10,
+  bannerIconCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: 'rgba(255, 215, 106, 0.15)',
+    borderWidth: 1.5,
+    borderColor: COLORS.goldBright,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold', marginTop: 12, textAlign: 'center' },
+  bannerDivider: { width: 60, height: 2, backgroundColor: COLORS.gold, borderRadius: 1, marginVertical: 8 },
+  headerSub: { color: COLORS.navySoft, fontSize: 12, textAlign: 'center', lineHeight: 18 },
+
+  // card (identical to the teaching lists)
+  card: {
     flexDirection: 'row',
     alignItems: 'center',
-    elevation: 1,
+    backgroundColor: COLORS.card,
+    borderRadius: 20,
+    paddingVertical: 16,
+    paddingLeft: 36,
+    paddingRight: 14,
+    marginBottom: 14,
+    elevation: 3,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
   },
-  iconCircle: {
-    backgroundColor: '#E0F2F1',
-    padding: 8,
-    borderRadius: 50,
-    marginRight: 12,
+  accentBar: {
+    position: 'absolute',
+    left: 6,
+    top: 14,
+    bottom: 14,
+    width: 5,
+    borderRadius: 3,
+    backgroundColor: COLORS.teal,
   },
-  fatherName: {
+  iconBox: {
+    width: 56,
+    height: 56,
+    borderRadius: 16,
+    backgroundColor: COLORS.tealSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+  iconCross: { position: 'absolute', top: 7, color: COLORS.gold, fontSize: 9 },
+  cardText: {
     flex: 1,
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#222',
-    lineHeight: 20,
+    fontSize: 16.5,
+    fontWeight: '800',
+    lineHeight: 26,
+    color: COLORS.text,
+    marginRight: 6,
   },
 });

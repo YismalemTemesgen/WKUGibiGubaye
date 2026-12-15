@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate } from '../ThemeContext';
 
 // Colors (dark teal background with gold text)
 const BG = '#0F3340';
@@ -654,7 +655,7 @@ export default function MehareneAbScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: BAR },
   cover: {
     backgroundColor: '#12404D',

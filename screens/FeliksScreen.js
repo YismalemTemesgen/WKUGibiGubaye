@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { themedCreate } from '../ThemeContext';
 
 const feliksData = {
   title: "ሃይማኖተ አበው ዘቅዱስ ፊሊክስ",
@@ -82,7 +83,7 @@ export default function FeliksScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
   header: { padding: 16, backgroundColor: '#004D40', alignItems: 'center' },
   headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' },

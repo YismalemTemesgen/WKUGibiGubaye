@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { C } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 export const B = ({ children }) => <Text style={s.bold}>{children}</Text>;
 export const H = ({ children }) => <Text style={s.heading}>{children}</Text>;
@@ -21,7 +22,7 @@ export const Bullet = ({ label, mark = '◈', indent = 6, children }) => (
   </View>
 );
 
-const s = StyleSheet.create({
+const s = themedCreate({
   bold: { fontWeight: '800', color: C.burgundy },
   heading: { fontSize: 19, lineHeight: 34, fontWeight: '800', color: '#0F8B83', marginTop: 26, marginBottom: 6 },
   verseBox: { backgroundColor: '#F0FBFA', borderLeftWidth: 5, borderLeftColor: '#0F8B83', borderRadius: 10, padding: 18, marginVertical: 16 },

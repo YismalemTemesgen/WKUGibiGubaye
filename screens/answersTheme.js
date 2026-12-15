@@ -1,24 +1,40 @@
-import { StyleSheet } from 'react-native';
+import { themedCreate, themedColors } from '../ThemeContext';
 
 /* Calm palette: warm stone, soft ink, muted wine accent.
-   Key names match the old ones, so the JSX keeps working. */
-export const C = {
-  parchment: '#F7F5F1',    // screen background
-  hero: '#EDE9E2',         // header background (stone)
-  card: '#FFFEFC',
-  ink: '#2B2725',          // main text
-  inkSoft: '#57504B',      // subtitle text
-  muted: '#6B645E',        // placeholder, counts
-  hairline: '#DDD7CE',     // borders
-  burgundy: '#6E4A4F',     // muted wine accent
-  burgundyDeep: '#2B2725', // shadows
-  burgundySoft: '#F1ECE9', // number / icon badge
-  gold: '#9A8A6E',         // quiet bronze, decoration only
-  goldSoft: '#EEEAE3',     // arrow circle, ripple, tag
-};
+   First object = light mode, second object = dark mode. */
+export const C = themedColors(
+  {
+    parchment: '#F7F5F1',    // screen background
+    hero: '#EDE9E2',         // header background (stone)
+    card: '#FFFEFC',
+    ink: '#2B2725',          // main text
+    inkSoft: '#57504B',      // subtitle text
+    muted: '#6B645E',        // placeholder, counts
+    hairline: '#DDD7CE',     // borders
+    burgundy: '#6E4A4F',     // muted wine accent
+    burgundyDeep: '#2B2725', // shadows
+    burgundySoft: '#F1ECE9', // number / icon badge
+    gold: '#9A8A6E',         // quiet bronze, decoration only
+    goldSoft: '#EEEAE3',     // arrow circle, ripple, tag
+  },
+  {
+    parchment: '#121212',
+    hero: '#1B2624',
+    card: '#1E1E1E',
+    ink: '#EEEEEE',
+    inkSoft: '#C4C4C4',
+    muted: '#A0A0A0',
+    hairline: '#333333',
+    burgundy: '#D4A5AB',
+    burgundyDeep: '#000000',
+    burgundySoft: '#2E2527',
+    gold: '#C2B08E',
+    goldSoft: '#2A2723',
+  }
+);
 
 /* Shared by both screens */
-export const styles = StyleSheet.create({
+export const styles = themedCreate({
   container: { flex: 1, backgroundColor: C.parchment },
   listContent: { paddingBottom: 36 },
 

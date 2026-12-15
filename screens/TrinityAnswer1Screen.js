@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import AnswerLayout, { P } from './AnswerLayout';
 import { C } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 /* Inline bold highlighted word(s) */
 function B({ children }) {
@@ -77,7 +78,7 @@ export default function TrinityAnswer1Screen({ navigation }) {
   );
 }
 
-const local = StyleSheet.create({
+const local = themedCreate({
   verseBox: {
     backgroundColor: '#F0FBFA',
     borderLeftWidth: 5,

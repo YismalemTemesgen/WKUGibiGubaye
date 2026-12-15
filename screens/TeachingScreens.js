@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View, FlatList, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons'; // npx expo install @expo/vector-icons
+import { Ionicons } from '@expo/vector-icons';
+import { themedCreate } from '../ThemeContext'; // npx expo install @expo/vector-icons
 
 const COLORS = {
   bg: '#F7F9FA',
@@ -387,7 +388,7 @@ export function HolyCrossListScreen({ navigation }) {
 // default export (named exports above also work)
 export default BasicTeachingsScreen;
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: COLORS.bg },
   listContent: { paddingHorizontal: 24, paddingTop: 14, paddingBottom: 30 },
 

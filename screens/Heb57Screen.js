@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { themedCreate } from '../ThemeContext';
 
 export default function Heb57Screen() {
   return (
@@ -154,7 +155,7 @@ export default function Heb57Screen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
   scrollContainer: { padding: 16, paddingBottom: 30 },
   mainTitle: { 

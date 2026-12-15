@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { themedCreate } from '../ThemeContext';
 
 /* ዋና ርዕስ ከሥር መስመር ጋር */
 const Title = ({ children }) => (
@@ -131,7 +132,7 @@ export default function AngelsDoctrineScreen() {
   );
 }
 
-const local = StyleSheet.create({
+const local = themedCreate({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 40 },
   titleBox: {

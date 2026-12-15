@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable, StatusBar, StyleSheet } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { C } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 const QUESTION = 'ሥላሴ (1+1+1=1) የሚለው ሒሳብ ከምክንያታዊነትና ከአንድ አምላክ ጋር አይጋጭም?';
 
@@ -139,7 +140,7 @@ export default function IslamAnswer3Screen({ navigation }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = themedCreate({
   container: { flex: 1, backgroundColor: C.parchment },
   header: {
     flexDirection: 'row',

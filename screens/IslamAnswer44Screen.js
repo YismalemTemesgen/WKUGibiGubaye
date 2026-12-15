@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable, StatusBar, StyleSheet } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { C } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 const QUESTION = `እግዚአብሔር ቀኝና ግራ አለው? 'በቀኝ ተቀመጥ' ማለት ምን ማለት ነው?`;
 
@@ -137,7 +138,7 @@ export default function IslamAnswer44Screen({ navigation }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = themedCreate({
   container: { flex: 1, backgroundColor: C.parchment },
   header: {
     flexDirection: 'row',

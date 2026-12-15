@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { themedCreate } from '../ThemeContext';
 
 /* ትኩረት የሚሰጠው ጽሑፍ */
 const H = ({ children }) => <Text style={styles.highlight}>{children}</Text>;
@@ -92,7 +93,7 @@ export default function OrderProstrationScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 40 },
   title: {

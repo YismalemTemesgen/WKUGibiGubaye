@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable, StatusBar, StyleSheet } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { C } from './answersTheme';
+import { themedCreate } from '../ThemeContext';
 
 const QUESTION = `አምላክ ሁሉን አዋቂ ከሆነ ኢየሱስ 'ያችን ቀንና ሰዓት አባት ብቻ እንጂ ማንም አያውቅም' ለምን አለ?`;
 
@@ -141,7 +142,7 @@ export default function IslamAnswer42Screen({ navigation }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = themedCreate({
   container: { flex: 1, backgroundColor: C.parchment },
   header: {
     flexDirection: 'row',

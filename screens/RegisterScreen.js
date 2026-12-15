@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import QRCode from 'react-native-qrcode-svg';
+import { themedCreate, tc } from '../ThemeContext';
 
 // Telegram Integration Keys from .env
 const NEW_MEMBER_BOT_TOKEN = process.env.EXPO_PUBLIC_BOT_TOKEN_MEMBER;
@@ -236,7 +237,7 @@ export default function RegisterScreen({ navigation }) {
         activeOpacity={0.8}
       >
         {loading ? (
-          <ActivityIndicator color="#FFF" />
+          <ActivityIndicator color={tc('#FFF')} />
         ) : (
           <Text style={styles.submitBtnText}>{isRegistered ? 'ቀድሞ ተመዝግበዋል' : 'መዝግብ'}</Text>
         )}
@@ -245,7 +246,7 @@ export default function RegisterScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
   scrollContent: { padding: 20 },
   formTitle: {

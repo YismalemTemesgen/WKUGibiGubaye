@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, View, ScrollView, StyleSheet } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate } from '../ThemeContext';
 
 /* ───────── Shared building blocks for OnlyJesusAnswerN screens ─────────
    Page      → scrolling white page
@@ -83,7 +84,7 @@ export function Quote({ children }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = themedCreate({
   page: { flex: 1, backgroundColor: '#FFFFFF' },
   pageContent: { paddingHorizontal: 16, paddingTop: 18, paddingBottom: 40 },
 

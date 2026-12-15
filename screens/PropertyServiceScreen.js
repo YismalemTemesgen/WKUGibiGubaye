@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
 const subsectionChairDuties = [
   '፩ የንዑስ ክፍሉን ሥራ በበላይነት ይመራል፤',
@@ -203,7 +204,7 @@ export default function PropertyServiceScreen() {
                 <MaterialCommunityIcons
                   name={isExpanded ? 'chevron-up' : 'chevron-down'}
                   size={22}
-                  color="#111"
+                  color={tc('#111')}
                 />
               </TouchableOpacity>
 
@@ -228,7 +229,7 @@ export default function PropertyServiceScreen() {
                               <MaterialCommunityIcons
                                 name={isSubExpanded ? 'chevron-up' : 'chevron-down'}
                                 size={20}
-                                color="#111"
+                                color={tc('#111')}
                               />
                             </TouchableOpacity>
 
@@ -254,7 +255,7 @@ export default function PropertyServiceScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
   scrollContainer: { padding: 16, paddingBottom: 30 },
   mainTitle: {

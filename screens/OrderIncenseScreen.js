@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { themedCreate } from '../ThemeContext';
 
 const COLORS = {
   bg: '#F7F9FA',
@@ -233,7 +234,7 @@ export default function OrderIncenseScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: { flex: 1, backgroundColor: COLORS.bg },
   content: { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 48 },
 
