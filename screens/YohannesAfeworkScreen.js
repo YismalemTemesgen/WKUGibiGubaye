@@ -1,97 +1,250 @@
-import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { themedCreate } from '../ThemeContext';
+import React, { useRef, useState } from 'react';
+import { Text, View, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useTheme } from '../ThemeContext';
 
-const yohannesAfeworkData = {
-  title: "ሃይማኖተ አበው ዘቅዱስ ዮሐንስ አፈወርቅ",
-  chapter: "ምዕራፍ ፳፯",
-  sections: [
-    {
-      sectionTitle: "ክፍል ፩",
-      verses: [
-        "፩፤ የቅዱስ ዮሐንስ አፈወርቅ ትምህርትና ሃይማኖታዊ ምስክርነት በዚህ ክፍል ይጀምራል።",
-        "፪፤ (የቅዱስ ዮሐንስ አፈወርቅን የትምህርት ጽሑፍ እዚህ ጋር ማካተት ይቻላል)..."
-      ]
-    }
-  ]
-};
+// {{ ... }} = highlighted words, r = scripture references
+const CHAPTERS = [
+  {
+    n: '፷፪',
+    sections: [
+      {
+        n: '፩',
+        verses: [
+          { n: '፩', t: 'የቍስጥንጥንያው ሊቀ ጳጳሳት ንዑድ ክቡር ዮሐንስ አፈ ወርቅ መበላለጥ የሌለባት አንድነትን ሦስትነትን በተናገረበት መጽሐፉ እንዲህ አለ።' },
+          { n: '፪', t: 'እስከዚህች ቀን ድረስ ትሩፋት የሠሩ ሐዋርያት፤ ሰማዕታት ሁሉ እንደ አመኑት እምነት እንዲህ እኔ አምናለሁ፤ ቃል ሥጋ ሆኖዋልና መናፍቃንም እንደ ተናገሩት በዕሩቅ ብእሲ አላደረምና።' },
+          { n: '፫', t: 'በእርሱ ፈቃድ በአባቱና በመንፈስ ቅዱስ ፈቃድ ከቅድስት {{ድንግል ማርያም}} ሥጋን ተዋሐደ እንጂ እርሱ ባወቀ መለወጥ በሌለባት በእመቤታችን ማሕፀን ሥጋን ፈጥሮ ተዋሐደ።' },
+          { n: '፬', t: 'የጥልቅ ጥልቅ በሆነው ውስጥ ያለውን ያውቅ ዘጎድ ከሰው ወገን ማንም ማን አይችልም ሁሉን የፈጠረ አምላክ የአብ አካላዊ ቃል ፍጹም ሰው ሁኖ ተወለደ እንደ ተጻፈ።', r: 'ገላ ፬፥፬።' },
+          { n: '፭', t: 'የሠላሳ ዘመን ጕልማሳ ለመሆን እስኪ ደርስ ድረስ ሕፃን በመሆን ሥርዓተ ሕፃናትን ፈጸመ፤ ሁሉ የተፈጠረበት {{የእግዚአብሔር}} ቃል ይህ ነው፤ ሥልጣን ሁሉ ገንዘቡ ሲሆን በራሱ ፈቃድ ብቻ ለአይሁድ ራሱን አሳልፎ ሰጠ።', r: 'ዮሐ ፩፥፩-፲፬። ሉቃ ፪፥፳፯ ፵፪ እና ፶፫። ፫፥፳፫።' },
+          { n: '፮', t: 'ዳግመኛ አስነሣት ዘንድ እኔ ሰውነቴን ለበጎች (ለምእመናን) ቤዛ አድርጌ ለሕማም ለሞት እሰጣታለሁ ከእኔ ማንም ሊወስዳት አይችልም ሰውነቴን ለሕማም ለሞት ልሰጣት ላስነሣትም ሥልጣን አለኝ ብሎ እንደ ተናገረ እርሱ አንዱ {{እግዚአብሔር}} ቃል ብቻ በማይመረመር ምሥጢር ሰው በመሆኑ ተሰቀለ።', r: 'ዮሐ ፲፥፲፰ እና ፲፱።' },
+          { n: '፯', t: 'እንዴት ታመመ? ነገር ግን ምሥጢሩን ከላከው ከአባቱ ከመንፈስ ቅዱስም ጋር እርሱ ብቻ ያውቃል፤ ይህንን ነገር መርምሮ ወደ ማወቅ ይደርስ ዘንድ ይረዳውም ዘንድ የሚቻለው ልቡና የለም አባ አምኅፅን ነፍስየ ብሎ ነፍሱን ከሥጋው ለየ በዓለመ ሥጋ በዓለመ ነፍስ ያሉትን ያድን ዘንድ።' },
+          { n: '፰', t: 'የሞትን ሥልጣን የሚያጠፋ መለኮት በሥጋ ሞተ፤ ሞትም የተባለ ዲያብሎስ ነው፤ እንደ ተጻፈ ምሥጢሩን ማንም ማን የሚያውቀው ሳይኖር ያድነኝ ዘንድ ያደረገውን እርሱ ያውቃል።', r: 'ዕብ ፪፥፲፬። ቈላ ፩፥፳።' },
+          { n: '፱', t: 'በአባቱ ጌትነት ተነሣ በሲዖል ተግዘው የነበሩ የቅዱሳንን ነፍሳት አዳነ፤ ንጉሥ ድል የማይነሣ ገዥም ነውና፤ በፍጹም ክብር ጌትነት ወደ ሰማይ ዐረገ፤ በማይረምር በማይታወቅ ምሥጢር ከእመቤታችን ከቅድስት {{ድንግል ማርያም}} በነሣው በከበረው ሥጋው ከአብ ጋር በዕሪና ተቀመጠ።', r: 'ሮሜ ፮፤፬። ፩፡ጴጥ ፫፥፲፱-፳፪። ፩ ጢሞ ፮፥፲፭ እና ፲፮።' },
+          { n: '፲', t: 'ልቡናም መርምሮ ያውቀው ቢወድ ዕውቀቱ ይደክማል ሰው ፀሐይን ያይ ዘንድ መልኩንም ይረዳ ዘንድ እንደምን ይችላል? ፍጡራንን መርምሮ ማወቅ ካልተቻለን ሁሉን የፈጠረ እርሱን መርምሮ ማወቅ እንደ ምን ይቻለናል?' },
+          { n: '፲፩', t: 'በክበበ ትስብእት ግርማ መለኮቱን፤ ጌትነቱን ገልጦ በአባቱ ሥልጣን ዳግመኛ ይመጣል ለሁሉም እንደ ሥራው ይከፍለዋል።', r: 'ማቴ ፳፭፥፴፩። ፪ ቆሮ ፭፥፲።' },
+          { n: '፲፪', t: 'ከመለኮት የተለየ ዕሩቅ ብእሲ የሚያደርጉትን ሁለት አካል ሁለት ባሕርይ ነው የሚሉትንም ከምእመናን ይለያቸዋል በገሃነም ይጥላቸዋል።' },
+          { n: '፲፫', t: 'መለኮትን በባሕርዩ ታመመ ደከመ የሚሉትን ከአፉ በሚወጣ ሰይፍ ያጠፋቸዋል፤ ይኸውም ፈራጅ ቃሉ ነው፤ ከአባቱ ባሕርይ የሚለዩትን በክብር በሥልጣንም ከእርሱ ያንሳል የሚሉትንም በጌትነቱ ከሚያወርሳት ከመንግሥተ ሰማያት እርሱ ይለያቸዋል ያወጣቸዋል።', r: 'ኢሳ ፲፩፥፬። ማቴ ፭፥፲፱። ዕብ ፬፥፲፪።' },
+          { n: '፲፬', t: 'እንዲሁም መንፈስ ቅዱስን ሕጹጽ የሚያደርጉትን፤ ከአብ ያይደለ ከሌላ አካል ተገኘ የሚሉትን እርሱም ፍጹም ጸጋውን ይነሣቸዋል።' },
+          { n: '፲፭', t: 'እኛ ግን ሥሉስ ቅዱስ በመለኮት አንድነት የተካከሉ በሦስት አካላት ፍጹማን እንደሆኑ እንዲህ እናምናለን፤ እነዚህም አንዱ ቅዱስ አብ አንዱ ቅዱስ ወልድ አንዱ ቅዱስ መንፈስ ቅዱስ ናቸው፤ ከዓለም አስቀድመው የነበሩ ዓለምን አሳልፈው የሚኖሩ ናቸው አሜን በእውነት።' },
+        ],
+      },
+    ],
+  },
+  {
+    n: '፷፫',
+    sections: [
+      {
+        n: '፪',
+        verses: [
+          { n: '፩', t: 'ዳግመኛም ይህ የቍስጥንጥንያ ሊቀ ጳጳሳት የከበረ አባት ዮሐንስ አፈወርቅ የተመሰገነ ሐዋርያው ጳውሎስ ወደ ዕብራውያን የጻፈውን መልእክት በተረጐመበት አንቀጽ ይህን ተናገረ፤ ይኸውም ከትርጓሜው ሰባተኛ አንቀጽ ነው።' },
+          { n: '፪', t: 'የተዋሐደውን ሥጋ ከመላእክት ባሕርይ የነሣው አይደለም ከአብርሃም ባሕርይ ነሣው እንጂ።', r: 'ዕብ ፪፥፲፯።' },
+          { n: '፫', t: 'ለዚህ ታላቅ ፍቅር አንክሮ ይገባል {{ከእግዚአብሔር}} ዘንድ ለሰው ወገን ለተደረገ፤ ለማይመረመር ለዚህ ፍቅር አንክሮ ይገባል፤ ይህ ለመላእከት ያላደረገው ነው።' },
+          { n: '፬', t: 'የተነገረውን አስተውል፤ {{እግዚአብሔር}} ከእኛ ባሕርይ የተዋሐደው ተዋሕዶ ጥቂት ክብር አይምሰልህ፤ ይህንን ለመላእክት አላደረገውምና የመላእክት ባሕርይም አልተዋሐደችውምና የተዋሐደችው የኛ ባሕርይ ናት እንጂ።' },
+          { n: '፭', t: 'ባሕርያችንን ተዋሕዶአል እንጂ ከባሕርያችን ከፍሎ ተዋሐደ ለምን አላለም? ወዳጁ እንደ ኮበለለ እስኪያገኘውም ድረስ እንደ ሔደና እንደ አገኘው ሰው የእኛ ባሕርይ እንደዚህ {{ከእግዚአብሔር}} ተለይታ ነበርና ከእርሱም ፈጽማ ርቃ ነበርና ሥጋ በመሆን ገንዘብ እስኪ አደርጋት ደርሶ ፈጥኖ ፈለጋት፤ እርሷም ተዋሐደችው ይህንንም ተዋሕዶ እኛን በመውደድ እንዳደረገው የታወቀ ነው።', r: 'መኃ ፫፥፬። ማቴ ፲፰፥፲፪-፲፬።' },
+          { n: '፮', t: 'ለማይደፈር ለዚህ ድንቅ ምሥጢር አንክሮ ይገባል {{ከእግዚአብሔር}} ጋር በመተካከል የሚኖር መላእክትና የመላእከት አለቆች ሱራፌልና ኪሩቤል የሚሰግዱለት ሥጋ ከእኛ ባሕርይ ይገኝ ዘንድ ከዚህ የሚበልጥ አንድነት አለን?', r: 'ዕብ ፩፥፫-፰።' },
+          { n: '፯', t: 'ይህን መላልሼ ባሰብሁት ጊዜ ሰው ያገኘውን ልክ መጠን የሌለው ፍጹም ክብር {{ከእግዚአብሔር}} የተደገረውን ባሕርያችን ያገኘውን ታላቅ ፍቅር አይቼ ከዚህ የተነሣ አደንቃለሁ።', r: 'ዮሐ ፫፥፲፮-፲፰። ፲፯፥፳፮። ፩፡ዮሐ ፫፥፩።' },
+          { n: '፰', t: 'ስለዚህም ወንድሞቹን (ደቂቀ አዳምን) ከሁሉ ይመስላቸው ዘንድ ይገባል አለ፤ ሁሉ ያለው ምንድነው? እንደ እኛ ፍጹም ሰው ሆኖ መወለዱ ከኃጢአት ብቻ በቀር እንደ እኛ ለሥጋ የሚስማማውን ሁሉ መሥራቱም ነው እንጂ ይኸውም በፈቃዱ ያደረገው መፀነስ መወለድ መብላት መጠጣት መተኛት መድከም መታመም መሞት ነው።', r: 'ዕብ ፪፥፲፯።' },
+          { n: '፱', t: '{{እግዚአብሔር}} እኛን መውደዱን ጳውሎስ እንደምን እንዳስረዳ አስተውል፤ የአብ ልጅ የጌትነቱ መታወቂያ በመልክ የሚመስለው በባሕርይ የሚተካከለው ነው፤ ብሎ ልዑል ጌትነቱን አስቀድሞ ተናገረ።', r: 'ዕብ ፩፥፩-፬።' },
+          { n: '፲', t: 'ከዚህም በኋላ ነገሩን ሰው ወደመሆን ምሥጢር መልሶ እርሱ ወንድሞቹን (ደቂቅ አዳምን) በሁሉ እንደ መሰላቸው ተናገረ።', r: 'ዕብ ፪፥፲፯።' },
+          { n: '፲፩', t: 'እርሱ ጳውሎስ ይህን ያህል ክብር ያለው እርሱ ገናናው የባሕርይ አምላክ ነው፤ ይኸውም የአብ የጌትነቱ መታወቂያ መልክ የሚመስለው በባሕርይ የሚተካከለው ዓለምን ሁሉ የፈጠረ በልዕልና ከአባቱ ጋር በመተካከል የሚኖር ነው፤ የማይመረመር እርሱ በባሕርይ ዘመድ ሊሆነን በሁሉ ፈጽሞ ሊመስለን ወደደ ብሎ ተናገረ።' },
+          { n: '፲፪', t: 'በሰማይ ያሉትን ኃይላትን መላእክትን ትቶ ወደ እኛ መጥቶ ባሕርያችንን ባሕርይ አድርጎ ብዙ ቸርነትን አደረገልን ሞትን አጠፋው የዲያብሎስን ሥልጣን ሻረ፤ ከጽኑ አገዛዙም አዳነን፤ በፍጹም ክብርም አከበረን።' },
+          { n: '፲፫', t: 'ሰው የሆነም ዘመድ ሊሆነን ብቻ አይደለም፤ ፈጽሞ ይቅር አለን ኃጢአታችንን ለማስተስረይ ከአብ ጋር ለማስታረቅ ሊቀ ካህናትም ይሆነን ዘንድ ወደደ እንጂ፤ ስለዚህም ሰዎችን ሊመስላቸው ይገባል ባለው ነገሩ ላይ ጨምሮ በሁሉ አዛኝ የሕዝቡንም ኃጢአት ለማስተስረይ በ{{እግዚአብሔር}} ዘንድ የታመነ አስታራቂ ይሆናቸው ዘንድ ነው አለ።', r: 'ዕብ ፪፥፲፯።' },
+          { n: '፲፬', t: 'ባሕርያችንን ስለተዋሐደ ሰው የመሆኑን ነገር ያስተምረን ዘንድ ይኸን ተናገረ፤ ሰው ለመሆን ያበቃው፤ ለማስታረቅ ኃጢአትን ለማስተስረይ ብቻ ነው እንጂ ሌላ ምክንያት የለውም፤ ከእርሱ በቀር ራሱ ብቻውን ኃጢአት ለማስተስረይ የሚቻለው የታመነ አስታራቂ ማነው? ለማስታረቅ ኃጢአትን ለማስተስረይ ያቀረበው መሥዋዕትስ ምንድነው? መሥዋዕት ለመሆን የነሣው ሥጋው ብቻ ነው እንጂ።' },
+          { n: '፲፭', t: 'እርሱ ተመልክቶን እነሆ {{ለእግዚአብሔር}} ጠላቶቹ ሆነን ተገኘን ሀብቱን ለማግኘት ኪዳንም ቢሆን፤ መሥዋዕትም ቢሆን ወደ እርሱ ያቀርበን ዘንድ የሚችል ፈጽሞ አልነበረንም፤ ስለዚህ ይቅር አለን ዙፋኑን ከበው ከሚቆሙ ከመላእክት ከኃይላትም ወገን ሊቀ ካህናት አልሾመልንም።', r: 'ኢሳ ፳፫፥፱። ፷፬፥፮። ዕብ ፭፥፩-፬።' },
+          { n: '፲፮', t: 'እርሱ አንዱ ወደዚህ ዓለም ወርዶ ባሕርያችንን ባሕርይ አድርጎ ሊቀ ካህናት አስታራቂ ሆነን እንጂ፤ ከእኛም ሥጋውን መሥዋዕት አድርጎ ወደ አባቱ አቀረበ እንጂ፤ በታመመበት በሥጋው ለርሱ ገንዘብ ለመሆን አበቃን።', r: 'ዕብ ፱፥፳፰።' },
+          { n: '፲፯', t: 'እርሱ መከራ የሚቀበሉትን እርሱ ማዳን ሲቻለው መከራ እንደተቀበለ ተናገረ ይህ ፈጽሞ ተርታ ነገር ነው፤ {{ለእግዚአብሔር}} ሊነገር አይገባም፤ ስለሚሰሙት ሰዎች ስለ አእምሮዋቸው ደካማነት ተናገረ እንጂ፤ ወደው ይቀበሉት ዘንድ ድካማችንን ዐውቆ የሚረዳን አይደለም፤ በባሕርዩ ሕማም ሞት የሌለበት ሲሆን ስለ እኛ ሰው ሆኖ ታሞ ሞቶ አዳነን እንጂ እንደ ማለት ነገራቸው።', r: 'ዕብ ፪፥፲፰።' },
+          { n: '፲፰', t: 'በመከራ የሚፈተኑት ማዳን ሲቻለው ማለቱ ምንድር ነው? በሕማሙ የሕማምን መጥፊያ መጥፊያውን ዐውቋልና፤ በመከራቸው ጊዜ ታሞ ሞቶ እንደ አዳናቸው መናገሩ ነው እንጂ።' },
+          { n: '፲፱', t: 'የሕዝቡን ኃጢአት ያስተሰርይ ዘንድ ለምን አለ? የአሕዛብን ኃጢአት ለማስተስረይ አላለም ፈቃዱ በፊት እሥራኤልን በኋላ አሕዛብን ለማዳን ስለሆነ ነው፤ ስሙ {{ኢየሱስ}} ይባላል ሕዝቡን ከኃጢአታቸው የሚያድናቸው ነው ብሎ መልአክ ለዮሴፍ እንደ ነገረው።', r: 'ማቴ ፩፥፳-፳፪። ሉቃ ፩፥፴-፴፪።' },
+          { n: '፳', t: 'በፊት ይደረግ ዘንድ እኛ ተስፋ እናደርገው የነበረ ይህ ነው፤ በፊት የእሥራኤልን ወገኖች ከኃጢአታቸው ያድናቸው ዘንድ ከእነርሱም በኋላ አሕዛብን ያድን ዘንድ ስለዚህ እርሱ ሰው ሆኖአልና።' },
+          { n: '፳፩', t: 'ግን እነርሱ (እሥራኤል) ከድኅነት ወጡ፤ ይህንንም ሐዋርያ እናንት የአብርሃም ልጆች ይህ ወደ እናንተ መጣ፤ ይኸውም ድኅነት የሚገኝበት ቃል ነው ብሎ ሌላ አንቀጽ አስረድቷል።', r: 'ግብ፡ሐዋ ፲፫፥፳፮።' },
+          { n: '፳፪', t: 'ዳግመኛ በፊት በ{{እግዚአብሔር}} ቃል ለእናንተ ማመን ይገባ ነበር እናንተ ግን ትንቁትአላችሁ ታቃልሉታላችሁ የዘለዓለምን ሕይወት ለማግኘትም ሰውነታችሁን አታዘጋጁም፤ እስከ ምድር ዳርቻ ላሉ መድኃኒት ትሆናቸው ዘንድ ለአሕዛብ ብርሃን አይረግሁህ ብሎ ጌታ እንደ ተናገረ።', r: 'ኢሳ ፵፱፥፮። ግብ፡ሐዋ ፲፫፥፵፮-፵፰። ዕብ ፭፥፲፩-፲፫።' },
+          { n: '፳፫', t: 'ጌታችንም ደቀ መዛሙርቱ በፊት ወደ አሕዛብ አትሒዱ፤ ትምህርት አጥተው ወደ ተጎዱ ወደ እሥራኤል ወገኖች ሒዱ እንጂ አላቸው በፊት ሕዝቡን ሊያድን ወዶ ለደቀ መዛሙርቱ እንዲህ አዘዛቸው።', r: 'ማቴ ፲፥፭።' },
+          { n: '፳፬', t: 'የሰውነትን ሥራ ከፈጸመላቸው በኋላ እሥራኤል ስለ እንቢተኛነታቸው ከድኅነት ቢለዩ ያን ጊዜ ደቀ መዛሙርቱን ሒዳችሁ አሕዛብን ሁሉ አስተምሩ፤ ኃጢአታቸውም ይሰረይላቸው ዘንድ በአብ በወልድ በመንፈስ ቅዱስ ስም አጥምቋቸው ብሎ ላከ።', r: 'ማቴ ፳፰፥፲፱።' },
+          { n: '፳፭', t: 'ዳግመኛ ሐዋርያ ስለዚህ ከኃጢአት፤ ከክህደት የተለያችሁ እንደ እኛ በሰማያዊ ልጅነት አንድ የሆናችሁ ወንድሞቼ ዋጋችሁን ከዚህ ዓለም አትፈልጉ ከአመናችሁ ከተጠመቃችሁ ፍጹም ዋጋችሁ በመንግሥት ሰማያት ይሰጣችኋልና አለ።', r: 'ቈላ ፫፥፩-፬። ዕብ ፫፥፩።' },
+          { n: '፳፮', t: 'ከዚህም በኋላ የምናምንበትን አስታራቂ ሐዋርያ እርሱን አብነት አድርጉት አለ፤ አብ ከወዲያ ዓለም ወደዚህ ዓለም ስለ ላከው ሐዋርያ አለው፤ ስለ አመንበት በጎ ሥራ ለመሥራት የምንቀና፤ ደግ ወገን አድርጎ ገንዝብ አደረገን ለእኛ ማልዶልናልና የምናምንበት ሊቀ ካህናት (አስታራቂ) አለው።', r: 'ዮሐ ፲፯፥፩-፳፮።' },
+          { n: '፳፯', t: '{{ኢየሱስ ክርስቶስ}} ሐዋርያ ሊቀ ካህናት በአደረገው በአብ ዘንድ የታመነ እውነተኛ ነው አለ ለወገኖቹ በጎ ማገልገልን እንዲያገለግል ይጐዱም ዘንድ ቸል እንደማይላቸው እኛ እንድናውቅ መናገሩ ነው።' },
+          { n: '፳፰', t: 'ገብሮ ያለውንም ሐዋርያ ሊቀ ካህናት አድርጎ እንደ ሾመው መናገሩ ነው፤ በዚህ አንቀጽ ስለባሕርየ መለኮት አልተናገረም አምላክ ሰው ስለመሆኑ ሥርዓት ተናገረ እንጂ ሥጋ ፍጡር ነውና።' },
+          { n: '፳፱', t: 'ስለሚሰሙት ሰዎች የአእምሮ ደካማነትም በወገኖቹ ሁሉ ዘንድ እንደ ሙሴ ነው፤ እኔ ስለሚሰሙት ሰዎች የአእምሮ ደካማነት ነው እንጂ በሙሴ ለምን ይመስለው ነበር? ይኽን ነገር ከመስማት ዦሮዋቸውን እንዳይከለከሉ በጌታችኝ በ{{ኢየሱስ ክርስቶስ}} ካመኑ በኋላ ዕብራውያን በዚህ ሰው በሙሴ የሚያምኑት እምነት የሚያከብሩት ክብር ጥቂት አይደለምና፤ ሰው ስለሆነ ስለዚህ በሙሴ መስሎ ይናገር ጀመረ።' },
+          { n: '፴', t: 'ከዚህ በኋላ አምላክነቱን በየጥቂቱ ተናገረ፤ ለሙሴ ገዥ ፈጣሪ መሆኑን እስኪያስረዳቸው ድረስ፤ በወገኖቼ ላይ እንደ ሙሴ ነው በማለቱ፤ በፊት ከእርሱ ጋር አስተካክሎት ነበር፤ የሙሴ ወገኖች ሕዝብ ናቸውና።' },
+          { n: '፴፩', t: 'ከዚህ በኋላ ጥቂት ጥቂት እያለ የጌታችንን የ{{ክርስቶስ}}ን አምላክነቱን አስረዳ፤ ከሙሴ ክብር ይልቅ የሚበልጥ ክብር ለእርሱ ይገባዋል ብሎ ይህን ስለ አምላክነቱ ተናገረ፤ ከቤቱ ክብር የባለቤቱ ክብር እንደሚበልጥ ከሥራውም ሠሪው ይበልጣል አለ፤ ሙሴ ፍጡር፤ ጌታችን {{ኢየሱስ ክርስቶስ}} ግን ፈጣሪ እንደ ተባለ አስተውል።' },
+          { n: '፴፪', t: 'ቤት የተባሉ ሕዝቡ ከሆኑ ሙሴም እንጂ ከሕዝቡ አንዱ ነው፤ ቤት የተባሉ ሕዝቡ ናቸው፤ ጌታችን {{ክርስቶስ}}ን ሕዝብ የተባሉ የቤቱ ሠሪ ከአደረገው ጌታችን {{ኢየሱስ ክርስቶስ}} የባሕርይ አምላክ እንደ ሆነ አስረዳ፤ ይህንንም ቤትን ሁሉ የሚሠራው ሰው ነው፤ ሁሉን ግን የፈጠረ {{እግዚአብሔር}} ነው ብሎ አስረዳ።' },
+          { n: '፴፫', t: 'ሙሴ በተናገረው ነገር ሁሉ ምስክር ይሆነው ዘንድ በወገኖቹ ሁሉ ላይ መጋቢ እንደሆነ የታመነ ነው፤ {{ክርስቶስ}} ግን የባሕርይ ልጅ እንደ መሆኑ በምእመናን ላይ ያድራል አለ፤ ይህ ታላቅ ልዩነት ነው፤ ሙሴን መጋቢ ብሎታልና፤ {{ክርስቶስ}}ን ግን የባሕርይ ልጅ ብሎታልና።' },
+          { n: '፴፬', t: 'በሚሰሙት ዘንድ ከሙሴ ይልቅ {{ክርስቶስ}}ን ፈጽሞ እንዴት ከፍ ከፍ እንደ አደረገው አስተውል፤ ሙሴን ፍጡር አለው {{ክርስቶስ}}ን ግን ፈጣሪ አለው ሙሴን በሚናገራቸው ነገሮች ሁሉ ምስክር ይሆነው ዘንድ በሕዝቡ ሁሉ ላይ የታመነ ነው አለው።', r: 'ዕብ ፫፥፩-፯።' },
+          { n: '፴፭', t: 'ጳውሎስ፤ ምን ትላለህ? በውኑ {{እግዚአብሔር}} የሰውን ምስክርነት ይሻልን? ብትል አምን ሰውንስ ተውና የሚናገረውን ለመመስከር ሰማይን ምድርን ደንጊያን ምስክር አድርጎ ይጠራል ብሎ ይመልስልሃል።' },
+          { n: '፴፮', t: '{{እግዚአብሔር}} እንደ ተናገረ ሰማይ ስማ ምድርም አድምጪ ብሏልና ዳግመኛም የወንዝ ምንጮች፤ የምድርም መሠረት በወገኖቹ የሚፈርደውን {{የእግዚአብሔርን}} ፍርድ ስሙ አለ።', r: 'ኢሳ ፩፥፪።' },
+          { n: '፴፯', t: 'ነገር ግን ሙሴ ተገዥ ከሆነ ለተገዥዎቹ ተባባሪያቸው ነው፤ በእርሱም ላይ የተሾመ ነው፤ ጌታችን {{ክርስቶስ}} ግን የባሕርይ ልጅ ስለሆነ የአባቱን ተገዥዎች ለማዳን እርሱ ይወዳል፤ የአባቱ ተገዥዎች ቢሆኑም ደግሞ የእርሱም ተገዥዎች ናቸው።' },
+          { n: '፴፰', t: 'ስለዚህም {{ክርስቶስ}} የባሕርይ ልጅ እንደ መሆኑ በቤቱ አድሮ ይኖራል፤ ቤትም የተባልን እኛ ነን ብሎ አስረድቶ ተናገረ፤ ቤት የተባሉ ሕዝቡ መሆናቸውን እንደ አስረዳ ዐወቅህን፤ ሕዝብም የተባልን እኛ ነን።' },
+          { n: '፴፱', t: 'ከዚህም በኋላ በርሱ ማመንን ለዘለዓለሙ ጸንቶ የሚኖር ተስፋችንን መመካትን አንድነትን ብንይዝ {{የእግዚአብሔር}} ማደሪያ እንሆናለን አለ፤ በገድል ብንጸና ሃይማኖትን በተስፋውም ያለንን ትምክሕት ማለት ስለሚደረገው ተስፋ አምኖ በጎ ሥራ መሥራትን አጽንተን ብንይዝ ያለው ተስፋው ለዘላዓለሙ ጸንቶ የሚኖር እንደሆነ፤ እነርሱም ለዘላላሙ በሃይማኖት ጸንተው እንዲኖሩ ያመለክታል።', r: 'ዕብ ፫፥፯።' },
+          { n: '፵', t: 'በጎ ሥራ ብቻ እየሠሩ በቀናች ሃይማኖት ጸንተው የሚኖሩ ስንቱ ናቸው? ምግባር ሳይሠሩ የቀናች ሃይማኖትን አጽንተው የያዙ ለዘለዓለሙ ጸንቶ በሚኖር ተስፋ ያመኑ ግን ከእነዚያ ይሻላሉ።' },
+          { n: '፵፩', t: 'ነገር ግን አፍሮ ሃይማኖቱን ገልጦ የማይናገር በክብር የተገለጠ አይሆንም ሃይማኖቱን የሚክድ፤ በክሕደት የሚወድቅ በጎ ምግባርንም የማይሠራ የዚህን ዓለም ሥራ የሚያስብ ኋላ በሚገኝ ተስፋ ደስ አይለውም የሚሰሙትን ደሳ ያሰኝ ዘንድ በኋላ የሚገኝ ተስፋ የማይቀር ነውና፤ በጎም ቢሠሩ ክፉም ቢሠሩ የሥራን ብድራት ማግኘት አለና።', r: 'ዮሐ ፭፥፳፱ እና ፴።' },
+        ],
+      },
+    ],
+  },
+  {
+    n: '፷፬',
+    sections: [
+      {
+        n: '',
+        verses: [
+          { n: '፩', t: 'ስለዚህም ነቢዩ ከተናገረው ምስክር አምጥቶ ተናገረ መንፈስ ቅዱስ ዛሬ ቃሉን በሰማችሁ ጊዜ በምድረ በዳ እንዳሳዘኑት እንደ ተፈታተኑት ልባችሁን አታጽኑ የፈተኑኝ አባቶቻችሁ ፈተኑኝና ሥራዩን አዩ ይህችን ትውልድ አርባ ዘመን ተቆጣኋት ሁል ጊዜ ልቡናቸው ይሳሳታል አልሁ፤ እርሱ ግን ወደ ዕረፍት እንዳይገቡ ፈርጄ እንደማልኩላቸው ሥራዬን አላወቁም ብሏልና ብሎ።', r: 'መዝ ፺፭ (፺፬)፥፯-፲፩። ዕብ ፫፥፯-፲፬።' },
+          { n: '፪', t: 'እርሱ ሁለት ዕረፍት ያመለክታል፤ ከሁለቱ አንዱ እነርሱ የገቡባት ከመከራቸው ከውርደታቸው ጥቂት ያረፉባት በብሉይ የተደረገች ምድረ ርስት ናት፤ ሁለተኛዪቱ ዕረፍተ ሰንበት ግን ለመንግሥተ ሰማያት ምልክት ናት፤ የወረሱዋትም ከዚህ ዓለም ድካምና መከራ ለዘላለም ያርፋሉ።', r: 'ዘፍ ፪፥፪። ዘዳግ ፴፩፥፯። ራእ፡ዮሐ ፲፬፥፲፫።' },
+          { n: '፫', t: 'ዕረፍተ ፍልስጥኤምን እያሳሰበ በመንግሥተ ሰማያት ስላለ አንድ ተስፋ ስለምን ይነግራቸዋል? በዚህም ትርጓሜ ዕረፍተ መንግሥተ ሰማያት ይታወቅ ዘንድ ነገሩም እውነት እንዳልሆነ ይገለጥ ዘንድ ነው።' },
+          { n: '፬', t: 'ያቺን መንገድ ልንመረምር ይገባናል፤ እነርሱ ከግብጽ መጥተው የኤርትራን ባሕር ተሻግረው ወደ ምድረ በዳ ሔደዋልና፤ ወደ እርሷ ይገቡ ዘንድ የተዘጋጁላት ያላቸው ያችን የርስት ምድር ያይዋት ዘንድ ጕበኞችን ሰደዱ።' },
+          { n: '፭', t: 'ሒደው ተመልሰው አዝርዕትን አትክልትን የተመላች እንደሆነች በዚያች አገር ተመክተው ተናገሩ፤ ነገር ግን ድል የማይነሡ ኀይለኞች ሰዎችን የተመላች ናት፤ እኛ ግን በፊታቸው እንደ አንበጣ ሆነ አሉ፤', r: 'ዘኍ ፲፫፥፫-፴፫።' },
+          { n: '፮', t: 'ልቡናቸውን ለአጸኑ አንገታቸውን ለአደነደኑ ለእሥራኤል {{እግዚአብሔር}} ያደረገላቸውን የቀደመውን ታምራት በግብጽ ሳሉም በብዙ ሠራዊት መካከል እንደምን እንደ አበረታቸው ከመከራ እንዴት እንደ ጠበቃቸው የግብጻውያንንም ገንዘብ እንዴት እንደ ሰጣቸው ሊያስቡ በተገባቸው ነበር።' },
+          { n: '፯', t: 'ዳግመኛም በበረሀ ከደንጊያ ውኃ አፈለቀላቸው በዕረፍት የሚጠጡትን ውኃ ሰጣቸው ሰማይ መና አወረደላቸው፤ የቀረውንም ሥፍር ቍጥር የሌለውን ተአምራት አደረገላቸው፤ ይህን ሁሉ አላሰቡም ኀይልህን ደጋግ ተአምራት እንደ አደረገላቸው እርሱ ዳግመኛ ሊያገባቸው የሚችል እንደሆነ አላመኑም።', r: 'ዘፀአ ፲፮፥፲፫። ፲፯፥፮። መዝ ፸፰ (፸፯)፥፲፬-፳፬። ፩፡ቆሮ ፲፥፫-፭።' },
+          { n: '፰', t: 'ከዚሀ የተነሣ ከነርሱ ፈፅሞ ምንም ምን አልተገኘም፤ ሰነፉ እንጂ፤ እኛን፤ ልጆቻችንን፤ ሚስቶቻችንን ያጠፋን ዘንድ {{እግዚአብሔር}} ከግብጽ አውጥቶናልና፤ ወደ ግብጽ እንመለስ አሉ እንጂ።', r: 'ዘኁል ፲፬፥፩-፭። ፩፡ቆሮ ፲፥፲።' },
+          // ይህ ቁጥር ገና አላለቀም — የቀረውን ከሚቀጥለው ገጽ ጨምሩ
+          { n: '፱', t: 'ያደረጋቸውን ተአምራት እንዲህ ፈጥነው በካዱ ጊዜ {{እግዚአብሔር}} በነርሱ ላይ ተቆጣ እነዚያ የካዱት ልጆች ወደ ዕረፍቱ እንዳይገቡ' },
+        ],
+      },
+    ],
+  },
+];
 
-export default function YohannesAfeworkScreen({ navigation }) {
-  const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
-  const currentSection = yohannesAfeworkData.sections[currentSectionIndex];
+const LIGHT = { bg: '#FBF6EA', card: '#FFFDF8', border: '#E7DCC0', text: '#2B2118', muted: '#7A6A55', highlight: '#A31621', accent: '#1F2F5C', accentSoft: '#E8ECF8', gold: '#B98A1F', goldSoft: '#F6EACB', refBg: '#F3EBD6', banner: '#1F2F5C' };
+const DARK = { bg: '#12151B', card: '#1B2029', border: '#2B3240', text: '#F1E9D8', muted: '#A89E8B', highlight: '#FF8A80', accent: '#8FA8F0', accentSoft: '#232B44', gold: '#E6BE5A', goldSoft: '#2F2A1A', refBg: '#222835', banner: '#17203F' };
 
-  // የስልኩን Physical Back Button መቆጣጠሪያ
-  useEffect(() => {
-    const backAction = () => {
-      navigation.navigate('HaymanoteAbew');
-      return true;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction
-    );
-
-    return () => backHandler.remove();
-  }, [navigation]);
-
-  const handleNext = () => {
-    if (currentSectionIndex < yohannesAfeworkData.sections.length - 1) {
-      setCurrentSectionIndex(currentSectionIndex + 1);
-    } else {
-      // ለቀጣዩ አባት (ቅዱስ ቴዎፍሎስ) ገጽ ሲዘጋጅ ወደ እሱ ይወስዳል
-      navigation.navigate('TewoflosScreen');
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentSectionIndex > 0) {
-      setCurrentSectionIndex(currentSectionIndex - 1);
-    } else {
-      navigation.navigate('ZegergoriosScreen');
-    }
-  };
-
+function VerseText({ text, style, color }) {
   return (
-    <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>{yohannesAfeworkData.title}</Text>
-        <Text style={styles.chapterTitle}>
-          {yohannesAfeworkData.chapter} - {currentSection.sectionTitle}
-        </Text>
-      </View>
-
-      {/* Content */}
-      <ScrollView style={styles.contentContainer} showsVerticalScrollIndicator={false}>
-        {currentSection.verses.map((verse, index) => (
-          <Text key={index} style={styles.verseText}>{verse}</Text>
-        ))}
-      </ScrollView>
-
-      {/* Navigation Buttons */}
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button} onPress={handlePrevious}>
-          <Text style={styles.buttonText}>‹ ቀደመ (Prev)</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.button} onPress={handleNext}>
-          <Text style={styles.buttonText}>ቀጣይ (Next) ›</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
+    <Text style={style}>
+      {text.split(/(\{\{.*?\}\})/g).filter(Boolean).map((p, i) =>
+        p.startsWith('{{')
+          ? <Text key={i} style={{ color, fontWeight: '800' }}>{p.slice(2, -2)}</Text>
+          : p
+      )}
+    </Text>
   );
 }
 
-const styles = themedCreate({
-  container: { flex: 1, backgroundColor: '#FAF9F6' },
-  header: { padding: 16, backgroundColor: '#004D40', alignItems: 'center' },
-  headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' },
-  chapterTitle: { fontSize: 14, color: '#FFD700', marginTop: 4, fontWeight: '600' },
-  contentContainer: { flex: 1, padding: 18 },
-  verseText: { fontSize: 16, color: '#222222', marginBottom: 16, lineHeight: 28, textAlign: 'left' },
-  buttonContainer: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#E0E0E0' },
-  button: { backgroundColor: '#004D40', paddingVertical: 12, paddingHorizontal: 22, borderRadius: 8 },
-  buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
+export default function YohannesAfeworkScreen() {
+  const { isDarkMode } = useTheme();
+  const c = isDarkMode ? DARK : LIGHT;
+  const [fontSize, setFontSize] = useState(18);
+  const scrollRef = useRef(null);
+  const sectionY = useRef({});
+
+  const jumpTo = (key) => {
+    const y = sectionY.current[key];
+    if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(y - 56, 0), animated: true });
+  };
+
+  const sizeButton = (step, textSize) => (
+    <TouchableOpacity
+      onPress={() => setFontSize((s) => Math.min(26, Math.max(14, s + step)))}
+      style={[styles.sizeBtn, { borderColor: c.border, backgroundColor: c.card }]}
+    >
+      <Text style={{ fontSize: textSize, fontWeight: '800', color: c.accent }}>አ</Text>
+    </TouchableOpacity>
+  );
+
+  const pill = (label, bg, color) => (
+    <View style={styles.headRow}>
+      <View style={[styles.rule, { backgroundColor: c.gold }]} />
+      <View style={[styles.pill, { backgroundColor: bg, borderColor: c.gold }]}>
+        <Text style={[styles.pillText, { color }]}>{label}</Text>
+      </View>
+      <View style={[styles.rule, { backgroundColor: c.gold }]} />
+    </View>
+  );
+
+  return (
+    <ScrollView
+      ref={scrollRef}
+      style={{ flex: 1, backgroundColor: c.bg }}
+      contentContainerStyle={{ paddingBottom: 40 }}
+      showsVerticalScrollIndicator={false}
+      stickyHeaderIndices={[1]}
+    >
+      <View style={[styles.banner, { backgroundColor: c.banner, borderColor: c.gold }]}>
+        <MaterialCommunityIcons name="book-cross" size={40} color="#FFD76A" />
+        <Text style={styles.bannerTitle}>ሃይማኖተ አበው ዘቅዱስ ዮሐንስ አፈወርቅ</Text>
+      </View>
+
+      <View style={[styles.toolbar, { backgroundColor: c.bg, borderBottomColor: c.border }]}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          {CHAPTERS.map((ch) => ch.sections.map((s) => (
+            <TouchableOpacity
+              key={`${ch.n}-${s.n}`}
+              onPress={() => jumpTo(`${ch.n}-${s.n}`)}
+              style={[styles.chip, { backgroundColor: c.card, borderColor: c.gold }]}
+            >
+              <Text style={{ fontWeight: '700', color: c.accent }}>
+                {s.n ? `ም.${ch.n} · ክፍል ${s.n}` : `ም.${ch.n}`}
+              </Text>
+            </TouchableOpacity>
+          )))}
+        </ScrollView>
+        {sizeButton(-1, 13)}
+        {sizeButton(1, 20)}
+      </View>
+
+      {CHAPTERS.map((ch) => (
+        <React.Fragment key={ch.n}>
+          <View
+            style={styles.wrap}
+            onLayout={(e) => {
+              // chapter heading also jumps to the first section of the chapter
+              sectionY.current[`${ch.n}-${ch.sections[0].n}`] = e.nativeEvent.layout.y;
+            }}
+          >
+            {pill(`ምዕራፍ ${ch.n}።`, c.accentSoft, c.accent)}
+          </View>
+          {ch.sections.map((s, idx) => (
+            <View
+              key={`${ch.n}-${s.n}`}
+              style={styles.wrap}
+              onLayout={(e) => {
+                if (idx > 0) sectionY.current[`${ch.n}-${s.n}`] = e.nativeEvent.layout.y;
+              }}
+            >
+              {s.n ? pill(`ክፍል ${s.n}።`, c.goldSoft, c.highlight) : null}
+              <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
+                {s.verses.map((v) => (
+                  <View key={v.n} style={styles.verseRow}>
+                    <View style={[styles.badge, { backgroundColor: c.goldSoft, borderColor: c.gold }]}>
+                      <Text style={{ fontWeight: '800', color: c.gold }}>{v.n}</Text>
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <VerseText
+                        text={v.t}
+                        color={c.highlight}
+                        style={{ color: c.text, fontSize, lineHeight: Math.round(fontSize * 1.85) }}
+                      />
+                      {v.r ? (
+                        <Text style={[styles.ref, { color: c.muted, backgroundColor: c.refBg, fontSize: Math.max(12, fontSize - 4.5) }]}>
+                          {v.r}
+                        </Text>
+                      ) : null}
+                    </View>
+                  </View>
+                ))}
+              </View>
+            </View>
+          ))}
+        </React.Fragment>
+      ))}
+
+      <Text style={[styles.end, { color: c.gold }]}>✥ ✥ ✥</Text>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  banner: { marginHorizontal: 16, marginTop: 14, marginBottom: 12, padding: 22, borderRadius: 22, borderWidth: 1.5, alignItems: 'center' },
+  bannerTitle: { color: '#FFF', fontSize: 21, fontWeight: '800', marginTop: 10, textAlign: 'center', lineHeight: 32 },
+  toolbar: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingLeft: 12, paddingRight: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  chip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 18, borderWidth: 1, marginRight: 8 },
+  sizeBtn: { width: 36, height: 36, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginLeft: 6 },
+  wrap: { paddingHorizontal: 16, marginTop: 16 },
+  headRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
+  rule: { flex: 1, height: 1, opacity: 0.5 },
+  pill: { paddingHorizontal: 16, paddingVertical: 6, borderRadius: 18, borderWidth: 1.2, marginHorizontal: 10 },
+  pillText: { fontSize: 16, fontWeight: '800' },
+  card: { borderRadius: 20, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 4, marginTop: 6 },
+  verseRow: { flexDirection: 'row', paddingVertical: 14 },
+  badge: { minWidth: 34, height: 34, paddingHorizontal: 4, borderRadius: 17, borderWidth: 1.2, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  ref: { marginTop: 8, padding: 8, borderRadius: 10, lineHeight: 20, fontWeight: '600' },
+  end: { textAlign: 'center', marginTop: 28, fontSize: 18, letterSpacing: 6 },
 });
