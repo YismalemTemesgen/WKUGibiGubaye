@@ -40,7 +40,7 @@ export default function DiyonasayosScreen({ navigation }) {
       setCurrentSectionIndex(currentSectionIndex + 1);
     } else {
       // ለቀጣዩ አባት (እግናጥዮስ) ገጽ ሲዘጋጅ ወደ እሱ ይወስዳል
-      navigation.navigate('HaymanoteAbewIgnatyosScreen');
+      navigation.navigate('IgnatyosScreen');
     }
   };
 

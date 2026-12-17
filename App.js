@@ -15,6 +15,7 @@ import QuestionSupportScreen from './screens/QuestionSupportScreen';
 import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
 import GeneratedHaymanoteTopicScreen from './screens/GeneratedHaymanoteTopicScreen';
 import OrthodoxAnswersScreen from './screens/OrthodoxAnswersScreen';
+import extraRoutes from './screens/extraRoutes';
 import AlmesmayaScreen from './screens/AlmesmayaScreen';
 import AmeHawaryatScreen from './screens/AmeHawaryatScreen';
 import HereneosScreen from './screens/HereneosScreen';
@@ -755,6 +756,14 @@ export default function App() {
           <Stack.Screen name="SunteyuScreen" component={SunteyuScreen} options={{ title: 'ሃይማኖተ አበው ዘስኑትዩ' }} />
           <Stack.Screen name="TewodosiosScreen" component={TewodosiosScreen} options={{ title: 'ሃይማኖተ አበው ዘቴዎዶስዮስ' }} />
           <Stack.Screen name="ZekariasYihyaBatch2Screen" component={ZekariasYihyaBatch2Screen} options={{ title: 'ሃይማኖተ አበው ዘዘካርያስ ይሕያ' }} />
+          {extraRoutes.map(({ name, component, ownHeader }) => (
+            <Stack.Screen
+              key={name}
+              name={name}
+              component={component}
+              options={ownHeader ? { headerShown: false } : { title: '' }}
+            />
+          ))}
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
