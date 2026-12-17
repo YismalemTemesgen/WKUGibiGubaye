@@ -328,10 +328,6 @@ const menuItems = [
   { id: '11', title: 'የግቢ ጉባኤውን ታሪክ እና ደረጃ', icon: 'history', screen: 'History' },
   { id: '12', title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?', icon: 'comment-question-outline', screen: 'Feedback' },
   { id: '13', title: 'የግቢ ጉባዬ አብነት', icon: 'book-open-page-variant', screen: 'Abnet' },
-  { id: '14', title: 'መልክአ ኢየሱስ', icon: 'book-open-variant', screen: 'MelkeaIyesus' },
-  { id: '15', title: 'መልክአ ማርያም', icon: 'book-open-page-variant', screen: 'MelkeaMariam' },
-  { id: '16', title: 'አንቀጸ ብርሃን', icon: 'white-balance-sunny', screen: 'AnqetseBirhan' },
-  { id: '17', title: 'ውዳሴ ማርያም', icon: 'hands-pray', screen: 'WudasieMariam' },
 ];
 
 function HomeScreen({ navigation, isDarkMode, setIsDarkMode, userId }) {
