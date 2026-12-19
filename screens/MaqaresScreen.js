@@ -1,97 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { themedCreate } from '../ThemeContext';
+import React from "react";
+import HaymanoteReaderTemplate from "../components/HaymanoteReaderTemplate";
 
-const maqaresData = {
-  title: "ሃይማኖተ አበው ዘቅዱስ መቃርስ",
-  chapter: "ምዕራፍ ፬፪",
-  sections: [
-    {
-      sectionTitle: "ክፍል ፩",
-      verses: [
-        "፩፤ የቅዱስ መቃርስ ትምህርትና ሃይማኖታዊ ምስክርነት በዚህ ክፍል ይጀምራል።",
-        "፪፤ (የቅዱስ መቃርስን የትምህርት ጽሑፍ እዚህ ጋር ማካተት ይቻላል)..."
-      ]
-    }
-  ]
-};
+// Text transcribed from the reader screenshots. [[..]] marks words shown in red in the source.
+const MEKARIS_SECTIONS = [
+  {
+    id: "mekaris_1",
+    bannerTitle: "ሃይማኖተ አበው ዘቅዱስ መቃርስ።",
+    chapterLabel: "ምዕራፍ ፶፫። - ክፍል ፩።",
+    paragraphs: [
+      "፩ ፤ የእስክንድርያ ሊቀ ጳጳሳት አባ መቃርስ ወደ አንጾኪያ ሊቀ ጳጳሳት ወደ ንጹሕ አባ ዮሐንስ በላከው መልእክቱ እንዲህ አለ፣ አንድ አምላክ በሚሆን፤ ሁሉን ፈጥሮ በሚገዛ በአብ እንደርሱ በቅድምና በነበረ ቃሉ በሚሆን በአንድ ልጁ [[በኢየሱስ]] ክርስቶሰም፤ ከአብ በሠረጸ፤ በወልድ በተገለጠ፤ በተመሰገነ፤ ከአብ ከወልድ ጋር በሚሰገድለት መንፈስ ቅዱስም እናምናለን።",
+      "፪ ፤ ልዩ የሚሆን ሦስትነት ባልተፈጠረ ባሕርዩ አንድ ነው፤ በአንዲት ክብር በአንድ መለኮት፤ በአንዲት ምክር አንድ ነው፤ ሦስት አካላት ያሉት፤ ሁሉን የፈጠረ አምላክ አንድ ነው፣ በባሕርይ አንድነቱን በጎላ በተረዳ እናምናለን፤ በአካላት መቀላቀል የለበትም፤ ከባሕርየ መለኮት ያለመከፈል አንድ ነው፤ አብ ወልድ መንፈስ ቅዱስ በተባሉ ሦስት አካላት ልዩ ሦስት ነው።",
+      "፫ ፤ የመለኮት ባሕርይ ከመለየት ከቀሩጥር ሁሉ የራቀ እንደሆነ እናውቃለን፤ በአካላት መለየት ልዩ ናቸው፤ በመለኮት ባሕርይ አንድነት የማይለያዩ አንድ ናቸው፤ ምሥጢራቸውም የሚደነቅ ነው፤ ሥራቸው አንድ፤ ጌትነታቸው አንድ፤ ሥልጣናቸው አንድ፤ መንግሥታቸውም አንድ ነውና መለወጥ መቀላቀል የለባቸውም።",
+      "፬ ፤ የአካላትም ስማቸው በሐሰት የተጠሩበት አይደለም፤ አብን አብ ብንለው፤ ወልድን የወለደ መንፈስ ቅዱስን ያሠረጸ ስለሆነ ነው፤ ወልድንም ወልድ ብንለው ከአብ ሰለተወለደ ነው፤ መንፈስ ቅዱስን መንፈስ ቅዱስ ብንለው ከአብ ስለሠረፀ ነው፤ ለአብ ለወልድም እስትንፋሳቸው ስለሆነ ነው።",
+      "፭ ፤ ነገር ግን አካላት ሦስት ስለሆኑ፤ ከምንታዌ የራቀች ባሕርይ፤ አትከፈልም፤ አካላትን ሦስት ከማለታችን የተነሣ ሦስት ባሕርያት አሉ እንዳንል እንደ ተናገርን፤ ባሕርይ ከምንታዌ የራቀች ናት፤ ጽኑ መለኮት ያለመለየት ያለ መለወጥ በአካላት ፍጹም ሰለሆነ (በአካላት መቀላቀል በባሕርይ መነጠል የለበትም)",
+      "፮ ፤ ይህንም ነገር አንድ አካል አንድ ባሕርይ የሚል ብሩህ ኮከብ፤ [[እግዚአብሔርን]] የሚያገለግል ሊቀ ጳጳሳት ሳዊሮስ ስመ ክፉውን የቂሣርያ ሰው አግርማንጥኮስን ተቃውሞ በተናገረው ሁለተኛው ድርሳኑ ያስረዳናል።",
+      "፯ ፤ እኛስ የሦስቱ አካላት ባሕርይ ክብር አንድ እንደሆነ፤ የሦስቱ አካላት መለኮት ባሕርይም መለየት እንደሌለበት እናውቃለን አለ፤ መለኮት ሦስቱን አካላት አንድ እንደሚያደርግ የታወቀ ነው፤ ይህም የሚታወቀው በአብ በወልድ በመንፈስ ቅዱስ ነው በመለኮት በመጨመር፤ በመቀነስ፤ መለወጥ የለበትም።",
+      "፰ ፤ አካላት ግን፤ የአብ አካል ከወልድ አካል ልዩ ነው፤ ከመንፈስ ቅዱስ አካልም ልዩ ነው፤ መለኮትም አስገኝ ሳይኖረው ሳይለወጥ በአንዲት ክብር በቅድምና ነበረ፤ አብ አስገኝ ሳይኖረው በወላዲነት ነበረ፤ ከሌላም አልተወለደም፤ ስለዚህም የባሕርይ አባት ነው፤ ወልድም ዓለም ሳይፈጠር ከማይናወጥ ከአብ፤ ተወለደ ብርሃን ከብርሃን ሳይለይ እንዲገኝ፤ እርሱም ከማይዳሰሰ ብርሃን ተገኘ፤ መንፈስ ቅዱስም ዓለም ሁሉ ሳይፈጠር ከአብ ተገኝቶ በሠራጺነት ይኖራል፤ ከአብ ሠረጸ እንጂ እንደ ወልድ አልተወለደም።",
+      "፱ ፤ ዳግመኛም የእስክንድርያ አገር የኤጺስ ቆጾሳት አለቃ፤ ታላቁ ሐዋርያው አባታችን አትናቴዎስ ለቆሮንቶስ ኤስ ቆደስ ለአንኪጦስ በጻፋት መልእክቱ ሥላሴ በሦስትነቱ ጸንቶ ይኖራል፤ ቃል [[ከማርያም]] ሥጋን ቢነሣም፤ ሥላሴ፤ ርባኤ ምንታዌ የለበትም በሦስትነቱ በአንድ መለኮት ጸንቶ ለዘለዓለሙ ይኖራል እንጂ ሲል እንዲህ እናገኛለን።",
+      "፲ ፤ ይህን እናውቃለን ይህን ለቤተ ክርስቲያን እናስተምራለን፤ ሥላሴ ሦስት አካል ሦስት ገጽ አንድ መለኮት ነው፤ ሰባልዮስ እንደ ተናገረ መለኮት በአንድ ገጽ ብቻ የሚገኝ አይደለም፤ አርዮስም እንደካደ በባሕርዩ የተከፈላ አይደለም፤ ለዘላለም ጸንተው የሚኖሩትን ሦስቱን አካላት አብ ወልድ መንፈስ ቅዱስን በአንድ መለኮት በአንድ ግብር አንድነት እናውቃቸዋለን እንጂ፤ ለእነሱ እንሰግዳለን፤ ሦስቱን አካላት በአንድ መላኮት እናመሰግናለን።",
+      "፲፩ ፤ ዳግመኛም፤ ከሦስቱ አካላት አንዱ አካል ዓለም ሳይፈጠር ከእርሱ የተወለደ [[የእግዚአብሔር]] አብ ቃል ከእውነተኛ ብርሃን የተገኘ እውነተኛ ብርሃን ሁሉ የተፈጠረበት ወልድ ዋሕድ በኋላ ዘመን የሰውን ባሕርይ ከፍዳ ይለይ ዘንድ በአዳም ትእዛዝ ማፍረስ ምክንያት በኃጢአት ተይዘን የነበርን እኛን ወደምትመሰገን ሕይወት ዳግመኛ ይመልሰን ዘንድ በወደደ ጊዜ፤ በአባቱ ፈቃድ፤ በግብረ መንፈስ ቅዱስ ራሱን ዝቅ አድርጎ ባሕርያችንን ባሕርይ እንደ አደረገ፤ ይቅር ልበላቸው ባለ ጊዜም በግብረ መንፈስ ቅዱስ ከንጽሕት [[ማርያም]] ነፍስን ሥጋን ነሥቶ ሰው እንደሆነ እናምናለን።",
+      "፲፪ ፤ የመላእክት አለቃ ቅዱስ ገብርኤል በቃሉ በነገራት ጊዜ በተለየ አካሉ ከእሷ ሰው ሆነ፤ ያን ጊዜም ዘጠኝ ወር ከአምስት ቀን ፀነሰችው፤ ድንቅ በሚሆን ሥራ ወለደችው፤ የቀጠሮ ዘመን ፍጻሜ በደረሰ ጊዜ [[እግዚአብሔር]] አንድ ልጁን ላከ ከድንግልም ተወለደ ብሎ ሐዋርያው ጳውሎስ እንደ ተናገረ እንዲህ ከድንግል ተወለደ። ሉቃ ፳፥፳፪-8፪። ገላ ፪፥5።",
+      "፲፫ ፤ ከማይመረመር ልደቱም በኋላ ማኅተመ ድንግልናዋ አልተለወጠም፤ ስለዚህም ወላዲተ አምላክ እንደሆነች አመንን፤ ሕፃን ሆኖ ተወለደ በጨርቅም ተጠቀለለ፤ በጎል ተጣለ፤ ይህን ጊዜ ተገኘ የማይባል፣ ከአብ ከመንፈስ ቅዱስ ጋር የነበረ፤ ያለ ለዘላለም የሚኖር እርሱ ዘመን ተቆጠረለት፤ ጊዜ ተነገረለት እርሱ አንድ ወልድ ሲሆን በየጥቂቱ አደገ። ኢሳ ሀ፥5 እና ሜ። ዕብ ፲፻፥ኋ።",
+      "፲፬ ፤ ሰው የሆነ [[እግዚአብሔር]] ቃል አንድ [[ክርስቶስ፤]] አንድ ገዥ አንድ ገጽ፤ አንድ አካል እንደሆነ እናምንበታለን፤ ሰማያዊ ነው፤ ምድራዊ ነው፤ በተዋሕዶ ሰው የሆነ አምላክ ነው፣ በመለኮቱ አብን መንፈስ ቅዱስን ይተካከላቸዋል፤ ሰው በመሆኑም እኛን ይመስለናል፤ ሥጋን ከባሕርየ መለኮቱ አልነሣም፤ የሥጋን ባሕርይም የመለኮቱ ባሕርይ ወደ መሆን አልለወጠውም፤ እንደ እኛ ሰው ሆነ እንጂ፤ ሊዋሐደው የፈጠረውን ሥጋችንን ከንጽሕት ድንግል ነሥቶ መለየት በሌለበት በአንድ ተዋሕዶ ከመለኮቱ አንድ አደረገው።",
+      "፲፭ ፤ ሰውም ቢሆን አምላክነቱን አልለቀቀም አምላክነቱን ለቀቀ ማለት አይገባም፤ በተዋሕዶ አንድ የሆኑት (በመለኮትና በትስብእት) መለወጥ ባሕርይን መልቀቅ የለም፤ በአለበት በተዋሕዶ ጸንቶ ይኖራል እንጂ፤ ከኃጢአት ብቻ በቀር በሚገባው ሁሉ ፈጽሞ እንደ እኛ ሆነ፤ ወደ ሁለት ባሕርያት አይከፈልም፤ ወደ ሁለት ገጽ ወደ ሁለት ግብር አይለይም፤ በኬልቄዶን ተሰብሰቦ ዓለሙን ያወከው ርኩስ ጉባኤ እንደ ተናገረ፤ ከተዋሕዶ በኋላ ሁለት ባሕርይ አይባልም።",
+      "፲፮ ፤ ተአምራትን ማድረግ ለአንዱ፤ መከራ መቀበልን ለአንዱ ሰጥተን አንናገርም፤ ጌታችን ፈጣሪያችን [[ኢየሱስ ክርስቶስ]] ሰው የሆነ አንድ አካል አንድ ባሕርይ እንደ መሆኑ ተአምራትም ሕማማትም የዚሁ የአንዱ ገንዘብ ናቸው እንጂ፤ የወልድ ሁለንተናው በተዋሕዶ አንድ ነው፤ ይኸውም ነፍስ፤ ዕውቀት ያሉት ሥጋና ቃል ነው፤ አንድ ግብር ነው።",
+      "፲፯ ፤ በዚህ አንቀጽ አካል የወልድ አካል ህላዌ ይባላል፤ አካል ሦስቱን አንድ የሚያደርጋቸው አይደለም፤ ስለዚህም [[እግዚአብሔር]] ቃል ሰው ሆነ፤ [[የእግዚአብሔር]] ልጅ ሰው ሆኖ በዚህ ዓለም ተገለጠ፤ ከሰውም ጋር ኖረ፤ ሰው በመሆኑም ነቢያት ስለ እርሱ የተናገሩት ተፈጸመ፤ ሰው መሆኑ ትንቢት ሳይነገር አይደለምና። አሞ ፻፥ጂ።",
+    ],
+  },
+];
 
-export default function MaqaresScreen({ navigation }) {
-  const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
-  const currentSection = maqaresData.sections[currentSectionIndex];
-
-  // የስልኩን Physical Back Button መቆጣጠሪያ
-  useEffect(() => {
-    const backAction = () => {
-      navigation.navigate('HaymanoteAbew');
-      return true;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction
-    );
-
-    return () => backHandler.remove();
-  }, [navigation]);
-
-  const handleNext = () => {
-    if (currentSectionIndex < maqaresData.sections.length - 1) {
-      setCurrentSectionIndex(currentSectionIndex + 1);
-    } else {
-      // ለቀጣዩ አባት (ቅዱስ ዲዮስቆሮስ - ሁለተኛው) ገጽ ሲዘጋጅ ወደ እሱ ይወስዳል
-      navigation.navigate('Diosqoros2Screen');
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentSectionIndex > 0) {
-      setCurrentSectionIndex(currentSectionIndex - 1);
-    } else {
-      navigation.navigate('Qozmos2Screen');
-    }
-  };
-
+export default function MekarisScreen({ route, userId = "guest" }) {
   return (
-    <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>{maqaresData.title}</Text>
-        <Text style={styles.chapterTitle}>
-          {maqaresData.chapter} - {currentSection.sectionTitle}
-        </Text>
-      </View>
-
-      {/* Content */}
-      <ScrollView style={styles.contentContainer} showsVerticalScrollIndicator={false}>
-        {currentSection.verses.map((verse, index) => (
-          <Text key={index} style={styles.verseText}>{verse}</Text>
-        ))}
-      </ScrollView>
-
-      {/* Navigation Buttons */}
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button} onPress={handlePrevious}>
-          <Text style={styles.buttonText}>‹ ቀደመ (Prev)</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.button} onPress={handleNext}>
-          <Text style={styles.buttonText}>ቀጣይ (Next) ›</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
+    <HaymanoteReaderTemplate
+      screenKey="mekaris"
+      title="ሃይማኖተ አበው ዘቅዱስ መቃርስ።"
+      sections={MEKARIS_SECTIONS}
+      userId={route?.params?.userId || userId}
+    />
   );
 }
 
-const styles = themedCreate({
-  container: { flex: 1, backgroundColor: '#FAF9F6' },
-  header: { padding: 16, backgroundColor: '#004D40', alignItems: 'center' },
-  headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' },
-  chapterTitle: { fontSize: 14, color: '#FFD700', marginTop: 4, fontWeight: '600' },
-  contentContainer: { flex: 1, padding: 18 },
-  verseText: { fontSize: 16, color: '#222222', marginBottom: 16, lineHeight: 28, textAlign: 'left' },
-  buttonContainer: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#E0E0E0' },
-  button: { backgroundColor: '#004D40', paddingVertical: 12, paddingHorizontal: 22, borderRadius: 8 },
-  buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
-});

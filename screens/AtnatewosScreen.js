@@ -129,7 +129,6 @@ export default function AtnatewosScreen() {
       <View style={[styles.rule, { backgroundColor: c.gold }]} />
     </View>
   );
-
   return (
     <ScrollView
       ref={scrollRef}

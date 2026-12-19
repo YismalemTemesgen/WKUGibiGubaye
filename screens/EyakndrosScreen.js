@@ -71,7 +71,6 @@ export default function EyakndrosScreen() {
       <View style={[styles.rule, { backgroundColor: c.gold }]} />
     </View>
   );
-
   return (
     <ScrollView
       ref={scrollRef}

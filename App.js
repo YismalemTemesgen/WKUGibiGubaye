@@ -13,7 +13,48 @@ import { initNotifications } from './notificationService';
 
 import SettingsModal from './components/SettingsModal';
 
-// Screens
+// Teaching list screens (BasicTeachings + all the list pages)
+import {
+  BasicTeachingsScreen,
+  ReligionListScreen,
+  TheologyListScreen,
+  ChristologyListScreen,
+  SalvationListScreen,
+  FivePillarsListScreen,
+  SevenSacramentsListScreen,
+  MaryListScreen,
+  SaintsListScreen,
+  AngelsListScreen,
+  ChurchCouncilsListScreen,
+  ChurchOrderListScreen,
+  TabotListScreen,
+  BibleCanonListScreen,
+  ApocryphaListScreen,
+  HolyCrossListScreen,
+} from './screens/TeachingScreens';
+
+// Hymns / Abnet
+import MezmuratMenuScreen from './screens/MezmuratMenuScreen';
+import GeneralMezmuratScreen from './screens/GeneralMezmuratScreen';
+import GibiMezmuratScreen from './screens/GibiMezmuratScreen';
+import AbnetMenuScreen, { abnetMenuTitle } from './screens/AbnetMenuScreen';
+import AbnetQedaseListScreen, { abnetQedaseListTitle } from './screens/AbnetQedaseListScreen';
+import AbnetDocumentTextScreen from './screens/AbnetDocumentTextScreen';
+import OtherZemaScreen from './screens/OtherZemaScreen';
+import AkwakwamZemaScreen from './screens/AkwakwamZemaScreen';
+import QeneZemaScreen from './screens/QeneZemaScreen';
+import DignaZemaScreen from './screens/DignaZemaScreen';
+
+// Prayer screens
+import MelkeaIyesusScreen from './screens/MelkeaIyesusScreen';
+import AnqetseBirhanScreen from './screens/AnqetseBirhanScreen';
+import MelkeaMariamScreen from './screens/MelkeaMariamScreen';
+import WudasieMariamScreen from './screens/WudasieMariamScreen';
+
+import GeneratedHaymanoteTopicScreen from './screens/GeneratedHaymanoteTopicScreen';
+import extraRoutes from './screens/extraRoutes';
+
+// All other screens
 import AboutScreen from './screens/AboutScreen';
 import AboutMahibereKidusanScreen from './screens/AboutMahibereKidusanScreen';
 import RegisterScreen from './screens/RegisterScreen';
@@ -21,7 +62,6 @@ import CaseFormScreen from './screens/CaseFormScreen';
 import WolkiteInfoScreen from './screens/WolkiteInfoScreen';
 import SupportScreen from './screens/SupportScreen';
 import QuestionSupportScreen from './screens/QuestionSupportScreen';
-import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
 import MehareneAbScreen from './screens/MehareneAbScreen';
 import OrthodoxAnswersScreen from './screens/OrthodoxAnswersScreen';
 import ProtestantQuestionsScreen from './screens/ProtestantQuestionsScreen';
@@ -175,7 +215,7 @@ import IslamAnswer47Screen from './screens/IslamAnswer47Screen';
 import IslamAnswer48Screen from './screens/IslamAnswer48Screen';
 import IslamAnswer49Screen from './screens/IslamAnswer49Screen';
 import ProtestantAnswer1Screen from './screens/ProtestantAnswer1Screen';
-import ProtestantAnswer2Screen from './screens/ProtestantAnswer2Screen.js';
+import ProtestantAnswer2Screen from './screens/ProtestantAnswer2Screen';
 import ProtestantAnswer3Screen from './screens/ProtestantAnswer3Screen';
 import ProtestantAnswer4Screen from './screens/ProtestantAnswer4Screen';
 import ProtestantAnswer5Screen from './screens/ProtestantAnswer5Screen';
@@ -223,10 +263,10 @@ import ExecutiveOfficeScreen from './screens/ExecutiveOfficeScreen';
 import EducationServiceScreen from './screens/EducationServiceScreen';
 import LanguageServiceScreen from './screens/LanguageServiceScreen';
 import MemberCareServiceScreen from './screens/MemberCareServiceScreen';
+import BachCoordinatinServiceScreen from './screens/bach_coordinatinService';
 import MezmurServiceScreen from './screens/MezmurServiceScreen';
 import DevelopmentServiceScreen from './screens/DevelopmentServiceScreen';
 import PropertyServiceScreen from './screens/PropertyServiceScreen';
-import BachCoordinatinServiceScreen from './screens/bach_coordinatinService';
 import ProfessionAndCharityServiceScreen from './screens/professionandcharityservice';
 import MonitoringServiceScreen from './screens/moniteringservice';
 import AuditServiceScreen from './screens/auditservice';
@@ -289,6 +329,23 @@ import HabibScreen from './screens/HabibScreen';
 import ZekariasYihyaScreen from './screens/ZekariasYihyaScreen';
 import QalGizetScreen from './screens/QalGizetScreen';
 import SemaatScreen from './screens/SemaatScreen';
+import AkrestodolosScreen from './screens/AkrestodolosScreen';
+import BasilosScreen from './screens/BasilosScreen';
+import DionysiosScreen from './screens/DionysiosScreen';
+import EyakndrosBatch2Screen from './screens/EyakndrosBatch2Screen';
+import FeliksBatch2Screen from './screens/FeliksBatch2Screen';
+import FilatawosScreen from './screens/FilatawosScreen';
+import GebrielScreen from './screens/GebrielScreen';
+import HabibBatch2Screen from './screens/HabibBatch2Screen';
+import KaleGizetScreen from './screens/KaleGizetScreen';
+import KozmosScreen from './screens/KozmosScreen';
+import MekarisScreen from './screens/MekarisScreen';
+import SablinosBatch2Screen from './screens/SablinosBatch2Screen';
+import SelbestrosBatch2Screen from './screens/SelbestrosBatch2Screen';
+import SimatScreen from './screens/SimatScreen';
+import SunteyuScreen from './screens/SunteyuScreen';
+import TewodosiosScreen from './screens/TewodosiosScreen';
+import ZekariasYihyaBatch2Screen from './screens/ZekariasYihyaBatch2Screen';
 import ReligionNatureScreen from './screens/ReligionNatureScreen';
 import FaithAndReligionScreen from './screens/FaithAndReligionScreen';
 import HowFaithReligionScreen from './screens/HowFaithReligionScreen';
@@ -509,27 +566,12 @@ import BaptismAnswer3Screen from './screens/BaptismAnswer3Screen';
 import BaptismAnswer4Screen from './screens/BaptismAnswer4Screen';
 import BaptismAnswer5Screen from './screens/BaptismAnswer5Screen';
 import BaptismAnswer6Screen from './screens/BaptismAnswer6Screen';
+import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
 
-import {
-  BasicTeachingsScreen,
-  ReligionListScreen,
-  TheologyListScreen,
-  ChristologyListScreen,
-  SalvationListScreen,
-  FivePillarsListScreen,
-  SevenSacramentsListScreen,
-  MaryListScreen,
-  SaintsListScreen,
-  AngelsListScreen,
-  ChurchCouncilsListScreen,
-  ChurchOrderListScreen,
-  TabotListScreen,
-  BibleCanonListScreen,
-  ApocryphaListScreen,
-  HolyCrossListScreen,
-} from './screens/TeachingScreens';
+import explicitRouteNames from './explicitRouteNames';
 
 const Stack = createNativeStackNavigator();
+const EXACT_HAYMANOTE_TITLE = 'ሃይማኖት አበው';
 
 // Centered header used by the teaching list screens (light / dark aware)
 const makeListHeader = (isDark) => (title) => ({
@@ -541,6 +583,157 @@ const makeListHeader = (isDark) => (title) => ({
   headerTitleStyle: { fontWeight: '800', fontSize: 18 },
 });
 
+let firebaseAuth = null;
+let subscribeAuthState = null;
+
+try {
+  const fbConfig = require('./firebaseConfig');
+  const fbAuth = require('firebase/auth');
+  subscribeAuthState = fbAuth?.onAuthStateChanged || null;
+  if (fbConfig?.auth) {
+    firebaseAuth = fbConfig.auth;
+  } else if (fbConfig?.default && fbAuth?.getAuth) {
+    firebaseAuth = fbAuth.getAuth(fbConfig.default);
+  }
+} catch (_err) {
+  firebaseAuth = null;
+  subscribeAuthState = null;
+}
+
+function useActiveUserId() {
+  const [userId, setUserId] = useState(() =>
+    firebaseAuth?.currentUser?.uid ? String(firebaseAuth.currentUser.uid) : 'guest'
+  );
+
+  useEffect(() => {
+    if (firebaseAuth?.currentUser?.uid) {
+      setUserId(String(firebaseAuth.currentUser.uid));
+    }
+    if (firebaseAuth && typeof subscribeAuthState === 'function') {
+      const unsub = subscribeAuthState(firebaseAuth, (user) => {
+        setUserId(user?.uid ? String(user.uid) : 'guest');
+      });
+      return () => {
+        if (typeof unsub === 'function') unsub();
+      };
+    }
+  }, []);
+
+  return userId;
+}
+
+const haymanoteAbewRoutes = new Set([
+  'HaymanoteAbew',
+  'GeneratedHaymanoteTopic',
+  'AlmesmayaScreen',
+  'AmeHawaryatScreen',
+  'HereneosScreen',
+  'AtifosScreen',
+  'ArkyaosScreen',
+  'DiyonasayosScreen',
+  'IgnatyosScreen',
+  'GergoriosScreen',
+  'EskendrosScreen',
+  'SelesTuMietScreen',
+  'AtnatewosScreen',
+  'BasleyosScreen',
+  'Gergorios2Screen',
+  'FeliksScreen',
+  'AbulidisScreen',
+  'EyakndrosScreen',
+  'SelbestrosScreen',
+  'VetalisScreen',
+  'EfremScreen',
+  'EraqlisScreen',
+  'SablinosScreen',
+  'AfronyosScreen',
+  'YohannesScreen',
+  'TewodosyosScreen',
+  'EpifanyosScreen',
+  'ZegergoriosScreen',
+  'YohannesAfeworkScreen',
+  'TewoflosScreen',
+  'QerlosScreen',
+  'Tewodosyos2Screen',
+  'SayresScreen',
+  'YaqobScreen',
+  'BinyamiScreen',
+  'Yohannes2Screen',
+  'KiriosScreen',
+  'Tewodosyos3Screen',
+  'DiosqorosScreen',
+  'AbaGebrielScreen',
+  'QozmosScreen',
+  'Baslios2Screen',
+  'Qozmos2Screen',
+  'MaqaresScreen',
+  'Diosqoros2Screen',
+  'MinasScreen',
+  'Diosqoros3Screen',
+  'Yohannes3Screen',
+  'FiltawosScreen',
+  'Egnatios2Screen',
+  'Atnatewos2Screen',
+  'Yohannes4Screen',
+  'ZekariasScreen',
+  'SenutiyuScreen',
+  'DionasyosScreen',
+  'AkristodolosScreen',
+  'ZeyohannesScreen',
+  'HabibScreen',
+  'ZekariasYihyaScreen',
+  'QalGizetScreen',
+  'SemaatScreen',
+  'AkrestodolosScreen',
+  'BasilosScreen',
+  'DionysiosScreen',
+  'EyakndrosBatch2Screen',
+  'FeliksBatch2Screen',
+  'FilatawosScreen',
+  'GebrielScreen',
+  'HabibBatch2Screen',
+  'KaleGizetScreen',
+  'KozmosScreen',
+  'MekarisScreen',
+  'SablinosBatch2Screen',
+  'SelbestrosBatch2Screen',
+  'SimatScreen',
+  'SunteyuScreen',
+  'TewodosiosScreen',
+  'ZekariasYihyaBatch2Screen',
+]);
+
+function HaymanoteSettingsButton({ isDarkMode, setIsDarkMode }) {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <>
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityLabel="Open settings"
+        onPress={() => setVisible(true)}
+        style={{
+          width: 44,
+          height: 44,
+          marginRight: 4,
+          borderRadius: 22,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'rgba(255, 255, 255, 0.12)',
+        }}
+      >
+        <MaterialCommunityIcons name="cog" size={25} color="#B0CBC6" />
+      </TouchableOpacity>
+      <SettingsModal
+        visible={visible}
+        onClose={() => setVisible(false)}
+        isDarkMode={isDarkMode}
+        setIsDarkMode={setIsDarkMode}
+      />
+    </>
+  );
+}
+
 const menuItems = [
   { id: '1', title: 'ስለ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ', icon: 'church', screen: 'About' },
   { id: '2', title: 'አዲስ ተመዝጋቢ', icon: 'account-plus', screen: 'Register' },
@@ -549,17 +742,17 @@ const menuItems = [
   { id: '5', title: 'ማስታወቂያ', icon: 'bullhorn', screen: 'Announcements' },
   { id: '6', title: 'መሠረታዊ ትምህርቶች', icon: 'book-open-variant', screen: 'Books' },
   { id: '7', title: 'ኦርቶዶክሳዊ መልሶች', icon: 'help-circle-outline', screen: 'OrthodoxAnswers' },
-  { id: '8', title: 'ሃይማኖተ አበው', icon: 'book-cross', screen: 'HaymanoteAbew' },
-  { id: '13', title: 'መሐረነ አብ', icon: 'cross', screen: 'MehareneAb' },
+  { id: '8', title: EXACT_HAYMANOTE_TITLE, icon: 'book-cross', screen: 'HaymanoteAbew' },
   { id: '9', title: 'መዝሙራት', icon: 'music-note', screen: 'Hymns' },
   { id: '10', title: 'ግቢ ጉባኤውን ለመረዳት', icon: 'hand-heart', screen: 'Support' },
   { id: '14', title: 'ስለ ማኅበረ ቅዱሳን', icon: 'account-group', screen: 'AboutMahibereKidusan' },
   { id: '11', title: 'የግቢ ጉባኤውን ታሪክ እና ደረጃ', icon: 'history', screen: 'History' },
   { id: '12', title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?', icon: 'comment-question-outline', screen: 'Feedback' },
+  { id: '13', title: 'የግቢ ጉባዬ አብነት', icon: 'book-open-page-variant', screen: 'Abnet' },
 ];
 
-function HomeScreen({ navigation }) {
-  // Dark mode now comes from the shared theme context
+function HomeScreen({ navigation, userId }) {
+  // Dark mode comes from the shared theme context
   const { isDarkMode, setIsDarkMode } = useTheme();
   const [modalVisible, setModalVisible] = useState(false);
 
@@ -567,38 +760,47 @@ function HomeScreen({ navigation }) {
     bgContainer: isDarkMode ? '#121212' : '#FAF9F6',
     cardBg: isDarkMode ? '#1E1E1E' : '#FFF',
     textColor: isDarkMode ? '#FFF' : '#111',
-    subTextColor: isDarkMode ? '#AAA' : '#666',
     iconCircleBg: isDarkMode ? '#2A3A38' : '#E0F2F1',
     iconColor: isDarkMode ? '#80CBC4' : '#004D40',
   };
 
   const handlePress = (screen, title) => {
     if (screen === 'About') {
-      navigation.navigate('About');
+      navigation.navigate('About', { userId });
     } else if (screen === 'Register') {
-      navigation.navigate('Register');
+      navigation.navigate('Register', { userId });
     } else if (screen === 'CaseForm') {
-      navigation.navigate('CaseForm');
+      navigation.navigate('CaseForm', { userId });
     } else if (screen === 'Support') {
-      navigation.navigate('Support');
+      navigation.navigate('Support', { userId });
     } else if (screen === 'Feedback') {
-      navigation.navigate('Feedback');
+      navigation.navigate('Feedback', { userId });
     } else if (screen === 'HaymanoteAbew') {
-      navigation.navigate('HaymanoteAbew');
-    } else if (screen === 'MehareneAb') {
-      navigation.navigate('MehareneAb');
+      navigation.navigate('HaymanoteAbew', { userId });
     } else if (screen === 'OrthodoxAnswers') {
-      navigation.navigate('OrthodoxAnswers');
+      navigation.navigate('OrthodoxAnswers', { userId });
     } else if (screen === 'Books') {
-      navigation.navigate('BasicTeachings');
+      navigation.navigate('BasicTeachings', { userId });
     } else if (screen === 'Departments') {
-      navigation.navigate('Departments');
+      navigation.navigate('Departments', { userId });
     } else if (screen === 'Announcements') {
-      navigation.navigate('Announcements');
+      navigation.navigate('Announcements', { userId });
     } else if (screen === 'AboutMahibereKidusan') {
       navigation.navigate('AboutMahibereKidusan');
+    } else if (screen === 'Hymns') {
+      navigation.navigate('Hymns', { userId });
+    } else if (screen === 'Abnet') {
+      navigation.navigate('AbnetMenu', { userId });
+    } else if (screen === 'MelkeaIyesus') {
+      navigation.navigate('MelkeaIyesus', { userId });
+    } else if (screen === 'MelkeaMariam') {
+      navigation.navigate('MelkeaMariam', { userId });
+    } else if (screen === 'AnqetseBirhan') {
+      navigation.navigate('AnqetseBirhan', { userId });
+    } else if (screen === 'WudasieMariam') {
+      navigation.navigate('WudasieMariam', { userId });
     } else {
-      alert(`${title} ገጽ በቅርብ ቀን ይዘጋጃል!`);
+      alert(title + ' ገጽ በቅርብ ቀን ይዘጋጃል!');
     }
   };
 
@@ -609,7 +811,7 @@ function HomeScreen({ navigation }) {
       {/* Top Header Bar */}
       <View style={styles.headerBar}>
         <TouchableOpacity style={styles.menuButton} onPress={() => setModalVisible(true)}>
-          <MaterialCommunityIcons name="menu" size={26} color="#FFF" />
+          <MaterialCommunityIcons name="menu" size={28} color="#FFF" />
         </TouchableOpacity>
         <Text style={styles.headerBarTitle}>ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ</Text>
       </View>
@@ -623,7 +825,7 @@ function HomeScreen({ navigation }) {
             resizeMode="cover"
           />
 
-          <View style={styles.overlay}>
+          <View style={styles.bannerContent}>
             <View style={styles.logoWrapper}>
               <Image
                 source={require('./assets/wku-logo.jpg')}
@@ -632,16 +834,10 @@ function HomeScreen({ navigation }) {
               />
             </View>
 
-            <Text style={[styles.amharicWelcome, { color: '#FFF' }]}>
-              ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ
-            </Text>
+            <Text style={styles.amharicWelcome}>ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ</Text>
 
             <Text style={styles.englishWelcome}>
               WELCOME TO WOLKITE UNIVERSITY GIBI GUBAYE SERVICE
-            </Text>
-
-            <Text style={[styles.subHelpText, { color: '#EEE' }]}>
-              ምን ይፈልጋሉ፤ ምን እንረዳዎ?
             </Text>
           </View>
         </View>
@@ -657,9 +853,11 @@ function HomeScreen({ navigation }) {
                 onPress={() => handlePress(item.screen, item.title)}
               >
                 <View style={[styles.iconContainer, { backgroundColor: dynamicStyles.iconCircleBg }]}>
-                  <MaterialCommunityIcons name={item.icon} size={26} color={dynamicStyles.iconColor} />
+                  <MaterialCommunityIcons name={item.icon} size={28} color={dynamicStyles.iconColor} />
                 </View>
-                <Text style={[styles.cardTitle, { color: dynamicStyles.textColor }]} numberOfLines={2}>{item.title}</Text>
+                <Text style={[styles.cardTitle, { color: dynamicStyles.textColor }]} numberOfLines={2}>
+                  {item.title}
+                </Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -677,7 +875,8 @@ function HomeScreen({ navigation }) {
 }
 
 function AppNavigator() {
-  const { isDarkMode } = useTheme();
+  const { isDarkMode, setIsDarkMode } = useTheme();
+  const userId = useActiveUserId();
   const listHeader = makeListHeader(isDarkMode);
 
   // Ask for notification permission and re-apply saved reminders + the Friday reminder on every app start
@@ -697,18 +896,28 @@ function AppNavigator() {
   };
 
   return (
-    <SafeAreaProvider>
-      <NavigationContainer key={isDarkMode ? 'dark' : 'light'} theme={navTheme}>
-        <Stack.Navigator
-          initialRouteName="Home"
-          screenOptions={{
-            headerStyle: { backgroundColor: isDarkMode ? '#00332C' : '#004D40' },
-            headerTintColor: '#fff',
-            headerTitleStyle: { fontWeight: 'bold' },
-            contentStyle: { backgroundColor: isDarkMode ? '#121212' : '#FAF9F6' },
-          }}
-        >
-          <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
+    <NavigationContainer key={isDarkMode ? 'dark' : 'light'} theme={navTheme}>
+      <Stack.Navigator
+        initialRouteName="Home"
+        screenOptions={({ route }) => ({
+          headerStyle: { backgroundColor: isDarkMode ? '#00332C' : '#004D40' },
+          headerTintColor: '#fff',
+          headerTitleStyle: { fontWeight: 'bold' },
+          contentStyle: { backgroundColor: isDarkMode ? '#121212' : '#FAF9F6' },
+          headerRight: haymanoteAbewRoutes.has(route.name)
+            ? () => (
+                <HaymanoteSettingsButton
+                  isDarkMode={isDarkMode}
+                  setIsDarkMode={setIsDarkMode}
+                />
+              )
+            : undefined,
+        })}
+      >
+          <Stack.Screen name="Home" options={{ headerShown: false }}>
+            {(props) => <HomeScreen {...props} userId={userId} />}
+          </Stack.Screen>
+
           <Stack.Screen name="About" component={AboutScreen} options={{ title: 'ስለ ወልቂጤ ዩኒቨርሲቲ' }} />
           <Stack.Screen name="AboutMahibereKidusan" component={AboutMahibereKidusanScreen} options={{ title: 'ስለ ማኅበረ ቅዱሳን' }} />
           <Stack.Screen name="Register" component={RegisterScreen} options={{ title: 'አዲስ ተመዝጋቢ' }} />
@@ -716,14 +925,12 @@ function AppNavigator() {
           <Stack.Screen name="WolkiteInfo" component={WolkiteInfoScreen} options={{ title: 'ስለ ወልቂጤ ዩኒቨርሲቲ' }} />
           <Stack.Screen name="Support" component={SupportScreen} options={{ title: 'ግቢ ጉባኤውን ለመረዳት' }} />
           <Stack.Screen name="Feedback" component={QuestionSupportScreen} options={{ title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?' }} />
-          <Stack.Screen name="HaymanoteAbew" component={HaymanoteAbewScreen} options={{ title: 'ሃይማኖተ አበው', headerStyle: { backgroundColor: isDarkMode ? '#141C36' : '#1F2F5C' } }} />
           <Stack.Screen name="MehareneAb" component={MehareneAbScreen} options={{ title: 'መሐረነ አብ' }} />
           <Stack.Screen name="OrthodoxAnswers" component={OrthodoxAnswersScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantQuestions" component={ProtestantQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="IslamQuestions" component={IslamQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="OnlyJesusQuestions" component={OnlyJesusQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="AtheistQuestions" component={AtheistQuestionsScreen} options={{ headerShown: false }} />
-
           {/* በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="TrinityQuestions" component={TrinityQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="TrinityAnswer1" component={TrinityAnswer1Screen} options={{ headerShown: false }} />
@@ -740,7 +947,6 @@ function AppNavigator() {
           <Stack.Screen name="TrinityAnswer12" component={TrinityAnswer12Screen} options={{ headerShown: false }} />
           <Stack.Screen name="TrinityAnswer13" component={TrinityAnswer13Screen} options={{ headerShown: false }} />
           <Stack.Screen name="TrinityAnswer14" component={TrinityAnswer14Screen} options={{ headerShown: false }} />
-
           {/* በነገረ ክርስቶስ ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="ChristologyQuestions" component={ChristologyQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ChristologyAnswer1" component={ChristologyAnswer1Screen} options={{ headerShown: false }} />
@@ -763,7 +969,6 @@ function AppNavigator() {
           <Stack.Screen name="ChristologyAnswer18" component={ChristologyAnswer18Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChristologyAnswer19" component={ChristologyAnswer19Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChristologyAnswer20" component={ChristologyAnswer20Screen} options={{ headerShown: false }} />
-
           {/* ሃይማኖትና እምነት ላይ የሚነሱ አጠቃላይ ጥያቄዎች */}
           <Stack.Screen name="GeneralFaithQuestions" component={GeneralFaithQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="GeneralFaithAnswer1" component={GeneralFaithAnswer1Screen} options={{ headerShown: false }} />
@@ -918,22 +1123,80 @@ function AppNavigator() {
           <Stack.Screen name="ProtestantAnswer41" component={ProtestantAnswer41Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantAnswer42" component={ProtestantAnswer42Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ProtestantAnswer43" component={ProtestantAnswer43Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="HaymanoteAbew" options={{ title: EXACT_HAYMANOTE_TITLE, headerStyle: { backgroundColor: isDarkMode ? '#141C36' : '#1F2F5C' } }}>
+            {(props) => (
+              <HaymanoteAbewScreen
+                {...props}
+                userId={props.route?.params?.userId || userId}
+              />
+            )}
+          </Stack.Screen>
+          <Stack.Screen
+            name="GeneratedHaymanoteTopic"
+            options={({ route }) => ({ title: route.params?.title ?? 'የአበው ጽሑፍ' })}
+          >
+            {(props) => (
+              <GeneratedHaymanoteTopicScreen
+                {...props}
+                userId={props.route?.params?.userId || userId}
+              />
+            )}
+          </Stack.Screen>
           <Stack.Screen name="Departments" component={DepartmentsScreen} options={{ title: 'የግቢ ጉባኤ ክፍላትና አገልግሎቶች' }} />
           <Stack.Screen name="Announcements" component={AnnouncementsScreen} options={{ title: 'ማስታወቂያዎች' }} />
+          <Stack.Screen name="Hymns" component={MezmuratMenuScreen} options={{ title: 'መዝሙራት' }} />
+          <Stack.Screen name="AbnetMenu" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetMenu') }} />
+          <Stack.Screen name="AbnetLessons" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetLessons') }} />
+          <Stack.Screen name="ZeweterTselot" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('ZeweterTselot') }} />
+          <Stack.Screen name="YewedswaMelaekt" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('YewedswaMelaekt') }} />
+          <Stack.Screen name="AbnetZemaLessons" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaLessons') }} />
+          <Stack.Screen name="AbnetZemaBooks" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaBooks') }} />
+          <Stack.Screen name="AbnetZemaOther" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaOther') }} />
+          <Stack.Screen name="OtherZema" component={OtherZemaScreen} options={{ title: 'ሌሎች ዜማዎች' }} />
+          <Stack.Screen name="AbnetZemaAkwakwam" component={AkwakwamZemaScreen} options={{ title: 'የአቋቋም ዜማዎች' }} />
+          <Stack.Screen name="AbnetZemaQene" component={QeneZemaScreen} options={{ title: 'የቅኔ ትምህርት' }} />
+          <Stack.Screen name="AbnetZemaDigna" component={DignaZemaScreen} options={{ title: 'የድጓ ትምህርት' }} />
+          <Stack.Screen name="AbnetZemaMewasat" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaMewasat') }} />
+          <Stack.Screen name="AbnetZemaSaatat" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaSaatat') }} />
+          <Stack.Screen name="AbnetZemaDawit" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaDawit') }} />
+          <Stack.Screen name="AbnetQedase" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetQedase') }} />
+          <Stack.Screen name="AbnetQedaseEzel" component={AbnetQedaseListScreen} options={{ title: abnetQedaseListTitle('AbnetQedaseEzel') }} />
+          <Stack.Screen name="AbnetQedaseGeez" component={AbnetQedaseListScreen} options={{ title: abnetQedaseListTitle('AbnetQedaseGeez') }} />
+          <Stack.Screen
+            name="AbnetDocumentText"
+            component={AbnetDocumentTextScreen}
+            options={({ route }) => ({ title: route.params?.title || 'ጽሑፍ' })}
+          />
+          <Stack.Screen name="AbnetInfo" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetInfo') }} />
+          <Stack.Screen
+            name="GeneralMezmurat"
+            component={GeneralMezmuratScreen}
+            options={{ title: 'ጠቅላላ መዝሙራት', headerStyle: { backgroundColor: '#004D40' }, headerTintColor: '#FFFFFF' }}
+          />
+          <Stack.Screen
+            name="GibiMezmurat"
+            component={GibiMezmuratScreen}
+            options={{ title: 'የግቢ ጉባዬ መዝሙራት', headerStyle: { backgroundColor: '#004D40' }, headerTintColor: '#FFFFFF' }}
+          />
 
+          {/* የጸሎትና የምስጋና ስክሪኖች */}
+          <Stack.Screen name="MelkeaIyesus" component={MelkeaIyesusScreen} options={{ title: 'መልክአ ኢየሱስ' }} />
+          <Stack.Screen name="MelkeaMariam" component={MelkeaMariamScreen} options={{ title: 'መልክአ ማርያም' }} />
+          <Stack.Screen name="AnqetseBirhan" component={AnqetseBirhanScreen} options={{ title: 'አንቀጸ ብርሃን' }} />
+          <Stack.Screen name="WudasieMariam" component={WudasieMariamScreen} options={{ title: 'ውዳሴ ማርያም' }} />
           {/* ክፍሎችና አገልግሎቶች ገጾች */}
           <Stack.Screen name="ExecutiveOffice" component={ExecutiveOfficeScreen} options={{ title: 'የሥራ አስፈጻሚ ጽ/ቤት' }} />
           <Stack.Screen name="EducationService" component={EducationServiceScreen} options={{ title: 'የትምህርትና ሐዋርያዊ አገልግሎት ክፍል' }} />
           <Stack.Screen name="LanguageService" component={LanguageServiceScreen} options={{ title: 'የቋንቋዎችና ልዩ ፍላጎቶች አገልግሎት ክፍል' }} />
           <Stack.Screen name="MemberCareService" component={MemberCareServiceScreen} options={{ title: 'የአባላት እንክብካቤ፣ ምክክርና አቅም ማጎልበቻ ክፍል' }} />
-          <Stack.Screen name="MezmurService" component={MezmurServiceScreen} options={{ title: 'የመዝሙርና ኪነ ጥበብ አገልግሎት ክፍል' }} />
-          <Stack.Screen name="DevelopmentService" component={DevelopmentServiceScreen} options={{ title: 'የልማትና ኢንቨስትመንት አገልግሎት ክፍል' }} />
-          <Stack.Screen name="PropertyService" component={PropertyServiceScreen} options={{ title: 'የንብረት አስተዳደር አገልግሎት ክፍል' }} />
           <Stack.Screen name="BachCoordinatinService" component={BachCoordinatinServiceScreen} options={{ title: 'የባች ማስተባበሪያ አገልግሎት ክፍል' }} />
-          <Stack.Screen name="ProfessionAndCharityService" component={ProfessionAndCharityServiceScreen} options={{ title: 'የሙያና በጎ አድራጎት አገልግሎት ክፍል' }} />
-          <Stack.Screen name="MonitoringService" component={MonitoringServiceScreen} options={{ title: 'የቁጥጥርና ክትትል አገልግሎት ክፍል' }} />
+          <Stack.Screen name="MezmurService" component={MezmurServiceScreen} options={{ title: 'የመዝሙርና ሥነ ጥበባት ክፍል' }} />
+          <Stack.Screen name="DevelopmentService" component={DevelopmentServiceScreen} options={{ title: 'የልማትና ገቢ አሰባሰብ ክፍል' }} />
+          <Stack.Screen name="PropertyService" component={PropertyServiceScreen} options={{ title: 'ሒሳብና ንብረት ክፍል' }} />
+          <Stack.Screen name="ProfessionAndCharityService" component={ProfessionAndCharityServiceScreen} options={{ title: 'የሞያና በጎ አድራጎት ማስተባበሪያ ክፍል' }} />
+          <Stack.Screen name="MonitoringService" component={MonitoringServiceScreen} options={{ title: 'የዕቅድ ክትትል፥ ሪፖርትና መረጃ ማደራጃ ክፍል' }} />
           <Stack.Screen name="AuditService" component={AuditServiceScreen} options={{ title: 'የኦዲት አገልግሎት ክፍል' }} />
-
+          <Stack.Screen name="BatchCoordinatinService" component={BachCoordinatinServiceScreen} options={{ title: 'የባችና መርሐ ግብራት ማስተባበሪያ ክፍል' }} />
           {/* ሃይማኖተ አበው የንባብ ገጾች */}
           <Stack.Screen name="AlmesmayaScreen" component={AlmesmayaScreen} options={{ title: 'እልመስጦአግያ' }} />
           <Stack.Screen name="AmeHawaryatScreen" component={AmeHawaryatScreen} options={{ title: 'አመ ሐዋርያት' }} />
@@ -986,15 +1249,31 @@ function AppNavigator() {
           <Stack.Screen name="Atnatewos2Screen" component={Atnatewos2Screen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ አትናቴዎስ' }} />
           <Stack.Screen name="Yohannes4Screen" component={Yohannes4Screen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ ዮሐንስ' }} />
           <Stack.Screen name="ZekariasScreen" component={ZekariasScreen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ ዘካርያስ' }} />
-          <Stack.Screen name="SenutiyuScreen" component={SenutiyuScreen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ ሰኑትዩ' }} />
+          <Stack.Screen name="SenutiyuScreen" component={SenutiyuScreen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ ስኑትዩ' }} />
           <Stack.Screen name="DionasyosScreen" component={DionasyosScreen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ ዲዮናስዮስ' }} />
           <Stack.Screen name="AkristodolosScreen" component={AkristodolosScreen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ አክርስቶዶሎስ' }} />
           <Stack.Screen name="ZeyohannesScreen" component={ZeyohannesScreen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ ዘዮሐንስ' }} />
           <Stack.Screen name="HabibScreen" component={HabibScreen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ ሐቢብ' }} />
-          <Stack.Screen name="ZekariasYihyaScreen" component={ZekariasYihyaScreen} options={{ title: 'ሃይማኖተ አበው ዘዘካርያስ ይህያ' }} />
-          <Stack.Screen name="QalGizetScreen" component={QalGizetScreen} options={{ title: 'ቃለ ግዘት' }} />
-          <Stack.Screen name="SemaatScreen" component={SemaatScreen} options={{ title: 'ስምዓት' }} />
-
+          <Stack.Screen name="ZekariasYihyaScreen" component={ZekariasYihyaScreen} options={{ title: 'ሃይማኖተ አበው ዘቅዱስ ዘካርያስ ይሕያ' }} />
+          <Stack.Screen name="QalGizetScreen" component={QalGizetScreen} options={{ title: 'ሃይማኖተ አበው ቃለ ግዝት' }} />
+          <Stack.Screen name="SemaatScreen" component={SemaatScreen} options={{ title: 'ሃይማኖተ አበው ስምዓት' }} />
+          <Stack.Screen name="AkrestodolosScreen" component={AkrestodolosScreen} options={{ title: 'ሃይማኖተ አበው ዘአክሬስቶዶሎስ' }} />
+          <Stack.Screen name="BasilosScreen" component={BasilosScreen} options={{ title: 'ሃይማኖተ አበው ዘባስልዮስ' }} />
+          <Stack.Screen name="DionysiosScreen" component={DionysiosScreen} options={{ title: 'ሃይማኖተ አበው ዘዲዮናስዮስ' }} />
+          <Stack.Screen name="EyakndrosBatch2Screen" component={EyakndrosBatch2Screen} options={{ title: 'ሃይማኖተ አበው ዘእያክንድሮስ' }} />
+          <Stack.Screen name="FeliksBatch2Screen" component={FeliksBatch2Screen} options={{ title: 'ሃይማኖተ አበው ዘፊሊክስ' }} />
+          <Stack.Screen name="FilatawosScreen" component={FilatawosScreen} options={{ title: 'ሃይማኖተ አበው ዘፊላታዎስ' }} />
+          <Stack.Screen name="GebrielScreen" component={GebrielScreen} options={{ title: 'ሃይማኖተ አበው ዘገብርኤል' }} />
+          <Stack.Screen name="HabibBatch2Screen" component={HabibBatch2Screen} options={{ title: 'ሃይማኖተ አበው ዘሐቢብ' }} />
+          <Stack.Screen name="KaleGizetScreen" component={KaleGizetScreen} options={{ title: 'ሃይማኖተ አበው ቃለ ግዝት' }} />
+          <Stack.Screen name="KozmosScreen" component={KozmosScreen} options={{ title: 'ሃይማኖተ አበው ዘቆዝሞስ' }} />
+          <Stack.Screen name="MekarisScreen" component={MekarisScreen} options={{ title: 'ሃይማኖተ አበው ዘመቃርስ' }} />
+          <Stack.Screen name="SablinosBatch2Screen" component={SablinosBatch2Screen} options={{ title: 'ሃይማኖተ አበው ዘሳብሊኖስ' }} />
+          <Stack.Screen name="SelbestrosBatch2Screen" component={SelbestrosBatch2Screen} options={{ title: 'ሃይማኖተ አበው ዘስልብስትሮስ' }} />
+          <Stack.Screen name="SimatScreen" component={SimatScreen} options={{ title: 'ሃይማኖተ አበው ስምዓት' }} />
+          <Stack.Screen name="SunteyuScreen" component={SunteyuScreen} options={{ title: 'ሃይማኖተ አበው ዘስኑትዩ' }} />
+          <Stack.Screen name="TewodosiosScreen" component={TewodosiosScreen} options={{ title: 'ሃይማኖተ አበው ዘቴዎዶስዮስ' }} />
+          <Stack.Screen name="ZekariasYihyaBatch2Screen" component={ZekariasYihyaBatch2Screen} options={{ title: 'ሃይማኖተ አበው ዘዘካርያስ ይሕያ' }} />
           {/* መሠረታዊ ትምህርቶች: ዋና ዝርዝር እና የዝርዝር ገጾች */}
           <Stack.Screen name="BasicTeachings" component={BasicTeachingsScreen} options={listHeader('መሠረታዊ ትምህርቶች')} />
           <Stack.Screen name="ReligionList" component={ReligionListScreen} options={listHeader('ትምህርተ ሃይማኖት')} />
@@ -1030,8 +1309,7 @@ function AppNavigator() {
           <Stack.Screen name="Heb57" component={Heb57Screen} options={{ title: 'ጸሎትንና ምልጃን አቀረበ' }} />
           <Stack.Screen name="Heb924" component={Heb924Screen} options={{ title: 'ስለ እኛ አሁን ይታይ ዘንድ' }} />
           <Stack.Screen name="AcceptChrist" component={AcceptChristScreen} options={{ title: 'ክርስቶስን አዳኝ አድርገው ተቀብለውታል?' }} />
-
-          {/* የድኅነት ትምህርት ስክሪኖች (Stack.Screens) */}
+          {/* የድኅነት ትምህርት ስክሪኖች */}
           <Stack.Screen name="FallAndNature" component={FallAndNatureScreen} options={{ title: 'የሰውን ልጅ ውድቀትና የባሕርይ መታደስ' }} />
           <Stack.Screen name="SalvationMeaning" component={SalvationMeaningScreen} options={{ title: 'የድኅነት ትርጉምና አስፈላጊነት' }} />
           <Stack.Screen name="HowManIsSaved" component={HowManIsSavedScreen} options={{ title: 'ሰው የዳነው እንዴት ነው?' }} />
@@ -1053,7 +1331,6 @@ function AppNavigator() {
           <Stack.Screen name="SacramentMatrimony" component={SacramentMatrimonyScreen} options={listHeader('ምሥጢረ ተክሊል')} />
           <Stack.Screen name="SacramentRepentance" component={SacramentRepentanceScreen} options={listHeader('ምሥጢረ ንስሐ')} />
           <Stack.Screen name="SacramentUnction" component={SacramentUnctionScreen} options={listHeader('ምሥጢረ ቀንዲል')} />
-
           {/* ክብረ ቅድስት ድንግል ማርያም */}
           <Stack.Screen name="MaryList" component={MaryListScreen} options={listHeader('ክብረ ቅድስት ድንግል ማርያም')} />
           <Stack.Screen name="MaryPurity" component={MaryPurityScreen} options={{ title: 'የእመቤታችን ንጽሕናዋና ቅድስናዋ' }} />
@@ -1070,7 +1347,6 @@ function AppNavigator() {
           <Stack.Screen name="WhyChurchTeachesMary" component={WhyChurchTeachesMaryScreen} options={listHeader('ቤተ ክርስትያን ስለ ድንግል ማርያም ለምን ታስተምራለች?')} />
           <Stack.Screen name="WhyKidaneMihret" component={WhyKidaneMihretScreen} options={listHeader('ለምን ኪዳነ ምህረት ትባላለች?')} />
           <Stack.Screen name="WomanOfRevelation" component={WomanOfRevelationScreen} options={listHeader('ሴቲቱ ማን ናት?[ራእይ 12፥1]')} />
-
           {/* ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት */}
           <Stack.Screen name="SaintsList" component={SaintsListScreen} options={listHeader('ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት')} />
           <Stack.Screen name="SaintsWhyLearn" component={SaintsWhyLearnScreen} options={listHeader('ነገረ ቅዱሳን: ለምን ስለቅዱስን እንማራለን?')} />
@@ -1080,14 +1356,12 @@ function AppNavigator() {
           <Stack.Screen name="SaintsIntercessionInBody" component={SaintsIntercessionInBodyScreen} options={listHeader('አማላጅነታቸው በአጸደ ሥጋ')} />
           <Stack.Screen name="SaintsIntercessionInSoul" component={SaintsIntercessionInSoulScreen} options={listHeader('አማላጅነታቸው በአጸደ ነፍስ')} />
           <Stack.Screen name="LivingDogBetterThanDeadLion" component={LivingDogBetterThanDeadLionScreen} options={listHeader('ያልሞተ ውሻ ከሞተ አንበሳ ይሻላል[መክ 9:4]')} />
-
           {/* ክብረ መላእክተ ቅዱሳን */}
           <Stack.Screen name="AngelsList" component={AngelsListScreen} options={listHeader('ክብረ መላእክተ ቅዱሳን')} />
           <Stack.Screen name="AngelsDoctrine" component={AngelsDoctrineScreen} options={listHeader('ነገረ መላእክት')} />
           <Stack.Screen name="AngelsIntercession" component={AngelsIntercessionScreen} options={listHeader('የቅዱሳን መላእክት አማላጅነት')} />
           <Stack.Screen name="BowingToAngels" component={BowingToAngelsScreen} options={listHeader('ስግደት ለቅዱሳን መላእክት')} />
           <Stack.Screen name="Rev1910" component={Rev1910Screen} options={listHeader('አትስገድልኝ [ራእ 19÷10]')} />
-
           {/* ቤተ ክርስቲያን እና ዓለምአቀፍ ጉባኤያት */}
           <Stack.Screen name="ChurchCouncilsList" component={ChurchCouncilsListScreen} options={listHeader('ቤተ ክርስቲያን እና ጉባኤያት')} />
           <Stack.Screen name="ChurchMeaning" component={ChurchMeaningScreen} options={{ title: 'የቤተክርስቲያን ትርጉም' }} />
@@ -1099,7 +1373,6 @@ function AppNavigator() {
           <Stack.Screen name="CouncilEphesus" component={CouncilEphesusScreen} options={{ title: 'ጉባኤ ኤፌሶን' }} />
           <Stack.Screen name="CouncilChalcedon" component={CouncilChalcedonScreen} options={{ title: 'ጉባኤ ኬልቄዶንና የአባቶች ተጋድሎ' }} />
           <Stack.Screen name="TrueChurchVoice" component={TrueChurchVoiceScreen} options={{ title: 'እውነተኛው የቤተ ክርስቲያን ድምፅ የትኛው ነው?' }} />
-
           {/* ሥርዓተ ቤተ ክርስቲያን */}
           <Stack.Screen name="ChurchOrderList" component={ChurchOrderListScreen} options={listHeader('ሥርዓተ ቤተ ክርስቲያን')} />
           <Stack.Screen name="OrderLiturgy" component={OrderLiturgyScreen} options={{ title: 'ሥርዓተ ቅዳሴ' }} />
@@ -1115,13 +1388,11 @@ function AppNavigator() {
           <Stack.Screen name="OrderTsewaMahber" component={OrderTsewaMahberScreen} options={listHeader('የጽዋ ማህበር')} />
           <Stack.Screen name="OrderIncense" component={OrderIncenseScreen} options={listHeader('ዕጣን መንፈሳዊ አገልግሎት')} />
           <Stack.Screen name="OrderLamps" component={OrderLampsScreen} options={listHeader('መብራት (ጧፍ፣ ሻማ)')} />
-
           {/* ታቦት በሐዲስ ኪዳን */}
           <Stack.Screen name="TabotList" component={TabotListScreen} options={listHeader('ታቦት በሐዲስ ኪዳን')} />
           <Stack.Screen name="TabotInNewTestament" component={TabotInNewTestamentScreen} options={listHeader('ታቦት በሐዲስ ኪዳን?')} />
           <Stack.Screen name="TabotOrigin" component={TabotOriginScreen} options={listHeader('እነዚህ ሁሉ ታቦቶች ከየት መጡ?')} />
           <Stack.Screen name="TabotSaintsNames" component={TabotSaintsNamesScreen} options={listHeader('ታቦቱ በቤተ ክርስትያን(በቅዱሳን ስም ይሰየማል?)')} />
-
           {/* መጽሐፍ ቅዱስና ቀኖና */}
           <Stack.Screen name="BibleCanonList" component={BibleCanonListScreen} options={listHeader('መጽሐፍ ቅዱስና ቀኖና')} />
           <Stack.Screen name="BibleHistory" component={BibleHistoryScreen} options={listHeader('የመጽሐፍ ቅዱስ ታሪክና ትርጉም')} />
@@ -1129,7 +1400,6 @@ function AppNavigator() {
           <Stack.Screen name="OldTestamentBooks" component={OldTestamentBooksScreen} options={{ title: 'የብሉይ ኪዳን መጽሐፍት ዝርዝር ጥናት' }} />
           <Stack.Screen name="NewTestamentBooks" component={NewTestamentBooksScreen} options={{ title: 'የሐዲስ ኪዳን መጽሐፍት ዝርዝር ጥናት' }} />
           <Stack.Screen name="OrthodoxBibleUnderstanding" component={OrthodoxBibleUnderstandingScreen} options={{ title: 'ኦርቶዶክሳዊ የመጽሐፍ ቅዱስ አረዳድ' }} />
-
           {/* አዋልድ መጽሐፍት፣ ትውፊት */}
           <Stack.Screen name="ApocryphaList" component={ApocryphaListScreen} options={listHeader('አዋልድ መጽሐፍት፣ ትውፊት')} />
           <Stack.Screen name="ApocryphaHolyTradition" component={ApocryphaHolyTraditionScreen} options={listHeader('ቅዱስ ትውፊት (Holy Tradition)')} />
@@ -1139,7 +1409,6 @@ function AppNavigator() {
           <Stack.Screen name="Gedlat" component={GedlatScreen} options={listHeader('ገድላት')} />
           <Stack.Screen name="Dersanat" component={DersanatScreen} options={listHeader('ድርሳናት')} />
           <Stack.Screen name="Senkesar" component={SenkesarScreen} options={listHeader('ስንክሳር')} />
-
           {/* ክብረ ቅዱስ መስቀል */}
           <Stack.Screen name="HolyCrossList" component={HolyCrossListScreen} options={listHeader('ክብረ ቅዱስ መስቀል')} />
           <Stack.Screen name="ChristByHisCross" component={ChristByHisCrossScreen} options={{ title: 'ክርስቶስ በመስቀሉ' }} />
@@ -1149,7 +1418,6 @@ function AppNavigator() {
           <Stack.Screen name="BlessingWithCross" component={BlessingWithCrossScreen} options={listHeader('በመስቀል መባረክ')} />
           <Stack.Screen name="Maateb" component={MaatebScreen} options={listHeader('ማዕተብ')} />
           <Stack.Screen name="CrossKillerOfFather" component={CrossKillerOfFatherScreen} options={listHeader('መስቀል የአባታችን ገዳይ ነው?')} />
-
           <Stack.Screen name="SalvationQuestions" component={SalvationQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="SalvationAnswer1" component={SalvationAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SalvationAnswer2" component={SalvationAnswer2Screen} options={{ headerShown: false }} />
@@ -1165,7 +1433,6 @@ function AppNavigator() {
           <Stack.Screen name="SalvationAnswer12" component={SalvationAnswer12Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SalvationAnswer13" component={SalvationAnswer13Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SalvationAnswer14" component={SalvationAnswer14Screen} options={{ headerShown: false }} />
-
           {/* በወላዲተ አምላክ ማርያም ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="MaryQuestions" component={MaryQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="MaryAnswer1" component={MaryAnswer1Screen} options={{ headerShown: false }} />
@@ -1180,7 +1447,6 @@ function AppNavigator() {
           <Stack.Screen name="MaryAnswer10" component={MaryAnswer10Screen} options={{ headerShown: false }} />
           <Stack.Screen name="MaryAnswer11" component={MaryAnswer11Screen} options={{ headerShown: false }} />
           <Stack.Screen name="MaryAnswer12" component={MaryAnswer12Screen} options={{ headerShown: false }} />
-
           {/* በቅዱሳን፤ መላእክትና አማላጅነት ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="SaintsQuestions" component={SaintsQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="SaintsAnswer1" component={SaintsAnswer1Screen} options={{ headerShown: false }} />
@@ -1192,7 +1458,6 @@ function AppNavigator() {
           <Stack.Screen name="SaintsAnswer7" component={SaintsAnswer7Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SaintsAnswer8" component={SaintsAnswer8Screen} options={{ headerShown: false }} />
           <Stack.Screen name="SaintsAnswer9" component={SaintsAnswer9Screen} options={{ headerShown: false }} />
-
           {/* ስለ ቤተ ክርስቲያንና ሐዋርያዊ ቅብብሎሽ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="ChurchQuestions" component={ChurchQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ChurchAnswer1" component={ChurchAnswer1Screen} options={{ headerShown: false }} />
@@ -1206,7 +1471,6 @@ function AppNavigator() {
           <Stack.Screen name="ChurchAnswer9" component={ChurchAnswer9Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChurchAnswer10" component={ChurchAnswer10Screen} options={{ headerShown: false }} />
           <Stack.Screen name="ChurchAnswer11" component={ChurchAnswer11Screen} options={{ headerShown: false }} />
-
           {/* በገድላትና ድርሳናት ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="GedlatDersanatQuestions" component={GedlatDersanatQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer1" component={GedlatDersanatAnswer1Screen} options={{ headerShown: false }} />
@@ -1225,7 +1489,6 @@ function AppNavigator() {
           <Stack.Screen name="GedlatDersanatAnswer14" component={GedlatDersanatAnswer14Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer15" component={GedlatDersanatAnswer15Screen} options={{ headerShown: false }} />
           <Stack.Screen name="GedlatDersanatAnswer16" component={GedlatDersanatAnswer16Screen} options={{ headerShown: false }} />
-
           {/* ስለ ጸሎትና ጸሎተ ፍትሐት የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="PrayerQuestions" component={PrayerQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="PrayerAnswer1" component={PrayerAnswer1Screen} options={{ headerShown: false }} />
@@ -1240,7 +1503,6 @@ function AppNavigator() {
           <Stack.Screen name="PrayerAnswer10" component={PrayerAnswer10Screen} options={{ headerShown: false }} />
           <Stack.Screen name="PrayerAnswer11" component={PrayerAnswer11Screen} options={{ headerShown: false }} />
           <Stack.Screen name="PrayerAnswer12" component={PrayerAnswer12Screen} options={{ headerShown: false }} />
-
           {/* በምሥጢረ ቁርባን ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="CommunionQuestions" component={CommunionQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer1" component={CommunionAnswer1Screen} options={{ headerShown: false }} />
@@ -1256,7 +1518,6 @@ function AppNavigator() {
           <Stack.Screen name="CommunionAnswer11" component={CommunionAnswer11Screen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer12" component={CommunionAnswer12Screen} options={{ headerShown: false }} />
           <Stack.Screen name="CommunionAnswer13" component={CommunionAnswer13Screen} options={{ headerShown: false }} />
-
           <Stack.Screen name="RepentanceQuestions" component={RepentanceQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="RepentanceAnswer1" component={RepentanceAnswer1Screen} options={{ headerShown: false }} />
           <Stack.Screen name="RepentanceAnswer2" component={RepentanceAnswer2Screen} options={{ headerShown: false }} />
@@ -1264,7 +1525,6 @@ function AppNavigator() {
           <Stack.Screen name="RepentanceAnswer4" component={RepentanceAnswer4Screen} options={{ headerShown: false }} />
           <Stack.Screen name="RepentanceAnswer5" component={RepentanceAnswer5Screen} options={{ headerShown: false }} />
           <Stack.Screen name="RepentanceAnswer6" component={RepentanceAnswer6Screen} options={{ headerShown: false }} />
-
           {/* ምሥጢረ ጥምቀት ላይ የሚነሱ ጥያቄዎች */}
           <Stack.Screen name="BaptismQuestions" component={BaptismQuestionsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer1" component={BaptismAnswer1Screen} options={{ headerShown: false }} />
@@ -1273,100 +1533,112 @@ function AppNavigator() {
           <Stack.Screen name="BaptismAnswer4" component={BaptismAnswer4Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer5" component={BaptismAnswer5Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer6" component={BaptismAnswer6Screen} options={{ headerShown: false }} />
-
-        </Stack.Navigator>
-      </NavigationContainer>
-    </SafeAreaProvider>
+         {extraRoutes.filter(({ name }) => !explicitRouteNames.has(name)).map(({ name, component, ownHeader }) => (
+            <Stack.Screen
+              key={name}
+              name={name}
+              component={component}
+              options={ownHeader ? { headerShown: false } : { title: '' }}
+            />
+          ))}
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
-// Root: wraps the whole navigator in the theme provider so every screen can read dark mode
+// Root: theme provider + safe area wrap the whole navigator
 export default function App() {
   return (
     <ThemeProvider>
-      <AppNavigator />
+      <SafeAreaProvider>
+        <AppNavigator />
+      </SafeAreaProvider>
     </ThemeProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
+  container: {
+    flex: 1,
+    backgroundColor: '#FAF9F6',
+  },
   headerBar: {
-    backgroundColor: '#004D40',
-    paddingVertical: 14,
-    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: '#004D40',
+    paddingHorizontal: 14,
+    paddingVertical: 14,
   },
   menuButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
     backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    padding: 6,
-    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginRight: 12,
   },
-  headerBarTitle: { color: '#FFF', fontSize: 17, fontWeight: 'bold' },
-  welcomeBanner: {
-    width: '100%',
-    height: 330,
-    marginBottom: 12,
-    position: 'relative',
-    overflow: 'hidden',
-    backgroundColor: '#004D40',
+  headerBarTitle: {
+    color: '#FFF',
+    fontSize: 20,
+    fontWeight: 'bold',
   },
+  welcomeBanner: {
+    height: 285,
+    overflow: 'hidden',
+    justifyContent: 'flex-end',
+  },
+  // Pinned to the top so the face stays visible
   bgImageAbsolute: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
-    bottom: 100,
-    width: '100%',
-    height: '180%',
+    height: 460,
   },
-  overlay: {
-    width: '100%',
-    height: '150%',
+  bannerContent: {
     alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0, 77, 64, 0.4)',
-    paddingVertical: 15,
-    paddingHorizontal: 16,
-  },
-  englishWelcome: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textAlign: 'center',
-    letterSpacing: 0.5,
-    marginBottom: 6,
+    paddingHorizontal: 12,
+    paddingBottom: 14,
   },
   logoWrapper: {
-    width: 100,
-    height: 100,
-    borderRadius: 67.5,
+    width: 84,
+    height: 84,
+    borderRadius: 42,
     backgroundColor: '#FFF',
+    borderWidth: 3,
+    borderColor: '#FFF',
     justifyContent: 'center',
     alignItems: 'center',
-    overflow: 'hidden',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
     marginBottom: 8,
-    borderWidth: 2,
-    borderColor: '#C5A059',
+    overflow: 'hidden',
   },
-  logoImage: { width: '100%', height: '100%' },
+  logoImage: {
+    width: 78,
+    height: 78,
+  },
   amharicWelcome: {
+    color: '#FFF',
     fontSize: 25,
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: 2,
+    textShadowColor: 'rgba(0, 0, 0, 0.9)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 6,
   },
-  subHelpText: { fontSize: 12, textAlign: 'center' },
+  englishWelcome: {
+    color: '#FFD600',
+    fontSize: 12,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    letterSpacing: 0.4,
+    textShadowColor: 'rgba(0, 0, 0, 0.9)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 5,
+  },
   patternContainer: {
-    paddingHorizontal: 12,
-    paddingBottom: 20,
+    padding: 14,
   },
   gridContainer: {
     flexDirection: 'row',
@@ -1374,27 +1646,31 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   cardHalf: {
-    width: '48%',
+    width: '48.5%',
+    minHeight: 132,
+    borderRadius: 20,
     paddingVertical: 18,
-    paddingHorizontal: 10,
-    borderRadius: 16,
+    paddingHorizontal: 12,
+    marginBottom: 14,
     alignItems: 'center',
-    marginBottom: 12,
-    elevation: 2,
+    justifyContent: 'center',
+    elevation: 3,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   iconContainer: {
-    padding: 12,
-    borderRadius: 50,
-    marginBottom: 8,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
   },
   cardTitle: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
-    lineHeight: 18,
   },
 });

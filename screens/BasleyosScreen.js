@@ -97,7 +97,6 @@ export default function BasleyosScreen() {
       <View style={[styles.rule, { backgroundColor: c.gold }]} />
     </View>
   );
-
   return (
     <ScrollView
       ref={scrollRef}

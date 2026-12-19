@@ -111,7 +111,6 @@ export default function TewodosyosScreen() {
       <View style={[styles.rule, { backgroundColor: c.gold }]} />
     </View>
   );
-
   return (
     <ScrollView
       ref={scrollRef}
