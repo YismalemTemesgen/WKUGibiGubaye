@@ -376,7 +376,7 @@ export default function SettingsModal({ visible, onClose, isDarkMode, setIsDarkM
               </Text>
 
               <Text style={[styles.supportClosing, { color: dynamicStyles.greenText }]}>
-                ሰላመ እግዚአብሔር አይለየን!!!! ❤️
+                ሰላመ እግዚአብሔር አይለየን!!!! 
               </Text>
 
               {/* Back button */}
