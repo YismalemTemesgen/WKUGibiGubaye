@@ -1,97 +1,196 @@
-import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { themedCreate } from '../ThemeContext';
+import React, { useRef, useState } from 'react';
+import { Text, View, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useTheme } from '../ThemeContext';
 
-const yohannes2Data = {
-  title: "ሃይማኖተ አበው ዘቅዱስ ዮሐንስ",
-  chapter: "ምዕራፍ ፴፬",
-  sections: [
-    {
-      sectionTitle: "ክፍል ፩",
-      verses: [
-        "፩፤ የቅዱስ ዮሐንስ ትምህርትና ሃይማኖታዊ ምስክርነት በዚህ ክፍል ይጀምራል።",
-        "፪፤ (የቅዱስ ዮሐንስን የትምህርት ጽሑፍ እዚህ ጋር ማካተት ይቻላል)..."
-      ]
-    }
-  ]
-};
+// {{ ... }} = highlighted words, r = scripture references
+const CHAPTERS = [
+  {
+    n: '፺',
+    sections: [
+      {
+        n: '፩',
+        verses: [
+          { n: '፩', t: 'የእስክንድርያ ሊቀ ጳጳሳት ቅዱስ አባ ዮሐንስ ወደ አንጾኪያ ሊቀ ጳጳሳት ወደ አባ ኪራኮስ በላከው መልእክቱ እንዲህ አለ፤ ማየት የማይከለከልባቸው፤ ምሥጢር የማይከፈልባቸው ሱራፌል የሚያስረዱላቸው፤ ረቂቃን መላእክት ያለ ዕረፍት የሚያመሰግኑዋቸው በባሕርይ አንድ፤ በአካል ሦስት በሚሆኑ በአብ በወልድ በመንፈስ ቅዱስ እናምናለን።', r: 'ኢሳ ፮፥፩-፬። ራእ፡ዮሐ ፬፥፩-፲፩።' },
+          { n: '፪', t: 'አብርሃም ሦስት ሰዎችን በአንድ ጌትነት አይቶአልና፤ ጌታችን {{ኢየሱስ ክርስቶስ}}ም ከትንሣኤ በኋላ ምሥጢረ መለኮቱን ለደቀ መዛሙርቱ በአስተማራቸው ጊዜ ሒዳችሁ አሕዛብን ሁሉ አስተምሩ፤ በአብ በወልድ በመንፈስ ቅዱስ ስም አጥምቋቸው ብሎ ይህን በሰው ሁሉ ፊት ላይ አተመ።', r: 'ራእ፡ዮሐ ፲፬፥፩። ማቴ ፳፰፥፲፱ እና ፳።' },
+          { n: '፫', t: 'እኛም ደግሞ በሦስት ጊዜያት ለጸሎት የቤቱን መስኮት እንደከፈተ እንደ ዳንኤል በሦስቱ ምስጋናዎች ዓይነ ልቡናችንን ልንከፍት ይገባልና፤ እንደ ጳውሎስ የከበሩ ሦስቱን ትሩፋት ማለት የአብ የሚሆን ሃይማኖትን፤ የወልድ የሚሆን ተስፋን፤ የመንፈስ ቅዱስ የሚሆን ፍቅርን ገንዘብ አድርገን የተረዳ የመለኮትን ክብር እናገኝ ዘንድ፤ ይህቺውም የሕግ ፍጻሜ ናት፤ በመንፈስ ቅዱስ የምትሠራ የፍቅር ፍሬ ሃይማኖት ናትና።', r: 'ዳን ፮፥፲። ፩፡ቆሮ ፲፫፥፲፫።' },
+          { n: '፬', t: 'እኛም በአብ በወልድ እናምናለን፤ እንዲሁ ደግሞ በመንፈስ ቅዱስም እናምናለን፤ ወልድን ተስፋ እንደምናደርገው እንዲሁ አብን መንፈስ ቅዱስን ተስፋ እናደርጋቸዋለን፤ መንፈስ ቅዱስንም ከአብ ከወልድ ጋር እንወደዋለን፤ በእውነተኛ ፍቅር ሃይማኖትን ፍጹም እናደርጋለን፤ አካላት በስም ልዩ ቢሆኑ ሦስቱም አንድ መለኮት ናቸው።' },
+          { n: '፭', t: 'በዘመኑ ሁሉ እንድነትን ሦስትነትን የተናገሩ የደጎቹን የአባቶቻችንን መጻሕፍት ሲመለከት የኖረ ቅዱስ ሳዊሮስ እንደ አስተማረን ወደ አንስጣስዮስ በላከው መልእክቱ በአንድ አምላክ አምናለሁ፤ አንድነት በሦስትነት ሦስትነት በአንድነት እንዳለ አውቃለሁ አለ፤ አንድነትም በክብር አንድ የሚሆኑ የሦስቱ አካላት መለኮት አንድ ስለሆነ ነው፤ ሦስትነትም በአንድ መለኮት ጸንተው የሚኖሩ አካላት ሦስት ስለሆኑ ነው፤ አካላትም አብ ወልድ መንፈስ ቅዱስ ናቸው።' },
+          { n: '፮', t: 'የሥላሴ ምሥጢር በአካል ይለያልና በመለኮትም አይለይምና ለአብ ለወልድ ለመንፈስ ቅዱስ ስግደት እንዲገባ እናስተምራለን፤ አስቀድሜ እንደ ተናገርኩ በሃይማኖት የሚደረግ የጥምቀት ፍጻሜ በሦስቱ ስም ነውና፤ ሦስቱን አካላት በሦስት ስም ብንጠራቸውም ሦስት አማልክት አንላቸውም፤ ይህ አይሆንም፤ አንድ አምላክ ነው እንጂ፤ ይኸውም አብ ከወልድ ከመንፈስ ቅዱስ ጋር ነው፤ መለያየት ሳይኖር ዘመን ሳይፈጠር አስቀድሞ ከአብ ተገኝተዋልና፤ በኋላም የተገኙ አይደሉም፤ ሥሉስ ቅዱስ ከዘመን አስቀድሞ በአንድነት በቅድምና የነበሩ፤ ለዘለዓለምም ጸንተው የሚኖሩ ናቸውና።', r: 'መዝ ፺ (፹፱)፥፪።' },
+          { n: '፯', t: 'የሕግ መምህር ሃይማኖትን የሚያስረዳ ባስልዮስ ወደ አዲስ ቂሣርያ ሰዎች በጻፈው መልእክቱ እንደ ተናገረ፤ እሱ ጌታችን ሰው ሆኖ አስቀድማችሁ ሒዱና አሕዛብን ሁሉ አስተምሩ፤ በአብ በወልድ በመንፈስ ቅዱስ ስም አጥምቁ ብሎ አስተምሮናልና፤ የተሰጡንን እነዚህን ሦስቱን ስሞች ጳውሎስ፤ ጢሞቴዎስ ስልዋኖስ እንደሚባሉት ስሞች ልዩ ናቸው አንበል።', r: 'ማቴ ፳፰፥፲፱ እና ፳። ፪፡ቆሮ ፩፥፲፱።' },
+          { n: '፰', t: 'ጌታ ሦስቱን ስም ጠርቶ በባሕርይ አንድነት አንድ አድርጓቸዋልና፤ እንዲሁም የአብን የወልድን የመንፈስ ቅዱስን ስም የሚጠራ ሰው ሁሉ እነሆ በየመልካቸው ጸንተው የሚኖሩ የሦስቱ አካላት መለኮት አንድ እንደ ሆነ አውቆ ሦስቱን ስሞች ጠርቶ በአንድ መለኮት አንድ አደረጋቸው፤ አካላትም የተባሉ ሦስቱ ስሞች ናቸው።' },
+          { n: '፱', t: 'ሥራ፤ ስምን ወደ መረዳት ያደርሳልና ሥራም በባሕርይ ይፈጸማልና፤ በዚህ አፈጻጸም ዕውቀት ያለው ሰው የአብ የወልድ የመንፈስ ቅዱስ ባሕርየ መለኮት አንድ መሆኑን የሚጠረጥር የለም፤ ባሕርየ መለኮት አንድ ሲሆን የአብ ስም የወልድ የመንፈስ ቅዱስ ስም ሊሆን፤ የወልድም ስም የአብ የመንፈስ ቅዱስ ስም ሊሆን፤ የመንፈስ ቅዱስም ስም የአብ የወልድ ስም ሊሆን ስሞች እርስ በርሳቸው አይቀላቀሉም፤ በእኛ ላይም በማደራቸው ልቡናችን ይጸናል።' },
+          { n: '፲', t: 'አብ ወልድ መንፈስ ቅዱስ አንዱም አንዱ የተለያዩ እርስ በርሳቸውም ሳይተያዩ የሚኖሩ እንደ ሆኑ ልናስብ አይገባንም፤ በመለኮት አንድነት ያለመለያየት ጸንተው የሚኖሩ ናቸው እንጂ፤ በአንዲት የመመስገን ቃልም ፍጹማን ናቸው እንጂ፤ አብ ወልድ መንፈስ ቅዱስ የተባሉት አካላት እያንዳንዳቸው በየመልካቸው በጎሳ በተረዳ ጸንተው ይኖራሉ፤ ባሕርያቸው ግን አንድ ነው፤ በቦታ ተራርቀው የሚኖሩ ሰዎች በመገናኘት አንድነት እርስ በርሳቸው እንደሚቀራረቡ አይደለም፤ በአንድ መለኮት አንድነት ጸንተው ይኖራሉ እንጂ፤ በዚህ አንድ ባሕርየ መለኮትም {{እግዚአብሔር}} ይባላሉ።' },
+          { n: '፲፩', t: 'እኛም ከአካላት አንዱም አንዱ ከአንድ መለኮት አንድነትን እንዲገናዘቡ አካላትም በመለኮት አንድነት ያለ ፍጻሜ እንዲገናዘቡ እናምናለን፤ አብ በወልድ በመንፈስ ቅዱስ ህልው ነውና፤ ወልድም በአብ በመንፈስ ቅዱስ ህልው ነውና፤ መንፈስ ቅዱስም በአብ በወልድ ህልው ነውና።' },
+          { n: '፲፪', t: 'ይህንንም ነገር አንድነትን ሦስትነትን የተናገረ ጎርጎርዮስ የጥምቀትን ነገር በተናገረበት መጽሐፉ ሦስትነት ባለው አንድነት አንድ ብርሃንን የተመሉ እንደሆነ አስረዳ፤ ሦስትነትም በአካል፤ በገጽ፤ በስም ነው፤ ምሥጢሩንስ ብታውቅ፤ እሱስ በባሕርየ መለኮት አንድ ነው፤ ያለ መለየትም ልዩ ነው።' },
+          { n: '፲፫', t: 'ዳግመኛም እንዲህ ልዩ ሲሆኑ አንድ ይሆናሉ አለ፤ የሥላሴ ባሕርይ አንድ ነውና መለኮትም በሦስቱ አለና፤ እነርሱም መለኮት እንደሆኑ በእውነት እናገራለሁ፤ ምንታዌን ርባኤን ከእኛ እናርቅ፤ የመለኮትን አንድነት፤ የአካላትን ሦስትነት እንግዳ ነገር አናድርግ።' },
+          { n: '፲፬', t: 'ስለዚህም አካላትን እንደ መለኮት አንድ የሚል የሰባልዮስን ክህደት ከእኛ እናርቅ፤ ከሦስቱ አካላት አንዱን አካል የሚያሳንስ የአርዮስን ክህደት ከእኛ እናርቅ፤ እነዚህ ሁለቱ ነገሮች (የሰባልዮስና የአርዮስ ትምህርቶች) ሰዎችን ይጎዳሉና፤ እነዚህም በክህደት አንድ ናቸውና እኛም ዳግመኛ አውግዘን እንለያቸዋለን።' },
+          { n: '፲፭', t: 'የቀናች የሃይማኖትን መሠረት በመናገር ሐዋርያትን የሚመስላቸው፤ ሕይወት የሚገኝበት ወንጌልን ያስተማረ፤ ያለ ደም መፍሰስ ብዙ ጊዜ መከራ የተቀበለ አትናቴዎስም የሃይማኖትን ነገር በተናገረበት መጽሐፉ እኛስ ወልድ ከአብ ከመንፈስ ቅዱስ ጋር በመለኮት አንድ እንደሆነ እናምናለን አለ፤ የሦስቱ አካላት መለኮት አንድ እንደሆነ የማያምን ሰው ቢኖር እኛ እናወግዘዋለን።' },
+          { n: '፲፮', t: 'ንጹሐን አባቶቼ ሆይ፤ ፈጣሪያችን በመለኮት አንድነት፤ በባሕርይ አንድነት በመናገር፤ በመፍጠር አንድ እንደሆነ እናምናለን፤ አብ ወልድ መንፈስ ቅዱስ በአካል ሦስት ናቸው፤ በባሕርይ አንድ ናቸው፤ መለኮትን በመረዳት እንዲህ እናምንባቸዋለን አለ።' },
+          { n: '፲፯', t: '{{ከእግዚአብሔር}} የተሾማችሁ ክቡራን አባቶቻችን፤ እናንተ እንደጸፋችሁልን {{እግዚአብሔር}} ከምንሰግድላት፤ ቅድስት ሥላሴ ሌላ አይደለምና፤ እነዚህም በአካል ሦስት፤ በመለኮት አንድ የሚሆኑ አብ ወልድ መንፈስ ቅዱስ ናቸው፤ አንድ አምላክ ነው፤ አንድ መለኮት ነው፤ አንድ ባሕርይ ነው፤ በመናገር፤ በመፍጠር አንድ ነው፤ እኛ የክርስቲያን ወገኖች አምነን የምንጸልይለት፤ የምንሰግድለት፤ የምናመሰግነው እርሱ አንድ አምላክ ነው፤ አንድ አምላክ የሚሆን የአብ የወልድ የመንፈስ ቅዱስ መለኮት፤ ባሕርይ አንድ ነውና፤ ይህችም ትምህርት ከአባቶቻችን ተገኝታ በእኛ ዘንድ ጸንታ ትኖራለች።' },
+          { n: '፲፰', t: 'ዳግመኛም በአብ በወልድ በመንፈስ ቅዱስ ህልውና እንዳለ የምናውቀው መለኮት ሁሉንተናው ሰው እንደሆነ፤ ሰው የሆነው ከሦስቱ አካላት አንዱ አካል እንዳይደለ በመናገራቸው ሦስቱ አካላት አብ ወልድ መንፈስ ቅዱስ ሰው እንደሆኑ የሚያስቡትን የሚናገሩትን አንድ መለኮት አንድ ባሕርይ እንደሚሆኑ እንደ አብ እንደ መንፈስ ቅዱስ አካል ያለው በመለኮት አንድነት ከአብ ከመንፈስ ቅዱስ ጋር በእውነት የምናመሰግነው አንዱ {{የእግዚአብሔር}} ቃል አካል ነፍስን ሥጋን ነሥቶ ሰው እንደሆነ የማያምኑትን እኛ እናወግዛለን፤ ሁለቱ አካላት አብ መንፈስ ቅዱስ ግን ፈጽሞ ሰው አልሆኑም።' },
+          { n: '፲፱', t: 'ብፁዓን ሆይ፤ እኛም እንደ እናንተ የአካላት መለኮት የአብ የወልድ የመንፈስ ቅዱስ የየራሱ ነው የሚሉትን እናወግዛለን እንያቸዋለን፤ በመለኮት አንድ ናቸው እንጂ የተለያዩ አይደሉምና፤ እኛስ በመንፈስ ቅዱስ ተገልጾላቸው፤ {{ከእግዚአብሔር}} አግኝተው የጻፉዋትን የአባቶቻችንን ሃይማኖት እናምናለን፤ እንቀበላለን።' },
+          { n: '፳', t: 'ስለ ምንሰግድላቸው ስለ ቅድስት ሥላሴ ስለ ምንናገረው፤ በዚህ ምሥጢር ከእናንተ ጋር አንድ እንደሆን፤ ንጹሐን አባቶቻችን ሆይ ይኸንን ደግሞ በእናንተ ዘንድ እንታመናለን፤ አምላክ በፈጸመው ሥጋዌ እንዴት እንደሚያምኑ የቅዱሳን አባቶቻችንን ሃይማኖት እንናገራለን፤ ይኸውም ከአብ ከመንፈስ ቅዱስ ሁልጊዜ የሚመሰገን ከሦስቱ አካላት አንዱ አካል {{እግዚአብሔር}} ቃል የፈጸመው ሰው መሆን ነው፤ በእኛ ዘንድ ባለችው በምእመናን ጉባኤ እንደ አእምሮአችን መጠን የተመሰገነ ሥርዓት እንደ መሆኑ፤ ይህን ምሥጢረ ሥጋዌ እናስተምር ዘንድ አምላክ ያከበረው ሰውነታችሁ ያገብረናል።' },
+          { n: '፳፩', t: 'አሁንም እኛ ይህን ለማድረግ ዝግጁዎች ነን፤ ዓለም ሳይፈጠር ከአብ በተወለደ እንደ አብ እንደ መንፈስ ቅዱስ ቀዳማዊ በሚሆን ከእውነተኛ ብርሃን ከተገኘ በእውነተኛ ብርሃን፤ አብን በመልክ በሚመስለው በባሕርይ በሚተካከለው መለወጥ በሌለበት በአንድ በ{{እግዚአብሔር}} ልጅ እናምናለን እንበል።', r: 'ዮሐ ፩፥፩-፲፬። ዕብ ፩፥፩-፬። ሚልክ ፫፥፮።' },
+          { n: '፳፪', t: 'አዳም በኃጢአቱ ተይዞበት ከነበረ ፍዳ መርገም፤ ከፈረደበትም ፍርድ ፍጥረቶቹን ላድን ባለ ጊዜ ከባሕርይ ጌትነቱ ዙፋን ሳይለይ ከሰማየ ሰማያት ወርዶ በንጽሕት {{ማርያም}} ማኅፀን አደረ፤ በግብረ መንፈስ ቅዱስም ከዘር ከሩካቤ ንጹሕ የሆነ ሥጋዋን ከእሷ ተዋሐደ፤ በተለየ አካሉም ከእርሱ ጋር እንድ አደረገው፤ የምታውቅ የምትናገር ነፍስ አለችው።', r: 'መዝ ፲፰ (፲፯)፥፱። ሮሜ ፭፥፲።' },
+          { n: '፳፫', t: 'ሥጋ በቅድምና የነበረ አይደለም፤ ቃልም ሥጋን መዋሐዱ ከዚህ (ዕለት ፅንስ) በፊት የነበረ አይደለም፤ ሐዋርያትን የሚመስላቸው ደገኛው አትናስዮስ እንደ ተናገረ፤ ሥጋም ያን ጊዜ {{የእግዚአብሔር}} ቃል ሥጋ ሆነ የምታውቅ፤ የምትናገር ነፍስ ያለችው ሥጋ ነው፤ ያን ጊዜም የጌታችን የ{{ኢየሱስ ክርስቶስ}} ሥጋው ከቃል ጋር ተዋሕዶ የዕለት ፅንስ በሆን ተቀረጸ።' },
+          { n: '፳፬', t: 'እንዲሁም ከመወለድ አስቀድሞ ያሉትን ቀኖች ዘጠኝ ወር ጠበቀ፤ ከእርሷም በእውነት ሰው ሆኖ ተገለጠ፤ ማኅተመ ድንግልናዋን አልለወጠውም፤ የወለደችው {{እግዚአብሔር}} ቃልም እርሱ የደከሙትን ያጸናቸዋል፤ በማይነገር፤ በማይመረመር በአካል ተዋሕዶ ሥጋን ለራሱ ገንዘብ አደረገ።' },
+          { n: '፳፭', t: 'የልደቱን ነገር ሰው ሊያውቀው፤ ሊናገረው አይችልም፤ የአካል ዕድገት ፍጻሜ እስከሚሆንበት ዘመን (፴ ዓመት) ድረስ ጡት ጠብቶ በሥጋ በየጥቂቱ ማደግን ወደደ፤ በሥራውም ሁሉ መሰለን፤ ያለ ዘርዐ ብእሲ የነሣውን የእኛን ሥጋ በተዋሕዶ አጸና፤ ሰውም ከሆነ በኋላ ሳይለወጥ ጸንቶ ኖረ።' },
+          { n: '፳፮', t: 'ሥላሴ ምንም ምን አልተጨመረም፤ እሱ አንድ ነውና እርሱ አምላክ ነው፤ በተዋሕዶ ሰው የሆነ እርሱ ነው፤ በባሕርየ መለኮት ከአባቱ ጋር አንድ ነው፤ እርሱ በሥጋ ባሕርይም ከእኛ ጋር አንድ ነው፤ ሰማያዊ እርሱ ነው፤ ምድራዊም እርሱ ነው፤ እርሱ ይታያል፤ አይታይም፤ እርሱ ይዳሰሳል፤ አይዳ ሰስም እርሱ ይወስናል፤ አይወሰንም እርሱ ይታመማል፤ አይታመምም፤ እርሱ በሥጋ ይታመማል፤ በመለኮት አይታመምም።', r: 'ዮሐ ፫፥፴፩። ፩፡ዮሐ ፩፥፩-፬።' },
+          { n: '፳፯', t: 'በከሀዲ ልዮን መልእክት በኬልቄዶን የተሰበሰቡ የአይሁድ ማኅበር እንደ አደረጉ ከማይመረመር ተዋሕዶ ወደ ሁለት አካል፤ ወደ ሁለት ባሕርይ የሚከፍሉትን ሁለት ባሕርይ ሁለት አካል ሁለት ፈቃድ፤ ሁለት ግብር፤ ሁለት ገጽ ነው የሚሉትን፤ አንድ አካል አንድ ፈቃድ በመሆን አንድ ከሆኑት ከሁለቱ አንድ የሆነው እርሱ፤ አንድ {{ክርስቶስ}} አንድ ወልድ፤ አንድ ጌታ ነው ብለን እንደ ተናገርን፤ ከሁለቱ ፍጹማን አካላት፤ ከሁለቱ ባሕርያት አንድ እንደሆነ የማያምኑትን፤ መንፈስ ቅዱስ ተገልጾላቸው የተናገሩ አምላክ ያደረባቸው አባቶቻችን መምህራን ያላስተማሩንን ሌላ ሃይማኖት የሚያጠኑትንም ከሁሉ በሚደርስ ቃል እኛ እናወግዛቸዋለን፤ ያለ መቀላቀል በተዋሕዶ አንድ የሆኑ ባሕርያት ተቀላቅለዋል ብለው በሚያምኑ፤ ጌታችን {{ኢየሱስ ክርስቶስ}} ሁለቱን ባሕርያት አንድ ከማድረጉ የተነሣ፤ ሁለቱ ባሕርያት አለመቀላቀላቸውን በማያምኑ ሰዎች እንደ ተደረገ፤ እነዚህንም ደግሞ እኛ በጉባኤ እናወግዛቸዋለን።' },
+          { n: '፳፰', t: 'መለኮት ከርሱ ጋር እንዲዋሕድ ያደረገው ሥጋን ወደ መሆን ከባሕርዩ አልተለወጠም፤ ሥጋም ደግሞ መለኮትን ወደ መሆን አልተለወጠም ብለን እንታመናለን፤ ከተዋሕዶ በፊት አስቀድሞ ለመለኮት ሥጋ አልነበረውም፤ ቤተ ክርስቲያን የምታምነው የጌታችን የ{{ኢየሱስ ክርስቶስ}} ምሥጢር በተደረገበት አካል ባሕርይ ተዋሕዶ ተደረገ እንጂ።' },
+          { n: '፳፱', t: 'ከማይመረመር ተዋሕዶ በኋላ ሁለት ባሕርይ፤ ሁለት ፈቃድ ነው ያለ ይህ ክፉ ጥፉ የኬልቄዶን ጉባኤ እንደ ተናገረ ከሁለት አካል አንድ አካል፤ ከሁለት ባሕርይ አንድ ባሕርይ የሆነ አማኑኤል ወደ ሁለት ባሕርያት፤ ወደ ሁለት አካላት፤ ወደ ሁለት መልክ ወደ ሁለት ፈቃድ፤ ወደ ሁለት ሥራ ይከፈል ዘንድ አይገባም፤ እውነተኛውን ሃይማኖት ያቀኑ፤ {{እግዚአብሔር}} ያደረባቸው አባቶቻችን በጻፉት እውነተኛ ትምህርት ላይ ሁለት ባሕርይ ሁለት አካል ብለው ጽፈው ሊያኖሩ ይወዳሉ፤ ሰው የሆነ {{እግዚአብሔርን}} የሰደበ የንስጥሮስ ተባባሪ ሕግ አፍራሽ በሆነ በልዮን ደብዳቤ ያለ ክህደትንና ስድብን ይዘው የባሕርይን፤ የግብርን አንድነት ይለዩ ዘንድ ይጥራሉ።' },
+          { n: '፴', t: 'ነፍሳትን የሚጎዳ ተኵላ ከሐዲ ልዮን ግን ከባሕርያት አንዱም አንዱ በተዋሕዶ አንድ ከሆኑ በኋላ የገንዘብ የገንዘቡን ሥራ እንዲሠራ ይናገራል፤ ቃል የቃልን ሥራ ይሠራል፤ ሥጋም የሥጋን ሥራ ይሠራል አለ፤ ቃል ተአምራት በማድረግ ይበልጣል ሥጋ ግን ስለ ታመመ ስለ ተሰደበ በክብር ያንሳል አለ፤ የአምላክነትን ክብር በኅድረት ለጌታችን {{ኢየሱስ ክርስቶስ}} ሰጥቶ ይናገራል፤ {{እግዚአብሔር}} ያደረበት ዕሩቅ ብእሲ ነው ይላል፤ ትሕትናን ለሥጋ ብቻ ልዕልናንም ለመለኮት ብቻ ሰጥቶ ተናግሮአልና፤ የተለያዩ ሁለት አደረጋቸው፤ ከክሕደት ወገን ይህን በመሰለ አነጋገር ሁሉ መክፈልን ተናገረ፤ በየአንቀጹም አጸናው፤' },
+          { n: '፴፩', t: 'የቤተ ክርስቲያን ጉባኤ ግን ተለየ ተደባለቀ ተቀላቀለ አትልም፤ በዚህ ነገር የሚያምነውን ሁሉ ታወግዛለች እንጂ፤ እኛም በማይለወጥ ቃል እናወግዛቸዋለን፤ እንዲሁም {{እግዚአብሔር}} ቃል የተዋሐደው ሥጋ ምትሐት መስሎ መታየት ነው የሚሉትን፤ {{እግዚአብሔር}} ሥጋውን ከሰማይ ይዞ መጣ የሚሉትን፤ ወይም ከሌላ ባሕርይ ተገኘ የሚሉትን፤ ወይም ነፍስ፤ ወይም ልቡና የሌለው ነው የሚሉትን፤ የማይታመም የማይሞት መለኮት ከተዋሐደው ጀምሮ በሥራው ሁሉ ድካም የለበትም፤ የማይታመም የማይሞት ሆኗል የሚሉትን፤ ማንም ማን ግድ ሳይለው ስለ እኛ ሰው የሆነ {{እግዚአብሔር}} ቃል ያለ መለየት በፈቃዱ ስለ እኛ በተዋሐዳት ኃጢአት ባልተገኘባት በሰው ባሕርይ የእኛን ሕማም ሊታመም አይገባም የሚሉትንም እናወግዛቸዋለን።' },
+          { n: '፴፪', t: 'እኛ ግን አእምሮ የሌላቸው ተዋሕዶን የዘነጉ እነዚህን እንቃወማለን፤ ሥጋን የተዋሐደ እርሱም በሥራው ሁሉ እኛን እንደ ሚመስል እንናገራለን፤ እኛም ከኃጢአት በቀር ወንድሞቹ ነን፤ ከእኛም ጋር አንድ ባሕርይ ሆነ፤ በዚህ ተዘምዶ ከእኛ ጋር አንድ ነው፤ በሕማምም ይመስለናል፤ እርሱ ኃጢአት ከሌለባት ከባሕርያችን ሕማም ወገን ጽምን ድካምን እንቅልፍን፤ ይህን የሚመስለውንም ሁሉ ተቀብሎአልና።' },
+          { n: '፴፫', t: 'በሚገባ መከራ ይቀበል ዘንድ በፈቃዱ ሥጋውን ለሕማም ሰጠ፤ ይሞትም ዘንድ በቀኖች ቁስል መታመምን በግርፋት፤ በማዘን በመተከዝ መታመምን ገንዘብ አደረገ፤ በሕማሙ የሕማምን ኃይል ይሽር ዘን፤ ከእኛም ፈጽሞ ያጠፋ ዘንድ፤ የሰው ባሕርይ ተይዞባት የነበረች ኃጢአትንም ያጠፋ ዘንድ፤ በዚህ ሥራም ያድነን ዘንድ ይህን ሁሉ መከራ ተቀበለ፤ በእውነት ለእኛ የሚገባ ሞትንም በፈቃዱ፤ በከሀሊነቱ እርሱ ተቀበለ ይኸውም የነፍስ ከሥጋ መለየት ነው።', r: 'ኢሳ ፶፫፥፩-፲፪። ፩፡ጴጥ ፪፥፳፩-፳፭።' },
+          { n: '፴፬', t: 'ፈጣሪያችን {{ክርስቶስ}} ለጌትነቱ እንደሚገባ ሥጋ፤ መለወጥ የሌለበት እስኪሆን ድረስ ድንቅ በሚያሰኝ ትንሣኤ ሙስና መቃብርን አጥፍቷልና፤ በሥጋ በተቀበላቸው በሚያድኑ በእነዚህ ሕማማት ከጽኑ ሞት፤ ከዲያብሎስም ሥልጣን ያድነን ዘንድ ወደ ቀደመ ቦታችንም ያገባን ዘንድ።' },
+          { n: '፴፭', t: 'እኛ፤ አዳም የታዘዘውን ትእዛዝ በማፍረሱ በመጣ ኃጢአት ምክንያት ተድላ ደስታ ከሚደረግባት ከገነት በወጣን ጊዜ፤ ዕውቀት እንደሌላቸው መናገር እንደማይቻላቸው እንደ እንስሳት ሆነ፤ ነቢዩ ዳዊት እንደ ተናገረም፤ እነሱን መሰልናቸው፤ እሱ ግን ከኃጢአት በቀር ይኽን ሁሉ ሥራ ስለ እኛ ሠራ፤ ሞትን ኃጢአትን የሚአጠፋ እርሱ ነውር ነቀፋ የሌለበት ሕማምን በፈቃዱ ታግሶ ስለ እኛ ተቀበለ።', r: 'መዝ ፴፪ (፴፩)፥፰። ፵፱ (፵፰)፥፳።' },
+          { n: '፴፮', t: 'የደረሰችበትን የምታጠፋ፤ የምትጎዳ ሆነች፤ ተግዳሮች በቃሉ የራቀች ሕማምን በሚታመም በሚሞት ሥጋ በፈቃዱ አልታመመም የሚሉትን ከሃይማኖት የተለዩ ስለሆኑ እነዚህን እናወግዛቸዋለን፤ ሥጋ ሐማሚ መዋቲ ነውና፤ ምትሐት ከመሆን የራቀች ሕማምን እንዳይታመም በእውነት የሚቻለው እርሱም ሥጋን ተዋሕዶ፤ በወደደው ጊዜ በዚህ ሥራ ራሱን ለሕማም፤ ለሞት አሳልፎ ሰጥቷልና።' },
+          { n: '፴፯', t: 'ልቡና በማይመረምራት ጥበቡ፤ ዘምታድን ሕማሙ ሊያድነን ወደደ፤ ከሙታን ተለይቶ በተነሣ ጊዜ ፈርሶ በስብሶ መቅረትን ፈጽሞ አጠፋ፤ መለወጥ፤ ሕማም ሞት፤ ድካም የሌለበት፤ እስኪሆን ድረስ ሥጋውን በተሐድሶ አጸና፤ የዘለዓለም ሕይወትን ለማግኘት በትንሣኤው ለምንነሣ ለእኛ የትንሣኤ ዠማሪ ይሆንን ዘንድ።', r: 'ሮሜ ፬፥፳፭። ቈላ ፩፥፲፰።' },
+          { n: '፴፰', t: 'በተለየ አካሉ በእውነት የሚታመም ሥጋን ካልተዋሐደማ አምላክ ነውና በባሕርዩ ሕማም የሌለበት ሲሆን ለእኛ ቤዛ ሆኖ ሊታመም በወደደ ጊዜ እንዴት በታመመ ነበር፤ በማሕፀን ከፈጠረው ጀምሮ ይስማማው የነበረ ኃጢአት ሳይኖርበት ለዘላለሙ ከእሱ ጋር እንዲዋሐድ ያደረገው እሱ እስከ ተነሣበት ጊዜ ድረስ ሕማምን ገንዘብ አደረገ፤ ከትንሣኤው በኋላ ግን ፈጽሞ የማይለወጥ፤ የማይታመም፤ የማይሞት ሆነ በእውነት {{ክርስቶስ}}ን የሚያምን ልብ ያለን እኛ ሁላችን ግን እውነትን ልንቃወም አንወድም።' },
+        ],
+      },
+    ],
+  },
+];
 
-export default function Yohannes2Screen({ navigation }) {
-  const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
-  const currentSection = yohannes2Data.sections[currentSectionIndex];
+const LIGHT = { bg: '#FBF6EA', card: '#FFFDF8', border: '#E7DCC0', text: '#2B2118', muted: '#7A6A55', highlight: '#A31621', accent: '#1F2F5C', accentSoft: '#E8ECF8', gold: '#B98A1F', goldSoft: '#F6EACB', refBg: '#F3EBD6', banner: '#1F2F5C' };
+const DARK = { bg: '#12151B', card: '#1B2029', border: '#2B3240', text: '#F1E9D8', muted: '#A89E8B', highlight: '#FF8A80', accent: '#8FA8F0', accentSoft: '#232B44', gold: '#E6BE5A', goldSoft: '#2F2A1A', refBg: '#222835', banner: '#17203F' };
 
-  // የስልኩን Physical Back Button መቆጣጠሪያ
-  useEffect(() => {
-    const backAction = () => {
-      navigation.navigate('HaymanoteAbew');
-      return true;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction
-    );
-
-    return () => backHandler.remove();
-  }, [navigation]);
-
-  const handleNext = () => {
-    if (currentSectionIndex < yohannes2Data.sections.length - 1) {
-      setCurrentSectionIndex(currentSectionIndex + 1);
-    } else {
-      // ለቀጣዩ አባት (ቅዱስ ኪሪኦስ) ገጽ ሲዘጋጅ ወደ እሱ ይወስዳል
-      navigation.navigate('KiriosScreen');
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentSectionIndex > 0) {
-      setCurrentSectionIndex(currentSectionIndex - 1);
-    } else {
-      navigation.navigate('BinyamiScreen');
-    }
-  };
-
+function VerseText({ text, style, color }) {
   return (
-    <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>{yohannes2Data.title}</Text>
-        <Text style={styles.chapterTitle}>
-          {yohannes2Data.chapter} - {currentSection.sectionTitle}
-        </Text>
-      </View>
-
-      {/* Content */}
-      <ScrollView style={styles.contentContainer} showsVerticalScrollIndicator={false}>
-        {currentSection.verses.map((verse, index) => (
-          <Text key={index} style={styles.verseText}>{verse}</Text>
-        ))}
-      </ScrollView>
-
-      {/* Navigation Buttons */}
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button} onPress={handlePrevious}>
-          <Text style={styles.buttonText}>‹ ቀደመ (Prev)</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.button} onPress={handleNext}>
-          <Text style={styles.buttonText}>ቀጣይ (Next) ›</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
+    <Text style={style}>
+      {text.split(/(\{\{.*?\}\})/g).filter(Boolean).map((p, i) =>
+        p.startsWith('{{')
+          ? <Text key={i} style={{ color, fontWeight: '800' }}>{p.slice(2, -2)}</Text>
+          : p
+      )}
+    </Text>
   );
 }
 
-const styles = themedCreate({
-  container: { flex: 1, backgroundColor: '#FAF9F6' },
-  header: { padding: 16, backgroundColor: '#004D40', alignItems: 'center' },
-  headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' },
-  chapterTitle: { fontSize: 14, color: '#FFD700', marginTop: 4, fontWeight: '600' },
-  contentContainer: { flex: 1, padding: 18 },
-  verseText: { fontSize: 16, color: '#222222', marginBottom: 16, lineHeight: 28, textAlign: 'left' },
-  buttonContainer: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#E0E0E0' },
-  button: { backgroundColor: '#004D40', paddingVertical: 12, paddingHorizontal: 22, borderRadius: 8 },
-  buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
+export default function Yohannes2Screen() {
+  const { isDarkMode } = useTheme();
+  const c = isDarkMode ? DARK : LIGHT;
+  const [fontSize, setFontSize] = useState(18);
+  const scrollRef = useRef(null);
+  const sectionY = useRef({});
+
+  const jumpTo = (key) => {
+    const y = sectionY.current[key];
+    if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(y - 56, 0), animated: true });
+  };
+
+  const sizeButton = (step, textSize) => (
+    <TouchableOpacity
+      onPress={() => setFontSize((s) => Math.min(26, Math.max(14, s + step)))}
+      style={[styles.sizeBtn, { borderColor: c.border, backgroundColor: c.card }]}
+    >
+      <Text style={{ fontSize: textSize, fontWeight: '800', color: c.accent }}>አ</Text>
+    </TouchableOpacity>
+  );
+
+  const pill = (label, bg, color) => (
+    <View style={styles.headRow}>
+      <View style={[styles.rule, { backgroundColor: c.gold }]} />
+      <View style={[styles.pill, { backgroundColor: bg, borderColor: c.gold }]}>
+        <Text style={[styles.pillText, { color }]}>{label}</Text>
+      </View>
+      <View style={[styles.rule, { backgroundColor: c.gold }]} />
+    </View>
+  );
+
+  return (
+    <ScrollView
+      ref={scrollRef}
+      style={{ flex: 1, backgroundColor: c.bg }}
+      contentContainerStyle={{ paddingBottom: 40 }}
+      showsVerticalScrollIndicator={false}
+      stickyHeaderIndices={[1]}
+    >
+      <View style={[styles.banner, { backgroundColor: c.banner, borderColor: c.gold }]}>
+        <MaterialCommunityIcons name="book-cross" size={40} color="#FFD76A" />
+        <Text style={styles.bannerTitle}>ሃይማኖተ አበው ዘቅዱስ ዮሐንስ</Text>
+      </View>
+
+      <View style={[styles.toolbar, { backgroundColor: c.bg, borderBottomColor: c.border }]}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          {CHAPTERS.map((ch) => ch.sections.map((s) => (
+            <TouchableOpacity
+              key={`${ch.n}-${s.n}`}
+              onPress={() => jumpTo(`${ch.n}-${s.n}`)}
+              style={[styles.chip, { backgroundColor: c.card, borderColor: c.gold }]}
+            >
+              <Text style={{ fontWeight: '700', color: c.accent }}>
+                {s.n ? `ም.${ch.n} · ክፍል ${s.n}` : `ም.${ch.n}`}
+              </Text>
+            </TouchableOpacity>
+          )))}
+        </ScrollView>
+        {sizeButton(-1, 13)}
+        {sizeButton(1, 20)}
+      </View>
+
+      {CHAPTERS.map((ch) => (
+        <React.Fragment key={ch.n}>
+          <View style={styles.wrap}>
+            {pill(`ምዕራፍ ${ch.n}።`, c.accentSoft, c.accent)}
+          </View>
+          {ch.sections.map((s) => (
+            <View
+              key={`${ch.n}-${s.n}`}
+              style={styles.wrap}
+              onLayout={(e) => {
+                sectionY.current[`${ch.n}-${s.n}`] = e.nativeEvent.layout.y;
+              }}
+            >
+              {s.n ? pill(`ክፍል ${s.n}።`, c.goldSoft, c.highlight) : null}
+              <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
+                {s.verses.map((v) => (
+                  <View key={v.n} style={styles.verseRow}>
+                    <View style={[styles.badge, { backgroundColor: c.goldSoft, borderColor: c.gold }]}>
+                      <Text style={{ fontWeight: '800', color: c.gold }}>{v.n}</Text>
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <VerseText
+                        text={v.t}
+                        color={c.highlight}
+                        style={{ color: c.text, fontSize, lineHeight: Math.round(fontSize * 1.85) }}
+                      />
+                      {v.r ? (
+                        <Text style={[styles.ref, { color: c.muted, backgroundColor: c.refBg, fontSize: Math.max(12, fontSize - 4.5) }]}>
+                          {v.r}
+                        </Text>
+                      ) : null}
+                    </View>
+                  </View>
+                ))}
+              </View>
+            </View>
+          ))}
+        </React.Fragment>
+      ))}
+
+      <Text style={[styles.end, { color: c.gold }]}>✥ ✥ ✥</Text>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  banner: { marginHorizontal: 16, marginTop: 14, marginBottom: 12, padding: 22, borderRadius: 22, borderWidth: 1.5, alignItems: 'center' },
+  bannerTitle: { color: '#FFF', fontSize: 21, fontWeight: '800', marginTop: 10, textAlign: 'center', lineHeight: 32 },
+  toolbar: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingLeft: 12, paddingRight: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  chip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 18, borderWidth: 1, marginRight: 8 },
+  sizeBtn: { width: 36, height: 36, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginLeft: 6 },
+  wrap: { paddingHorizontal: 16, marginTop: 16 },
+  headRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
+  rule: { flex: 1, height: 1, opacity: 0.5 },
+  pill: { paddingHorizontal: 16, paddingVertical: 6, borderRadius: 18, borderWidth: 1.2, marginHorizontal: 10 },
+  pillText: { fontSize: 16, fontWeight: '800' },
+  card: { borderRadius: 20, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 4, marginTop: 6 },
+  verseRow: { flexDirection: 'row', paddingVertical: 14 },
+  badge: { minWidth: 34, height: 34, paddingHorizontal: 4, borderRadius: 17, borderWidth: 1.2, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  ref: { marginTop: 8, padding: 8, borderRadius: 10, lineHeight: 20, fontWeight: '600' },
+  end: { textAlign: 'center', marginTop: 28, fontSize: 18, letterSpacing: 6 },
 });
