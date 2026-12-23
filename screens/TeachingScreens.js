@@ -1,59 +1,58 @@
 import React from 'react';
-import { StyleSheet, Text, View, FlatList, TouchableOpacity } from 'react-native';
+import { Text, View, FlatList, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { themedCreate } from '../ThemeContext'; // npx expo install @expo/vector-icons
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { themedCreate, tc } from '../ThemeContext';
 
-const COLORS = {
-  bg: '#F7F9FA',
-  card: '#FFFFFF',
-  teal: '#0F7B72',
-  tealSoft: '#E4F2F1',
-  gold: '#D4A82C',
-  text: '#1B2430',
+// Icons for the main categories. Other items get a book icon.
+const ICONS = {
+  ReligionList: 'hands-pray',
+  TheologyList: 'triangle-outline',
+  ChristologyList: 'cross',
+  SalvationList: 'heart-plus-outline',
+  FivePillarsList: 'pillar',
+  SevenSacramentsList: 'numeric-7-circle-outline',
+  MaryList: 'flower-tulip-outline',
+  SaintsList: 'account-group-outline',
+  AngelsList: 'feather',
+  ChurchCouncilsList: 'bank-outline',
+  ChurchOrderList: 'candle',
+  TabotList: 'church',
+  BibleCanonList: 'book-cross',
+  ApocryphaList: 'script-text-outline',
+  HolyCrossList: 'cross-outline',
 };
 
-/* ---------------------------------------------------------------
-   Decorative header (pinned: stays at the top while the list
-   scrolls underneath): gold lines + crosses on both sides of a
-   white circle holding the book icon
----------------------------------------------------------------- */
-function OrnamentHeader() {
+/* Green and gold banner (scrolls with the cards) */
+function Banner({ count }) {
   return (
-    <View style={styles.ornamentRow}>
-      <View style={styles.goldLine} />
-      <Text style={styles.ornament}>✥</Text>
-      <View style={styles.circle}>
-        <Text style={styles.circleCross}>✥</Text>
-        <Ionicons name="book-outline" size={38} color={COLORS.teal} />
+    <View style={styles.banner}>
+      <View style={styles.bannerIcon}>
+        <MaterialCommunityIcons name="book-cross" size={32} color="#FFD76A" />
       </View>
-      <Text style={styles.ornament}>✥</Text>
-      <View style={styles.goldLine} />
+      <Text style={styles.bannerTitle}>ኦርቶዶክሳዊ ትምህርት</Text>
+      <View style={styles.bannerLine} />
+      <Text style={styles.bannerSub}>{count} ርዕሶች</Text>
     </View>
   );
 }
 
-/* ---------------------------------------------------------------
-   One card row: teal accent bar | icon box | title | chevron
----------------------------------------------------------------- */
-function TeachingCard({ title, onPress }) {
+/* One card: icon box | title | arrow */
+function TeachingCard({ title, icon, onPress }) {
   return (
-    <TouchableOpacity style={styles.card} activeOpacity={0.8} onPress={onPress}>
-      <View style={styles.accentBar} />
+    <TouchableOpacity style={styles.card} activeOpacity={0.75} onPress={onPress} accessibilityRole="button">
       <View style={styles.iconBox}>
-        <Ionicons name="book-outline" size={26} color={COLORS.teal} />
-        <Text style={styles.iconCross}>✥</Text>
+        <MaterialCommunityIcons name={icon} size={28} color={tc('#004D40')} />
       </View>
       <Text style={styles.cardText}>{title}</Text>
-      <Ionicons name="chevron-forward" size={22} color={COLORS.teal} />
+      <View style={styles.arrowCircle}>
+        <MaterialCommunityIcons name="chevron-right" size={20} color={tc('#004D40')} />
+      </View>
     </TouchableOpacity>
   );
 }
 
-/* ---------------------------------------------------------------
-   Safe navigation: opens the screen if it is registered in App.js,
-   otherwise shows the same "coming soon" alert the home screen uses
----------------------------------------------------------------- */
+/* Opens the screen if it is registered in App.js, otherwise "coming soon" */
 function go(navigation, item) {
   const registered = navigation.getState()?.routeNames || [];
   if (registered.includes(item.screen)) {
@@ -63,29 +62,29 @@ function go(navigation, item) {
   }
 }
 
-/* ---------------------------------------------------------------
-   Reusable list screen
----------------------------------------------------------------- */
+/* Reusable list screen */
 export function TeachingList({ items, onSelect, showHeader = true }) {
   return (
     <SafeAreaView style={styles.container} edges={['left', 'right', 'bottom']}>
-      {showHeader ? <OrnamentHeader /> : null}
       <FlatList
         data={items}
         keyExtractor={(item, i) => item.screen || String(i)}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
+        ListHeaderComponent={showHeader ? <Banner count={items.length} /> : null}
         renderItem={({ item }) => (
-          <TeachingCard title={item.title} onPress={() => onSelect(item)} />
+          <TeachingCard
+            title={item.title}
+            icon={ICONS[item.screen] || 'book-open-variant'}
+            onPress={() => onSelect(item)}
+          />
         )}
       />
     </SafeAreaView>
   );
 }
 
-/* ---------------------------------------------------------------
-   Screen 1: main categories ("መሠረታዊ ትምህርቶች")
----------------------------------------------------------------- */
+/* ---------- Screen 1: main categories ---------- */
 const CATEGORIES = [
   { title: 'ትምህርተ ሃይማኖት', screen: 'ReligionList' },
   { title: 'ነገረ መለኮት (ነገረ እግዚአብሔር)', screen: 'TheologyList' },
@@ -105,17 +104,10 @@ const CATEGORIES = [
 ];
 
 export function BasicTeachingsScreen({ navigation }) {
-  return (
-    <TeachingList
-      items={CATEGORIES}
-      onSelect={(item) => go(navigation, item)}
-    />
-  );
+  return <TeachingList items={CATEGORIES} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Screen 2: Orthodox salvation teachings
----------------------------------------------------------------- */
+/* ---------- Salvation ---------- */
 const SALVATION = [
   { title: 'የሰው ልጅ ውድቀትና የባሕርይ መታወክ (ድቀተ ባሕርይ)', screen: 'FallAndNature' },
   { title: 'የድኅነት ትርጉምና አስፈላጊነት', screen: 'SalvationMeaning' },
@@ -135,17 +127,10 @@ const SALVATION = [
 ];
 
 export function SalvationListScreen({ navigation }) {
-  return (
-    <TeachingList
-      items={SALVATION}
-      onSelect={(item) => go(navigation, item)}
-    />
-  );
+  return <TeachingList items={SALVATION} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Other category lists (same data/screen names as your old screen)
----------------------------------------------------------------- */
+/* ---------- Religion, Theology, Christology ---------- */
 const RELIGION = [
   { title: 'የሃይማኖት ምንነትና አስፈላጊነት', screen: 'ReligionNature' },
   { title: 'እምነት እና ሃይማኖት', screen: 'FaithAndReligion' },
@@ -194,9 +179,7 @@ export function ChristologyListScreen({ navigation }) {
   return <TeachingList items={CHRISTOLOGY} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Five Pillars of Mystery ("5ቱ አዕማደ ምሥጢራት")
----------------------------------------------------------------- */
+/* ---------- 5ቱ አዕማደ ምሥጢራት ---------- */
 const FIVE_PILLARS = [
   { title: 'ምሥጢረ ሥላሴ', screen: 'PillarTrinity' },
   { title: 'ምሥጢረ ሥጋዌ', screen: 'PillarIncarnation' },
@@ -209,9 +192,7 @@ export function FivePillarsListScreen({ navigation }) {
   return <TeachingList items={FIVE_PILLARS} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Seven Sacraments of the Church ("7ቱ ምሥጢራተ ቤተክርስትያን")
----------------------------------------------------------------- */
+/* ---------- 7ቱ ምሥጢራተ ቤተክርስትያን ---------- */
 const SEVEN_SACRAMENTS = [
   { title: 'ምሥጢረ ጥምቀት', screen: 'SacramentBaptism' },
   { title: 'ምሥጢረ ሜሮን', screen: 'SacramentMeron' },
@@ -226,9 +207,7 @@ export function SevenSacramentsListScreen({ navigation }) {
   return <TeachingList items={SEVEN_SACRAMENTS} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Honor of the Holy Virgin Mary ("ክብረ ቅድስት ድንግል ማርያም")
----------------------------------------------------------------- */
+/* ---------- ክብረ ቅድስት ድንግል ማርያም ---------- */
 const MARY = [
   { title: 'የእመቤታችን ንጽሕናዋና ቅድስናዋ', screen: 'MaryPurity' },
   { title: 'ነገረ ጥንተ አብሶ/ ድቀተ ባህርይ እና እመቤታችን', screen: 'MaryOriginalSin' },
@@ -250,9 +229,7 @@ export function MaryListScreen({ navigation }) {
   return <TeachingList items={MARY} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Honor of Saints, Righteous & Martyrs ("ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት")
----------------------------------------------------------------- */
+/* ---------- ክብረ ቅዱሳን፣ ጻድቃን፣ ሰማእታት ---------- */
 const SAINTS = [
   { title: 'ነገረ ቅዱሳን: ለምን ስለቅዱስን እንማራለን?', screen: 'SaintsWhyLearn' },
   { title: 'የባህሪ ቅድስና የጸጋ ቅድስና', screen: 'SaintsNaturalAndGraceHoliness' },
@@ -267,9 +244,7 @@ export function SaintsListScreen({ navigation }) {
   return <TeachingList items={SAINTS} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Honor of Holy Angels ("ክብረ መላእክተ ቅዱሳን")
----------------------------------------------------------------- */
+/* ---------- ክብረ መላእክተ ቅዱሳን ---------- */
 const ANGELS = [
   { title: 'ነገረ መላእክት', screen: 'AngelsDoctrine' },
   { title: 'የቅዱሳን መላእክት አማላጅነት', screen: 'AngelsIntercession' },
@@ -281,9 +256,7 @@ export function AngelsListScreen({ navigation }) {
   return <TeachingList items={ANGELS} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Church & Ecumenical Councils ("ቤተ ክርስቲያን እና ዓለምአቀፍ ጉባኤያት")
----------------------------------------------------------------- */
+/* ---------- ቤተ ክርስቲያን እና ዓለምአቀፍ ጉባኤያት ---------- */
 const CHURCH_COUNCILS = [
   { title: 'የቤተክርስቲያን ትርጉም', screen: 'ChurchMeaning' },
   { title: 'አሐቲ ቤተክርስቲያን', screen: 'OneChurch' },
@@ -300,9 +273,7 @@ export function ChurchCouncilsListScreen({ navigation }) {
   return <TeachingList items={CHURCH_COUNCILS} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Church Order / Rites ("ሥርዓተ ቤተ ክርስቲያን")
----------------------------------------------------------------- */
+/* ---------- ሥርዓተ ቤተ ክርስቲያን ---------- */
 const CHURCH_ORDER = [
   { title: 'ሥርዓተ ቅዳሴ', screen: 'OrderLiturgy' },
   { title: 'ስግደት', screen: 'OrderProstration' },
@@ -323,9 +294,7 @@ export function ChurchOrderListScreen({ navigation }) {
   return <TeachingList items={CHURCH_ORDER} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Tabot in the New Testament ("ታቦት በሐዲስ ኪዳን")
----------------------------------------------------------------- */
+/* ---------- ታቦት በሐዲስ ኪዳን ---------- */
 const TABOT = [
   { title: 'ታቦት በሐዲስ ኪዳን?', screen: 'TabotInNewTestament' },
   { title: 'እነዚህ ሁሉ ታቦቶች ከየት መጡ?', screen: 'TabotOrigin' },
@@ -336,9 +305,7 @@ export function TabotListScreen({ navigation }) {
   return <TeachingList items={TABOT} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Bible & Canon ("መጽሐፍ ቅዱስና ቀኖና")
----------------------------------------------------------------- */
+/* ---------- መጽሐፍ ቅዱስና ቀኖና ---------- */
 const BIBLE_CANON = [
   { title: 'የመጽሐፍ ቅዱስ ታሪክና ትርጉም', screen: 'BibleHistory' },
   { title: 'የመጽሐፍ ቅዱስ ቀኖና', screen: 'BibleCanon' },
@@ -351,9 +318,7 @@ export function BibleCanonListScreen({ navigation }) {
   return <TeachingList items={BIBLE_CANON} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Apocrypha & Tradition ("አዋልድ መጽሐፍት፣ ትውፊት")
----------------------------------------------------------------- */
+/* ---------- አዋልድ መጽሐፍት፣ ትውፊት ---------- */
 const APOCRYPHA = [
   { title: 'ቅዱስ ትውፊት (Holy Tradition)', screen: 'ApocryphaHolyTradition' },
   { title: 'አዋልድ መጽሐፍት', screen: 'ApocryphaBooks' },
@@ -368,9 +333,7 @@ export function ApocryphaListScreen({ navigation }) {
   return <TeachingList items={APOCRYPHA} onSelect={(item) => go(navigation, item)} />;
 }
 
-/* ---------------------------------------------------------------
-   Honor of the Holy Cross ("ክብረ ቅዱስ መስቀል")
----------------------------------------------------------------- */
+/* ---------- ክብረ ቅዱስ መስቀል ---------- */
 const HOLY_CROSS = [
   { title: 'ክርስቶስ በመስቀሉ', screen: 'ChristByHisCross' },
   { title: 'ለቅዱስ መስቀል ክብር', screen: 'HonorToHolyCross' },
@@ -389,79 +352,68 @@ export function HolyCrossListScreen({ navigation }) {
 export default BasicTeachingsScreen;
 
 const styles = themedCreate({
-  container: { flex: 1, backgroundColor: COLORS.bg },
-  listContent: { paddingHorizontal: 24, paddingTop: 14, paddingBottom: 30 },
-
-  // ornament header
-  ornamentRow: {
-    flexDirection: 'row',
+  container: { flex: 1, backgroundColor: '#FAF9F6' },
+  listContent: { padding: 16, paddingBottom: 30 },
+  banner: {
+    backgroundColor: '#004D40',
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: '#D4A82C',
+    alignItems: 'center',
+    padding: 20,
+    marginBottom: 18,
+  },
+  bannerIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 1.5,
+    borderColor: '#FFD76A',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 20,
-    marginBottom: 12,
-    paddingHorizontal: 0,
-    backgroundColor: COLORS.bg,
-    zIndex: 1,
   },
-  goldLine: { flex: 1, height: 1, backgroundColor: COLORS.gold, opacity: 0.7 },
-  ornament: { color: COLORS.gold, fontSize: 14, marginHorizontal: 2 },
-  circle: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginHorizontal: 6,
-    elevation: 6,
-    shadowColor: COLORS.teal,
-    shadowOpacity: 0.25,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 3 },
-  },
-  circleCross: { position: 'absolute', top: 8, color: COLORS.gold, fontSize: 14 },
-
-  // card
+  bannerTitle: { color: '#FFFFFF', fontSize: 19, fontWeight: 'bold', marginTop: 10 },
+  bannerLine: { width: 50, height: 2, backgroundColor: '#D4A82C', marginVertical: 8 },
+  bannerSub: { color: '#CDE5E0', fontSize: 13 },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.card,
-    borderRadius: 20,
-    paddingVertical: 16,
-    paddingLeft: 36,
-    paddingRight: 14,
-    marginBottom: 14,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    borderLeftWidth: 5,
+    borderLeftColor: '#D4A82C',
+    padding: 14,
+    minHeight: 84,
+    marginBottom: 12,
     elevation: 3,
     shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
-  },
-  accentBar: {
-    position: 'absolute',
-    left: 6,
-    top: 14,
-    bottom: 14,
-    width: 5,
-    borderRadius: 3,
-    backgroundColor: COLORS.teal,
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
   },
   iconBox: {
-    width: 56,
-    height: 56,
+    width: 52,
+    height: 52,
     borderRadius: 16,
-    backgroundColor: COLORS.tealSoft,
+    backgroundColor: '#E4F2F1',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 16,
+    marginRight: 14,
   },
-  iconCross: { position: 'absolute', top: 7, color: COLORS.gold, fontSize: 9 },
   cardText: {
     flex: 1,
-    fontSize: 16.5,
+    fontSize: 16,
     fontWeight: '800',
-    lineHeight: 26,
-    color: COLORS.text,
-    marginRight: 6,
+    lineHeight: 25,
+    color: '#111111',
+    marginRight: 8,
+  },
+  arrowCircle: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#E4F2F1',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

@@ -84,7 +84,7 @@ const NEW_HOME = String.raw`function HomeScreen({ navigation, userId }) {
         {/* Welcome Banner */}
         <View style={styles.welcomeBanner}>
           <Image
-            source={require('./assets/abune-melketsedek.jpg')}
+            source={require('./assets/gibGuye.jpg')}
             style={styles.bgImageAbsolute}
             resizeMode="cover"
           />
@@ -172,13 +172,13 @@ const NEW_STYLES = String.raw`const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   // Pinned to the top so the face stays visible
-  bgImageAbsolute: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 460,
-  },
+bgImageAbsolute: {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  width: '100%',
+  height: '100%',
+},
   bannerContent: {
     alignItems: 'center',
     paddingHorizontal: 12,

@@ -58,6 +58,9 @@ import extraRoutes from './screens/extraRoutes';
 import AboutScreen from './screens/AboutScreen';
 import AboutMahibereKidusanScreen from './screens/AboutMahibereKidusanScreen';
 import RegisterScreen from './screens/RegisterScreen';
+import HistoryScreen from './screens/HistoryScreen';
+import LoginScreen from './screens/LoginScreen';
+import ReportEditorScreen from './screens/ReportEditorScreen';
 import CaseFormScreen from './screens/CaseFormScreen';
 import WolkiteInfoScreen from './screens/WolkiteInfoScreen';
 import SupportScreen from './screens/SupportScreen';
@@ -769,6 +772,8 @@ function HomeScreen({ navigation, userId }) {
       navigation.navigate('About', { userId });
     } else if (screen === 'Register') {
       navigation.navigate('Register', { userId });
+    } else if (screen === 'History') {
+      navigation.navigate('History', { userId });
     } else if (screen === 'CaseForm') {
       navigation.navigate('CaseForm', { userId });
     } else if (screen === 'Support') {
@@ -820,7 +825,7 @@ function HomeScreen({ navigation, userId }) {
         {/* Welcome Banner */}
         <View style={styles.welcomeBanner}>
           <Image
-            source={require('./assets/abune-melketsedek.jpg')}
+            source={require('./assets/gibGubaye.jpg')}
             style={styles.bgImageAbsolute}
             resizeMode="cover"
           />
@@ -921,6 +926,20 @@ function AppNavigator() {
           <Stack.Screen name="About" component={AboutScreen} options={{ title: 'ስለ ወልቂጤ ዩኒቨርሲቲ' }} />
           <Stack.Screen name="AboutMahibereKidusan" component={AboutMahibereKidusanScreen} options={{ title: 'ስለ ማኅበረ ቅዱሳን' }} />
           <Stack.Screen name="Register" component={RegisterScreen} options={{ title: 'አዲስ ተመዝጋቢ' }} />
+          <Stack.Screen
+            name="History"
+            component={HistoryScreen}
+            options={({ navigation }) => ({
+              title: 'ታሪክ እና ደረጃ',
+              headerRight: () => (
+                <TouchableOpacity onPress={() => navigation.navigate('Login')} accessibilityLabel="Login">
+                  <MaterialCommunityIcons name="account-circle" size={28} color="#FFF" />
+                </TouchableOpacity>
+              ),
+            })}
+          />
+          <Stack.Screen name="Login" component={LoginScreen} options={{ title: 'መግቢያ' }} />
+          <Stack.Screen name="ReportEditor" component={ReportEditorScreen} options={{ title: 'የዓመት ሪፖርት' }} />
           <Stack.Screen name="CaseForm" component={CaseFormScreen} options={{ title: 'የኬዝ መመዝገቢያ ፎርም' }} />
           <Stack.Screen name="WolkiteInfo" component={WolkiteInfoScreen} options={{ title: 'ስለ ወልቂጤ ዩኒቨርሲቲ' }} />
           <Stack.Screen name="Support" component={SupportScreen} options={{ title: 'ግቢ ጉባኤውን ለመረዳት' }} />
@@ -1584,18 +1603,18 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   welcomeBanner: {
-    height: 285,
+    height: 350,
     overflow: 'hidden',
     justifyContent: 'flex-end',
   },
   // Pinned to the top so the face stays visible
-  bgImageAbsolute: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 460,
-  },
+ bgImageAbsolute: {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  width: '100%',
+  height: '100%',
+},
   bannerContent: {
     alignItems: 'center',
     paddingHorizontal: 12,

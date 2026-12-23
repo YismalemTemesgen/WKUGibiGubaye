@@ -1,269 +1,296 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { Text, View, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { themedCreate, tc } from '../ThemeContext';
 
+const TABS = [
+  { key: 'tiyakewoch', label: 'ጥያቄዎች', icon: 'chat-question-outline' },
+  { key: 'teyik', label: 'ጠይቅ', icon: 'plus-circle-outline' },
+  { key: 'melis', label: 'መልስ', icon: 'account-check-outline' },
+];
+
+const INITIAL_QUESTIONS = [
+  {
+    id: '1',
+    title: 'ቃልን በጸሎትና በስግደት እንዴት መጠበቅ እንችላለን?',
+    author: 'ዮሐንስ ተስፋዬ',
+    date: 'ጥቅምት 2017',
+    answered: true,
+    answer: 'ቃለ እግዚአብሔርን ሁልጊዜ በማንበብ፣ በመጸለይ እና በስግደት መጠበቅ ይቻላል።',
+  },
+  {
+    id: '2',
+    title: 'የግቢ ጉባኤው የሳምንት መርሃ ግብር ሰዓት ስንት ነው?',
+    author: 'ማርታ አለሙ',
+    date: 'ትናንት',
+    answered: false,
+    answer: '',
+  },
+  {
+    id: '3',
+    title: 'በካምፓስ ውስጥ የህይወት ፈተና ሲያጋጥመን የሚረዱ መጻሕፍት የትኞቹ ናቸው?',
+    author: 'አቤል ከበደ',
+    date: 'ከ 3 ቀን በፊት',
+    answered: true,
+    answer: 'የአባቶች ምክር እና የህይወት መመሪያዎችን የያዙ ኦርቶዶክሳዊ መጻሕፍትን ከግቢ ጉባኤው ቤተ መጻሕፍት ማግኘት ይችላሉ።',
+  },
+];
+
+function QuestionCard({ item, children }) {
+  return (
+    <View style={[styles.card, !item.answered && styles.cardPending]}>
+      <View style={styles.authorRow}>
+        <View style={styles.avatar}>
+          <Text style={styles.avatarText}>{item.author.charAt(0)}</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.author}>{item.author}</Text>
+          <Text style={styles.date}>{item.date}</Text>
+        </View>
+        <View style={[styles.status, item.answered ? styles.statusDone : styles.statusWait]}>
+          <Text style={[styles.statusText, item.answered ? styles.statusTextDone : styles.statusTextWait]}>
+            {item.answered ? 'ተመልሷል' : 'በመጠባበቅ'}
+          </Text>
+        </View>
+      </View>
+      <Text style={styles.qTitle}>{item.title}</Text>
+      {children}
+    </View>
+  );
+}
+
+function LoginCard({ icon, title, text, onPress }) {
+  return (
+    <View style={styles.authCard}>
+      <View style={styles.authIcon}>
+        <MaterialCommunityIcons name={icon} size={38} color={tc('#004D40')} />
+      </View>
+      <Text style={styles.authTitle}>{title}</Text>
+      <Text style={styles.authSub}>{text}</Text>
+      <TouchableOpacity style={styles.primaryBtn} onPress={onPress}>
+        <MaterialCommunityIcons name="google" size={20} color="#FFF" />
+        <Text style={styles.primaryBtnText}>በ Google ይጠቀሙ</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
 export default function QuestionSupportScreen() {
-  const [activeTab, setActiveTab] = useState('tiyakewoch'); // 'tiyakewoch' | 'teyik' | 'melis'
+  const [activeTab, setActiveTab] = useState('tiyakewoch');
   const [questionText, setQuestionText] = useState('');
-  
-  // ተጠቃሚው አንዴ በ Google ከገባ Login ሆኖ ይቆያል
-  const [userProfile, setUserProfile] = useState(null); 
+  const [userProfile, setUserProfile] = useState(null);
+  const [questions, setQuestions] = useState(INITIAL_QUESTIONS);
 
-  // ለሁሉም አዲስ እና ነባር ተጠቃሚዎች የሚታዩ የጥያቄዎችና የመልሶች ስብስብ
-  const [questions, setQuestions] = useState([
-    { 
-      id: '1', 
-      title: 'ቃልን በጸሎትና በስግደት እንዴት መጠበቅ እንችላለን?', 
-      author: 'ዮሐንስ ተስፋዬ', 
-      date: 'ጥቅምት 2017', 
-      answered: true, 
-      answer: 'ቃለ እግዚአብሔርን ሁልጊዜ በማንበብ፣ በመጸለይ እና በስግደት መጠበቅ ይቻላል።' 
-    },
-    { 
-      id: '2', 
-      title: 'የግቢ ጉባኤው የሳምንት መርሃ ግብር ሰዓት ስንት ነው?', 
-      author: 'ማርታ አለሙ', 
-      date: 'ትናንት', 
-      answered: false, 
-      answer: '' 
-    },
-    { 
-      id: '3', 
-      title: 'በካምፓስ ውስጥ የህይወት ፈተና ሲያጋጥመን የሚረዱ መጻሕፍት የትኞቹ ናቸው?', 
-      author: 'አቤል ከበደ', 
-      date: 'ከ 3 ቀን በፊት', 
-      answered: true, 
-      answer: 'የአባቶች ምክር እና የህይወት መመሪያዎችን የያዙ ኦርቶዶክሳዊ መጻሕፍትን ከግቢ ጉባኤው ቤተ መጻሕፍት ማግኘት ይችላሉ።' 
-    }
-  ]);
+  const pending = questions.filter((q) => !q.answered);
 
-  // በ Google አካውንት የመግባት ሂደት (Login)
+  // ማስመሰያ መግቢያ (እውነተኛ የ Google Login አይደለም)
   const handleGoogleLogin = () => {
-    // እውነተኛ የ Google አካውንት መረጃ ማስመሰያ
-    const mockGoogleUser = {
-      name: 'ተማሪ/አባል',
-      email: 'user@gmail.com',
-    };
-    setUserProfile(mockGoogleUser);
+    setUserProfile({ name: 'ተማሪ/አባል', email: 'user@gmail.com' });
     Alert.alert('ተሳክቷል', 'በ Google አካውንትዎ በስኬት ገብተዋል!');
   };
 
-  // አዲስ ጥያቄ መላኪያ
   const handlePostQuestion = () => {
     if (!questionText.trim()) {
       Alert.alert('ትኩረት', 'እባክዎን ጥያቄዎን ያስገቡ!');
       return;
     }
-
     const newQ = {
       id: Date.now().toString(),
-      title: questionText,
+      title: questionText.trim(),
       author: userProfile?.name || 'የግቢ ጉባኤ አባል',
       date: 'አሁን',
       answered: false,
-      answer: ''
+      answer: '',
     };
-
     setQuestions([newQ, ...questions]);
     setQuestionText('');
     Alert.alert('ተልኳል', 'ጥያቄዎ በስኬት ተመዝግቧል! እሁድ በመምህራን መልስ ይሰጥበታል።');
-    setActiveTab('tiyakewoch'); // ወደ ጥያቄዎች ዝርዝር ገጽ ይመልሰዋል
+    setActiveTab('tiyakewoch');
   };
 
   return (
-    <View style={styles.container}>
-      
-      {/* 1. ዋናው የይዘት ማሳያ ክፍል */}
-      <View style={styles.mainContent}>
-        
-        {/* ሀ. ጥያቄዎች Tab - ሁሉም ሰው የቀደሙ ጥያቄዎችን የሚያይበት */}
-        {activeTab === 'tiyakewoch' && (
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <View style={styles.topBanner}>
-              <Text style={styles.bannerTitle}>ጥያቄ ይጠይቁ - መልስ ያግኙ</Text>
-              <Text style={styles.bannerSub}>ጥያቄዎች በመምህራን እሁድ እሁድ ይመለሳሉ!</Text>
+    <SafeAreaView style={styles.container} edges={['left', 'right', 'bottom']}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
+        <View style={styles.banner}>
+          <View style={styles.bannerIcon}>
+            <MaterialCommunityIcons name="comment-question-outline" size={32} color="#FFD76A" />
+          </View>
+          <Text style={styles.bannerTitle}>ጥያቄ ይጠይቁ - መልስ ያግኙ</Text>
+          <View style={styles.bannerLine} />
+          <Text style={styles.bannerSub}>ጥያቄዎች በመምህራን እሁድ እሁድ ይመለሳሉ!</Text>
+        </View>
+
+        {activeTab === 'tiyakewoch' &&
+          questions.map((item) => (
+            <QuestionCard key={item.id} item={item}>
+              {item.answered ? (
+                <View style={styles.answerBox}>
+                  <Text style={styles.answerHeader}>💡 የመምህራን መልስ፦</Text>
+                  <Text style={styles.answerBody}>{item.answer}</Text>
+                </View>
+              ) : (
+                <Text style={styles.pendingText}>⏳ ጥያቄው ተመዝግቧል (እሁድ በመምህራን ይመለሳል)</Text>
+              )}
+            </QuestionCard>
+          ))}
+
+        {activeTab === 'teyik' &&
+          (!userProfile ? (
+            <LoginCard
+              icon="account-question-outline"
+              title="እባክዎን ይግቡ"
+              text="ጥያቄ ለመጠየቅ አሊያም ለሌሎች መልስ ለመስጠት እባክዎን በ Google አካውንትዎ ይግቡ።"
+              onPress={handleGoogleLogin}
+            />
+          ) : (
+            <View style={styles.formCard}>
+              <Text style={styles.formTitle}>ጥያቄዎን እዚህ ይጻፉ...</Text>
+              <TextInput
+                style={styles.textArea}
+                multiline
+                maxLength={500}
+                placeholder="ጥያቄዎትን በግልጽ ያስገቡ..."
+                placeholderTextColor="#999"
+                value={questionText}
+                onChangeText={setQuestionText}
+              />
+              <Text style={styles.counter}>{questionText.length} / 500</Text>
+              <TouchableOpacity style={styles.primaryBtn} onPress={handlePostQuestion}>
+                <MaterialCommunityIcons name="send" size={18} color="#FFF" />
+                <Text style={styles.primaryBtnText}>ጥያቄውን ላክ</Text>
+              </TouchableOpacity>
             </View>
+          ))}
 
-            {questions.map((item) => (
-              <View key={item.id} style={styles.questionCard}>
-                <Text style={styles.qTitle}>{item.title}</Text>
-                <Text style={styles.qMeta}>በ {item.author} • {item.date}</Text>
-                
-                {item.answered ? (
-                  <View style={styles.answerContainer}>
-                    <Text style={styles.answerHeader}>💡 የመምህራን መልስ፦</Text>
-                    <Text style={styles.answerBody}>{item.answer}</Text>
-                  </View>
-                ) : (
-                  <View style={styles.pendingContainer}>
-                    <Text style={styles.pendingText}>⏳ ጥያቄው ተመዝግቧል (እሁድ በመምህራን ይመለሳል)</Text>
-                  </View>
-                )}
-              </View>
-            ))}
-          </ScrollView>
-        )}
+        {activeTab === 'melis' &&
+          (!userProfile ? (
+            <LoginCard
+              icon="shield-account-outline"
+              title="የመምህራን መግቢያ"
+              text="ያልተመለሱ ጥያቄዎችን ለመመለስ በ Google አካውንትዎ ይግቡ።"
+              onPress={handleGoogleLogin}
+            />
+          ) : (
+            <>
+              <Text style={styles.sectionTitle}>ያልተመለሱ ጥያቄዎች (እሁድ የሚመለሱ)</Text>
+              {pending.length === 0 ? (
+                <Text style={styles.emptyText}>ሁሉም ጥያቄዎች ተመልሰዋል!</Text>
+              ) : (
+                pending.map((item) => (
+                  <QuestionCard key={item.id} item={item}>
+                    <TouchableOpacity
+                      style={styles.primaryBtn}
+                      onPress={() => Alert.alert('መምህር', 'መልስ መስጫ ሳጥን እሁድ ይከፈታል')}
+                    >
+                      <Text style={styles.primaryBtnText}>መልስ ስጥ (እሁድ)</Text>
+                    </TouchableOpacity>
+                  </QuestionCard>
+                ))
+              )}
+            </>
+          ))}
+      </ScrollView>
 
-        {/* ለ. ጠይቅ Tab - ጥያቄ መጠየቂያ */}
-        {activeTab === 'teyik' && (
-          <View style={styles.centerContainer}>
-            {!userProfile ? (
-              /* ገና ካልገባ የ Google መግቢያ ያሳያል */
-              <View style={styles.authCard}>
-                <MaterialCommunityIcons name="google" size={48} color={tc('#EA4335')} />
-                <Text style={styles.authTitle}>እባክዎን ይግቡ</Text>
-                <Text style={styles.authSub}>
-                  ጥያቄ ለመጠየቅ አሊያም ለሌሎች መልስ ለመስጠት እባክዎን በ Google አካውንትዎ ይግቡ።
-                </Text>
-                <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin}>
-                  <MaterialCommunityIcons name="google" size={20} color={tc('#004D40')} />
-                  <Text style={styles.googleButtonText}>በ Google ይጠቀሙ</Text>
-                </TouchableOpacity>
+      <View style={styles.tabBar}>
+        {TABS.map((tab) => {
+          const active = activeTab === tab.key;
+          return (
+            <TouchableOpacity
+              key={tab.key}
+              style={styles.tabItem}
+              onPress={() => setActiveTab(tab.key)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+            >
+              <View style={[styles.tabPill, active && styles.tabPillActive]}>
+                <MaterialCommunityIcons name={tab.icon} size={22} color={active ? '#FFD76A' : '#888'} />
               </View>
-            ) : (
-              /* አንዴ ከገባ ቀጥታ ጥያቄ መጻፊያው ይከፈታል */
-              <View style={styles.formCard}>
-                <Text style={styles.formTitle}>ጥያቄዎን እዚህ ይጻፉ...</Text>
-                <TextInput
-                  style={styles.textArea}
-                  multiline
-                  placeholder="ጥያቄዎትን በግልጽ ያስገቡ..."
-                  value={questionText}
-                  onChangeText={setQuestionText}
-                />
-                <TouchableOpacity style={styles.submitButton} onPress={handlePostQuestion}>
-                  <Text style={styles.submitButtonText}>ጥያቄውን ላክ</Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          </View>
-        )}
-
-        {/* ሐ. መልስ Tab - የመምህራን መግቢያና መመለሻ */}
-        {activeTab === 'melis' && (
-          <View style={styles.centerContainer}>
-            {!userProfile ? (
-              /* ገና ካልገባ የ Google መግቢያ ያሳያል */
-              <View style={styles.authCard}>
-                <MaterialCommunityIcons name="shield-account" size={48} color={tc('#004D40')} />
-                <Text style={styles.authTitle}>የመምህራን መግቢያ</Text>
-                <Text style={styles.authSub}>
-                  ያልተመለሱ ጥያቄዎችን ለመመለስ በ Google አካውንትዎ ይግቡ።
-                </Text>
-                <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin}>
-                  <MaterialCommunityIcons name="google" size={20} color={tc('#004D40')} />
-                  <Text style={styles.googleButtonText}>በ Google ይጠቀሙ</Text>
-                </TouchableOpacity>
-              </View>
-            ) : (
-              /* አንዴ ከተገባ ያልተመለሱ ጥያቄዎችን አደርድሮ ያሳያል */
-              <ScrollView style={{ width: '100%' }}>
-                <Text style={styles.sectionTitle}>ያልተመለሱ ጥያቄዎች (እሁድ የሚመለሱ)</Text>
-                {questions.filter(q => !q.answered).length === 0 ? (
-                  <Text style={styles.emptyText}>ሁሉም ጥያቄዎች ተመልሰዋል!</Text>
-                ) : (
-                  questions.filter(q => !q.answered).map((item) => (
-                    <View key={item.id} style={styles.questionCard}>
-                      <Text style={styles.qTitle}>{item.title}</Text>
-                      <TouchableOpacity 
-                        style={styles.replyButton}
-                        onPress={() => Alert.alert('መምህር', 'መልስ መስጫ ሳጥን እሁድ ይከፈታል')}
-                      >
-                        <Text style={styles.replyButtonText}>መልስ ስጥ (እሁድ)</Text>
-                      </TouchableOpacity>
-                    </View>
-                  ))
-                )}
-              </ScrollView>
-            )}
-          </View>
-        )}
-
+              <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{tab.label}</Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
-
-      {/* 2. የታችኛው አዝራሮች (Bottom Navigation Bar) */}
-      <View style={styles.bottomTabBar}>
-        
-        <TouchableOpacity 
-          style={styles.tabItem} 
-          onPress={() => setActiveTab('tiyakewoch')}
-        >
-          <MaterialCommunityIcons 
-            name="chat-question-outline" 
-            size={24} 
-            color={activeTab === 'tiyakewoch' ? '#004D40' : '#888'} 
-          />
-          <Text style={[styles.tabLabel, activeTab === 'tiyakewoch' && styles.activeTabLabel]}>
-            ጥያቄዎች
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity 
-          style={styles.tabItem} 
-          onPress={() => setActiveTab('teyik')}
-        >
-          <MaterialCommunityIcons 
-            name="plus-box-outline" 
-            size={24} 
-            color={activeTab === 'teyik' ? '#004D40' : '#888'} 
-          />
-          <Text style={[styles.tabLabel, activeTab === 'teyik' && styles.activeTabLabel]}>
-            ጠይቅ
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity 
-          style={styles.tabItem} 
-          onPress={() => setActiveTab('melis')}
-        >
-          <MaterialCommunityIcons 
-            name="account-check-outline" 
-            size={24} 
-            color={activeTab === 'melis' ? '#004D40' : '#888'} 
-          />
-          <Text style={[styles.tabLabel, activeTab === 'melis' && styles.activeTabLabel]}>
-            መልስ
-          </Text>
-        </TouchableOpacity>
-
-      </View>
-
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
-  mainContent: { flex: 1, padding: 14 },
-  topBanner: { backgroundColor: '#004D40', padding: 16, borderRadius: 16, marginBottom: 14 },
-  bannerTitle: { color: '#FFF', fontSize: 16, fontWeight: 'bold' },
-  bannerSub: { color: '#E0F2F1', fontSize: 12, marginTop: 4 },
-  questionCard: { backgroundColor: '#FFF', padding: 16, borderRadius: 16, marginBottom: 12, borderWidth: 1, borderColor: '#EFEFEF', elevation: 1 },
-  qTitle: { fontSize: 14, fontWeight: 'bold', color: '#222', lineHeight: 20 },
-  qMeta: { fontSize: 11, color: '#777', marginTop: 6 },
-  answerContainer: { marginTop: 10, backgroundColor: '#F0F7F4', padding: 12, borderRadius: 10, borderLeftWidth: 3, borderLeftColor: '#004D40' },
-  answerHeader: { fontWeight: 'bold', fontSize: 12, color: '#004D40' },
-  answerBody: { fontSize: 12, color: '#333', marginTop: 4, lineHeight: 18 },
-  pendingContainer: { marginTop: 10, backgroundColor: '#FFF8E1', padding: 8, borderRadius: 8 },
-  pendingText: { fontSize: 11, color: '#B71C1C', fontWeight: '500' },
-  centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  authCard: { backgroundColor: '#FFF', padding: 24, borderRadius: 20, alignItems: 'center', width: '100%', elevation: 2 },
-  authTitle: { fontSize: 18, fontWeight: 'bold', color: '#111', marginTop: 12 },
-  authSub: { fontSize: 12, color: '#666', textAlign: 'center', marginVertical: 12, lineHeight: 18 },
-  googleButton: { backgroundColor: '#E0F2F1', paddingVertical: 12, paddingHorizontal: 20, borderRadius: 12, flexDirection: 'row', alignItems: 'center', marginTop: 10 },
-  googleButtonText: { fontWeight: 'bold', color: '#004D40', marginLeft: 8 },
-  formCard: { backgroundColor: '#FFF', padding: 18, borderRadius: 16, width: '100%', flex: 1 },
-  formTitle: { fontSize: 15, fontWeight: 'bold', color: '#004D40', marginBottom: 12 },
-  textArea: { borderWidth: 1, borderColor: '#DDD', borderRadius: 12, padding: 12, height: 140, textAlignVertical: 'top', marginBottom: 16, backgroundColor: '#FAFAFA' },
-  submitButton: { backgroundColor: '#004D40', padding: 14, borderRadius: 12, alignItems: 'center' },
-  submitButtonText: { color: '#FFF', fontWeight: 'bold', fontSize: 14 },
+  content: { padding: 16, paddingBottom: 24 },
+
+  banner: {
+    backgroundColor: '#004D40', borderRadius: 22, borderWidth: 1.5, borderColor: '#D4A82C',
+    alignItems: 'center', padding: 20, marginBottom: 16,
+  },
+  bannerIcon: {
+    width: 60, height: 60, borderRadius: 30, borderWidth: 1.5, borderColor: '#FFD76A',
+    alignItems: 'center', justifyContent: 'center',
+  },
+  bannerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold', marginTop: 10, textAlign: 'center' },
+  bannerLine: { width: 50, height: 2, backgroundColor: '#D4A82C', marginVertical: 8 },
+  bannerSub: { color: '#CDE5E0', fontSize: 13, textAlign: 'center' },
+
+  card: {
+    backgroundColor: '#FFFFFF', borderRadius: 18, padding: 16, marginBottom: 14,
+    borderLeftWidth: 5, borderLeftColor: '#004D40', elevation: 3,
+  },
+  cardPending: { borderLeftColor: '#D4A82C' },
+  authorRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+  avatar: {
+    width: 40, height: 40, borderRadius: 20, backgroundColor: '#E4F2F1',
+    alignItems: 'center', justifyContent: 'center', marginRight: 10,
+  },
+  avatarText: { color: '#004D40', fontSize: 16, fontWeight: 'bold' },
+  author: { fontSize: 13, fontWeight: 'bold', color: '#222' },
+  date: { fontSize: 11, color: '#777', marginTop: 2 },
+  status: { borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 },
+  statusDone: { backgroundColor: '#E4F2F1' },
+  statusWait: { backgroundColor: '#FFF3CD' },
+  statusText: { fontSize: 11, fontWeight: 'bold' },
+  statusTextDone: { color: '#004D40' },
+  statusTextWait: { color: '#856404' },
+  qTitle: { fontSize: 16, fontWeight: '800', color: '#111111', lineHeight: 25 },
+  answerBox: { marginTop: 12, backgroundColor: '#F0F7F4', borderRadius: 14, padding: 14 },
+  answerHeader: { fontSize: 13, fontWeight: 'bold', color: '#004D40' },
+  answerBody: { fontSize: 14, color: '#333', lineHeight: 23, marginTop: 6 },
+  pendingText: { fontSize: 12, color: '#856404', marginTop: 10 },
+
+  authCard: { backgroundColor: '#FFFFFF', borderRadius: 22, padding: 24, alignItems: 'center', elevation: 3 },
+  authIcon: {
+    width: 76, height: 76, borderRadius: 38, backgroundColor: '#E4F2F1',
+    alignItems: 'center', justifyContent: 'center',
+  },
+  authTitle: { fontSize: 19, fontWeight: 'bold', color: '#111111', marginTop: 14 },
+  authSub: { fontSize: 13, color: '#4F6661', textAlign: 'center', lineHeight: 21, marginTop: 8 },
+
+  formCard: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 16, elevation: 3 },
+  formTitle: { fontSize: 16, fontWeight: 'bold', color: '#004D40', marginBottom: 12 },
+  textArea: {
+    borderWidth: 1, borderColor: '#DDD', borderRadius: 14, padding: 12, minHeight: 150,
+    textAlignVertical: 'top', backgroundColor: '#FAF9F6', color: '#222', fontSize: 15,
+  },
+  counter: { alignSelf: 'flex-end', fontSize: 11, color: '#777', marginTop: 6 },
+  primaryBtn: {
+    flexDirection: 'row', alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center',
+    backgroundColor: '#004D40', borderRadius: 26, paddingVertical: 13, marginTop: 14,
+  },
+  primaryBtnText: { color: '#FFF', fontWeight: 'bold', fontSize: 14, marginLeft: 8 },
   sectionTitle: { fontSize: 15, fontWeight: 'bold', color: '#004D40', marginBottom: 12 },
   emptyText: { textAlign: 'center', color: '#888', marginTop: 30 },
-  replyButton: { backgroundColor: '#004D40', padding: 10, borderRadius: 8, marginTop: 10, alignItems: 'center' },
-  replyButtonText: { color: '#FFF', fontWeight: 'bold', fontSize: 12 },
-  bottomTabBar: { flexDirection: 'row', height: 62, backgroundColor: '#FFF', borderTopWidth: 1, borderTopColor: '#ECECEC', justifyContent: 'space-around', alignItems: 'center' },
-  tabItem: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+
+  tabBar: {
+    flexDirection: 'row', backgroundColor: '#FFFFFF', paddingVertical: 8,
+    borderTopWidth: 1, borderTopColor: '#ECECEC',
+  },
+  tabItem: { flex: 1, alignItems: 'center' },
+  tabPill: { paddingHorizontal: 18, paddingVertical: 4, borderRadius: 18 },
+  tabPillActive: { backgroundColor: '#004D40' },
   tabLabel: { fontSize: 11, color: '#888', marginTop: 3 },
-  activeTabLabel: { color: '#004D40', fontWeight: 'bold' },
+  tabLabelActive: { color: '#004D40', fontWeight: 'bold' },
 });

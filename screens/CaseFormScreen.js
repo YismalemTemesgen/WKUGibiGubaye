@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  StyleSheet,
   Text,
   View,
   TextInput,
@@ -37,6 +36,43 @@ const makeCaseId = () => {
   for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
   return `CASE-${id}`;
 };
+
+/* A white card that groups related inputs */
+function Section({ icon, title, children }) {
+  return (
+    <View style={styles.section}>
+      <View style={styles.sectionHeader}>
+        <View style={styles.sectionIcon}>
+          <MaterialCommunityIcons name={icon} size={20} color={tc('#004D40')} />
+        </View>
+        <Text style={styles.sectionTitle}>{title}</Text>
+      </View>
+      {children}
+    </View>
+  );
+}
+
+/* Label + icon + text input */
+function Field({ label, icon, required, multiline, style, ...inputProps }) {
+  return (
+    <View style={[styles.inputGroup, style]}>
+      <Text style={styles.label}>
+        {label}
+        {required && <Text style={styles.required}> *</Text>}
+      </Text>
+      <View style={[styles.inputBox, multiline && styles.inputBoxMultiline]}>
+        <MaterialCommunityIcons name={icon} size={20} color={tc('#00796B')} />
+        <TextInput
+          style={[styles.input, multiline && styles.textArea]}
+          placeholderTextColor="#999"
+          multiline={multiline}
+          textAlignVertical={multiline ? 'top' : 'center'}
+          {...inputProps}
+        />
+      </View>
+    </View>
+  );
+}
 
 export default function CaseFormScreen({ navigation }) {
   const [fullName, setFullName] = useState('');
@@ -116,7 +152,6 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
       });
 
       const data = await response.json();
-      console.log('Telegram API Response:', data);
 
       if (response.ok && data.ok) {
         setReceipt({
@@ -134,7 +169,7 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
         );
       }
     } catch (error) {
-      console.error('Network Error:', error);
+      console.log('Network Error:', error.message);
       Alert.alert('Network Error', 'የኔትወርክ ችግር አጋጥሟል። እባክዎን የኢንተርኔት ግንኙነትዎን ያረጋግጡ።');
     } finally {
       setLoading(false);
@@ -153,11 +188,7 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
 
         <View style={styles.cardWrap}>
           <View style={styles.cardHeader}>
-            <Image
-              source={require('../assets/wku-logo.jpg')}
-              style={styles.cardLogo}
-              resizeMode="contain"
-            />
+            <Image source={require('../assets/wku-logo.jpg')} style={styles.cardLogo} resizeMode="contain" />
             <View>
               <Text style={styles.cardOrg}>የወልቂጤ ዩኒቨርሲቲ</Text>
               <Text style={styles.cardOrgSub}>GIBI GUBAYE • ዕቅበተ እምነት</Text>
@@ -185,7 +216,7 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.submitBtn} onPress={() => setReceipt(null)}>
-            <MaterialCommunityIcons name="plus" size={18} color={tc('#FFF')} style={{ marginRight: 6 }} />
+            <MaterialCommunityIcons name="plus" size={18} color="#FFF" />
             <Text style={styles.submitBtnText}>አዲስ ኬዝ</Text>
           </TouchableOpacity>
         </View>
@@ -195,145 +226,80 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
 
   /* ───────────── የኬዝ መመዝገቢያ ፎርም ───────────── */
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-      {/* Name Input */}
-      <View style={styles.inputGroup}>
-        <Text style={styles.label}>ስም <Text style={styles.required}>*</Text></Text>
-        <TextInput
-          style={styles.input}
-          placeholder="ሙሉ ስም ያስገቡ"
-          placeholderTextColor="#999"
-          value={fullName}
-          onChangeText={setFullName}
-        />
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.scrollContent}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
+    >
+      <View style={styles.banner}>
+        <MaterialCommunityIcons name="shield-check-outline" size={38} color="#FFD76A" />
+        <Text style={styles.bannerTitle}>ዕቅበተ እምነት</Text>
+        <Text style={styles.bannerSub}>ስለኬዙ አስፈላጊ ነው ብለው የሚያስቡትን ገለጻ ያስገቡ ወይም ለርስዎ የነገርዎትን ከሰውም ከሆነ የሰሙትን በሚመችዎት መልኩ ይጻፉልን  (ሃይማኖታዊ ነው ወይስ ሱስ ወይም ጭንቀት፣ መቸገር ምናምን    ሃይማኖታዊ ከሆነ ኬዙን ለመቀየር እያሰበ ያለውን ወይም የቀረበውን ሰው መጥቀስ እንዳይረሱ)  
+የራሱ እና የ family background, ኮርስ እና አንድነት ጉባኤ ተሳትፎ፣ የጓደኞቹ ሁኔታ... 
+እባክዎ ትክክለኛ እና የተሟላ ዝርዝሮችን ያስገቡ </Text>
       </View>
 
-      {/* Batch Radio Buttons */}
-      <View style={styles.inputGroup}>
-        <Text style={styles.label}>Batch <Text style={styles.required}>*</Text></Text>
+      <Section icon="account-outline" title="የግል መረጃ">
+        <Field label="ስም" icon="account" required placeholder="ሙሉ ስም ያስገቡ" value={fullName} onChangeText={setFullName} />
+        <Field label="Phone Number" icon="phone" placeholder="09..." keyboardType="phone-pad" value={phoneNumber} onChangeText={setPhoneNumber} />
+        <Field label="Telegram Username" icon="send-circle-outline" placeholder="@username" autoCapitalize="none" value={telegramUsername} onChangeText={setTelegramUsername} />
+      </Section>
+
+      <Section icon="school-outline" title="የትምህርት መረጃ">
+        <Text style={styles.label}>
+          Batch<Text style={styles.required}> *</Text>
+        </Text>
         <View style={styles.batchGrid}>
           {batches.map((batch) => {
             const isSelected = selectedBatch === batch;
             return (
               <TouchableOpacity
                 key={batch}
-                style={[styles.radioCard, isSelected && styles.radioCardSelected]}
+                style={[styles.chip, isSelected && styles.chipSelected]}
                 onPress={() => setSelectedBatch(batch)}
                 activeOpacity={0.7}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: isSelected }}
               >
-                <MaterialCommunityIcons
-                  name={isSelected ? 'radiobox-marked' : 'radiobox-blank'}
-                  size={20}
-                  color={isSelected ? '#004D40' : '#777'}
-                />
-                <Text style={[styles.radioText, isSelected && styles.radioTextSelected]}>
-                  {batch}
-                </Text>
+                {isSelected && <MaterialCommunityIcons name="check-circle" size={18} color="#FFD76A" />}
+                <Text style={[styles.chipText, isSelected && styles.chipTextSelected]}>{batch}</Text>
               </TouchableOpacity>
             );
           })}
         </View>
-      </View>
+        <Field label="Department" icon="book-open-variant" placeholder="ትምህርት ክፍል" value={department} onChangeText={setDepartment} />
+        <Field label="Section" icon="account-group-outline" placeholder="ሴክሽን" value={section} onChangeText={setSection} />
+        <Field label="Dormitory (Campus, Building, Room)" icon="home-outline" placeholder="Main Campus, Block 5, Room 214" value={dormitory} onChangeText={setDormitory} />
+      </Section>
 
-      {/* Department and Section in Row */}
-      <View style={styles.rowInputs}>
-        <View style={[styles.inputGroup, { flex: 1, marginRight: 8 }]}>
-          <Text style={styles.label}>Department</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="ትምህርት ክፍል"
-            placeholderTextColor="#999"
-            value={department}
-            onChangeText={setDepartment}
-          />
-        </View>
-
-        <View style={[styles.inputGroup, { flex: 1, marginLeft: 8 }]}>
-          <Text style={styles.label}>Section</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="ሴክሽን"
-            placeholderTextColor="#999"
-            value={section}
-            onChangeText={setSection}
-          />
-        </View>
-      </View>
-
-      {/* Dormitory Input */}
-      <View style={styles.inputGroup}>
-        <Text style={styles.label}>Dormitory (Campus, Building and Dorm Number)</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="e.g. Main Campus, Block 5, Room 214"
-          placeholderTextColor="#999"
-          value={dormitory}
-          onChangeText={setDormitory}
-        />
-      </View>
-
-      {/* Phone and Telegram in Row */}
-      <View style={styles.rowInputs}>
-        <View style={[styles.inputGroup, { flex: 1, marginRight: 8 }]}>
-          <Text style={styles.label}>Phone Number</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="09..."
-            placeholderTextColor="#999"
-            keyboardType="phone-pad"
-            value={phoneNumber}
-            onChangeText={setPhoneNumber}
-          />
-        </View>
-
-        <View style={[styles.inputGroup, { flex: 1, marginLeft: 8 }]}>
-          <Text style={styles.label}>Telegram Username</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="@username"
-            placeholderTextColor="#999"
-            value={telegramUsername}
-            onChangeText={setTelegramUsername}
-          />
-        </View>
-      </View>
-
-      {/* Case Detail Input */}
-      <View style={styles.inputGroup}>
-        <Text style={styles.label}>Case Detail <Text style={styles.required}>*</Text></Text>
-        <TextInput
-          style={[styles.input, styles.textArea]}
-          placeholder="ስለኬዙ አስፈላጊ ነው ብለው የሚያስቡትን ገልጸው ያስገቡ..."
-          placeholderTextColor="#999"
+      <Section icon="text-box-outline" title="የኬዝ ዝርዝር">
+        <Field
+          label="Case Detail"
+          icon="pencil-outline"
+          required
           multiline
-          numberOfLines={5}
-          textAlignVertical="top"
+          placeholder="ስለኬዙ አስፈላጊ ነው ብለው የሚያስቡትን ገልጸው ያስገቡ..."
           value={caseDetail}
           onChangeText={setCaseDetail}
+          maxLength={3000}
         />
-      </View>
+        <Text style={styles.counter}>{caseDetail.length} / 3000</Text>
+      </Section>
 
-      {/* Actions */}
       <View style={styles.buttonRow}>
-        <TouchableOpacity
-          style={styles.backBtn}
-          onPress={() => navigation.goBack()}
-          disabled={loading}
-        >
+        <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()} disabled={loading}>
           <MaterialCommunityIcons name="arrow-left" size={20} color={tc('#333')} />
           <Text style={styles.backBtnText}>ተመለስ</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.submitBtn}
-          onPress={handleSubmit}
-          disabled={loading}
-        >
+        <TouchableOpacity style={[styles.submitBtn, styles.submitWide]} onPress={handleSubmit} disabled={loading}>
           {loading ? (
-            <ActivityIndicator color={tc('#FFF')} />
+            <ActivityIndicator color="#FFF" />
           ) : (
             <>
-              <MaterialCommunityIcons name="send" size={18} color={tc('#FFF')} style={{ marginRight: 6 }} />
+              <MaterialCommunityIcons name="send" size={18} color="#FFF" />
               <Text style={styles.submitBtnText}>አስገባ</Text>
             </>
           )}
@@ -345,56 +311,98 @@ ${clean(caseDetail.trim()).slice(0, 3000)}`;
 
 const styles = themedCreate({
   container: { flex: 1, backgroundColor: '#FAF9F6' },
-  scrollContent: { padding: 16 },
-  inputGroup: { marginBottom: 16 },
+  scrollContent: { padding: 16, paddingBottom: 30 },
+
+  banner: {
+    backgroundColor: '#004D40',
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: '#D4A82C',
+    alignItems: 'center',
+    padding: 18,
+    marginBottom: 16,
+  },
+  bannerTitle: { color: '#FFFFFF', fontSize: 19, fontWeight: 'bold', marginTop: 8 },
+  bannerSub: { color: '#CDE5E0', fontSize: 12, marginTop: 6, textAlign: 'center' },
+
+  section: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 16,
+    marginBottom: 16,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+  },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
+  sectionIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 12,
+    backgroundColor: '#E4F2F1',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+  sectionTitle: { fontSize: 16, fontWeight: '800', color: '#004D40' },
+
+  inputGroup: { marginBottom: 14 },
   label: { fontSize: 13, fontWeight: 'bold', color: '#333', marginBottom: 6 },
   required: { color: '#D32F2F' },
-  input: {
-    backgroundColor: '#FFF',
+  inputBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FAF9F6',
     borderWidth: 1,
     borderColor: '#DDD',
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    fontSize: 14,
-    color: '#222',
+    borderRadius: 14,
+    paddingHorizontal: 12,
   },
-  textArea: { minHeight: 110 },
-  batchGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-  radioCard: {
+  inputBoxMultiline: { alignItems: 'flex-start', paddingTop: 12 },
+  input: { flex: 1, paddingVertical: 12, paddingHorizontal: 10, fontSize: 14, color: '#222' },
+  textArea: { minHeight: 130, paddingTop: 0 },
+  counter: { alignSelf: 'flex-end', fontSize: 11, color: '#777' },
+
+  batchGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 6 },
+  chip: {
     width: '48%',
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFF',
+    justifyContent: 'center',
     borderWidth: 1,
     borderColor: '#DDD',
-    borderRadius: 12,
-    padding: 12,
+    backgroundColor: '#FAF9F6',
+    borderRadius: 14,
+    paddingVertical: 12,
     marginBottom: 10,
   },
-  radioCardSelected: { borderColor: '#004D40', backgroundColor: '#E0F2F1' },
-  radioText: { marginLeft: 8, fontSize: 13, color: '#444' },
-  radioTextSelected: { color: '#004D40', fontWeight: 'bold' },
-  rowInputs: { flexDirection: 'row', justifyContent: 'space-between' },
-  buttonRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10, marginBottom: 30 },
+  chipSelected: { backgroundColor: '#004D40', borderColor: '#004D40' },
+  chipText: { fontSize: 13, color: '#444' },
+  chipTextSelected: { color: '#FFF', fontWeight: 'bold', marginLeft: 6 },
+
+  buttonRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10, marginBottom: 20 },
   backBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#EAEAEA',
     paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 25,
+    paddingVertical: 14,
+    borderRadius: 28,
   },
   backBtnText: { marginLeft: 6, fontWeight: 'bold', color: '#333' },
   submitBtn: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: '#004D40',
     paddingHorizontal: 28,
-    paddingVertical: 12,
-    borderRadius: 25,
+    paddingVertical: 14,
+    borderRadius: 28,
   },
-  submitBtnText: { color: '#FFF', fontWeight: 'bold', fontSize: 15 },
+  submitWide: { flex: 1, marginLeft: 12 },
+  submitBtnText: { color: '#FFF', fontWeight: 'bold', fontSize: 15, marginLeft: 6 },
 
   /* Case card */
   successBox: {
@@ -415,10 +423,6 @@ const styles = themedCreate({
     paddingHorizontal: 20,
     alignItems: 'center',
     elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
   },
   cardHeader: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginBottom: 18 },
   cardLogo: { width: 44, height: 44, borderRadius: 22, marginRight: 10 },

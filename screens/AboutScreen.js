@@ -1,150 +1,127 @@
 import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { Text, View, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { themedCreate, tc } from '../ThemeContext';
 
+function OptionCard({ icon, title, subtitle, onPress }) {
+  return (
+    <TouchableOpacity style={styles.card} activeOpacity={0.75} onPress={onPress} accessibilityRole="button">
+      <View style={styles.iconBox}>
+        <MaterialCommunityIcons name={icon} size={30} color={tc('#004D40')} />
+      </View>
+      <View style={styles.textWrap}>
+        <Text style={styles.cardTitle}>{title}</Text>
+        <Text style={styles.cardSubtitle}>{subtitle}</Text>
+      </View>
+      <View style={styles.arrowCircle}>
+        <MaterialCommunityIcons name="chevron-right" size={20} color={tc('#004D40')} />
+      </View>
+    </TouchableOpacity>
+  );
+}
+
 export default function AboutScreen({ navigation }) {
   return (
-    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-      
-      {/* Top Banner */}
-      <View style={styles.bannerCard}>
-        <View style={styles.bannerIconBox}>
-          <MaterialCommunityIcons name="information-outline" size={28} color={tc('#FFF')} />
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.banner}>
+        <View style={styles.bannerIcon}>
+          <MaterialCommunityIcons name="information-outline" size={32} color="#FFD76A" />
         </View>
-        <View style={styles.bannerTextContainer}>
-          <Text style={styles.bannerTitle}>ስለ ወልቂጤ ዩኒቨርሲቲ እና ስለ ግቢ ጉባኤያችን</Text>
-          <Text style={styles.bannerSubtitle}>እባክዎ ማወቅ የሚፈልጉትን ይምረጡ::</Text>
-        </View>
+        <Text style={styles.bannerTitle}>ስለ ወልቂጤ ዩኒቨርሲቲ እና ስለ ግቢ ጉባኤያችን</Text>
+        <View style={styles.bannerLine} />
+        <Text style={styles.bannerSub}>እባክዎ ማወቅ የሚፈልጉትን ይምረጡ።</Text>
       </View>
 
-    {/* Option 1 Card */}
-    <TouchableOpacity 
-      style={styles.optionCard}
-      activeOpacity={0.7}
-      onPress={() => navigation.navigate('WolkiteInfo')} // <-- እዚህ ጋር ነው የሚቀየረው!
-    >
-        <View style={styles.cardLeft}>
-          <View style={styles.iconCircle}>
-            <MaterialCommunityIcons name="office-building" size={24} color={tc('#FFF')} />
-          </View>
-          <View style={styles.cardTextContainer}>
-            <Text style={styles.optionLabel}>አማራጭ 1</Text>
-            <Text style={styles.optionTitle}>ስለ ወልቂጤ ዩኒቨርሲቲ</Text>
-            <Text style={styles.optionSubtitle}>About Wolkite University</Text>
-          </View>
-        </View>
-        <MaterialCommunityIcons name="chevron-right" size={24} color={tc('#008744')} />
-      </TouchableOpacity>
-
-      {/* Option 2 Card */}
-      <TouchableOpacity 
-        style={styles.optionCard} 
-        activeOpacity={0.7}
-        onPress={() => Alert.alert('ግቢ ጉባኤያችን', 'ስለ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ የሚገልጽ ዝርዝር መረጃ በቅርብ ቀን ይዘጋጃል!')}
-      >
-        <View style={styles.cardLeft}>
-          <View style={styles.iconCircle}>
-            <MaterialCommunityIcons name="church" size={24} color={tc('#FFF')} />
-          </View>
-          <View style={styles.cardTextContainer}>
-            <Text style={styles.optionLabel}>አማራጭ 2</Text>
-            <Text style={styles.optionTitle}>ስለ ግቢ ጉባኤያችን በአጭሩ</Text>
-            <Text style={styles.optionSubtitle}>About Our Gibi Gubaye</Text>
-          </View>
-        </View>
-        <MaterialCommunityIcons name="chevron-right" size={24} color={tc('#008744')} />
-      </TouchableOpacity>
-
+      <OptionCard
+        icon="office-building"
+        title="ስለ ወልቂጤ ዩኒቨርሲቲ"
+        subtitle="About Wolkite University"
+        onPress={() => navigation.navigate('WolkiteInfo')}
+      />
+      <OptionCard
+        icon="church"
+        title="ስለ ግቢ ጉባኤያችን በአጭሩ"
+        subtitle="About Our Gibi Gubaye"
+        onPress={() =>
+          Alert.alert('ግቢ ጉባኤያችን', 'ስለ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ የሚገልጽ ዝርዝር መረጃ በቅርብ ቀን ይዘጋጃል!')
+        }
+      />
     </ScrollView>
   );
 }
 
 const styles = themedCreate({
-  container: {
-    flex: 1,
-    backgroundColor: '#FAF9F5',
-    padding: 16,
-  },
-  // Banner Styles
-  bannerCard: {
-    backgroundColor: '#008744',
-    borderRadius: 20,
-    padding: 18,
-    flexDirection: 'row',
+  container: { flex: 1, backgroundColor: '#FAF9F6' },
+  content: { padding: 16, paddingBottom: 30 },
+
+  banner: {
+    backgroundColor: '#004D40',
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: '#D4A82C',
     alignItems: 'center',
-    marginBottom: 20,
-    elevation: 3,
+    paddingVertical: 22,
+    paddingHorizontal: 18,
+    marginBottom: 18,
   },
-  bannerIconBox: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.4)',
+  bannerIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 1.5,
+    borderColor: '#FFD76A',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
-  },
-  bannerTextContainer: {
-    flex: 1,
   },
   bannerTitle: {
-    color: '#FFF',
-    fontSize: 17,
+    color: '#FFFFFF',
+    fontSize: 18,
     fontWeight: 'bold',
-    marginBottom: 4,
+    lineHeight: 28,
+    marginTop: 12,
+    textAlign: 'center',
   },
-  bannerSubtitle: {
-    color: '#E8F5E9',
-    fontSize: 12,
-  },
+  bannerLine: { width: 50, height: 2, backgroundColor: '#D4A82C', marginVertical: 8 },
+  bannerSub: { color: '#CDE5E0', fontSize: 13, textAlign: 'center' },
 
-  // Option Cards
-  optionCard: {
-    backgroundColor: '#FFF',
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    borderLeftWidth: 5,
+    borderLeftColor: '#D4A82C',
     padding: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    minHeight: 92,
     marginBottom: 14,
-    elevation: 1,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
   },
-  cardLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  iconCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: '#008744',
+  iconBox: {
+    width: 56,
+    height: 56,
+    borderRadius: 16,
+    backgroundColor: '#E4F2F1',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 14,
   },
-  cardTextContainer: {
-    flex: 1,
-  },
-  optionLabel: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: '#008744',
-    marginBottom: 2,
-  },
-  optionTitle: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: '#222',
-  },
-  optionSubtitle: {
-    fontSize: 12,
-    color: '#666',
-    marginTop: 2,
+  textWrap: { flex: 1, marginRight: 8 },
+  cardTitle: { fontSize: 16, fontWeight: '800', color: '#111111', lineHeight: 24 },
+  cardSubtitle: { fontSize: 12, color: '#4F6661', marginTop: 4 },
+  arrowCircle: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#E4F2F1',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
