@@ -24,15 +24,15 @@ export const DEPARTMENTS = [
 
 export const STATUS = {
   draft: { label: 'ረቂቅ', color: '#856404', bg: '#FFF3CD' },
-  completed: { label: 'ተጠናቋል', color: '#1B4F8A', bg: '#E3EEFA' },
-  handed_over: { label: 'ተረክቧል', color: '#004D40', bg: '#E0F2F1' },
+  submitted: { label: 'ገብቷል', color: '#1B4F8A', bg: '#E3EEFA' },
+  locked: { label: 'ተረጋግጧል 🔒', color: '#004D40', bg: '#E0F2F1' },
 };
 
 /** @typedef {{id:string, year:string, title:string, description:string}} HistoryMilestone */
 /**
  * @typedef {{id?:string, department:string, year_ec:number, team:string[], period:string,
  *   accomplishments:string, challenges:string, recommendations:string,
- *   status:'draft'|'completed'|'handed_over'}} DepartmentReport
+ *   status:'draft'|'submitted'|'locked'}} DepartmentReport
  */
 
 /** @type {HistoryMilestone[]} እውነተኛውን ታሪክ ከክፍሉ አግኝተው ይተኩ */
@@ -45,49 +45,40 @@ const CACHE_KEY = '@reports_cache';
 
 export async function fetchReports() {
   const { data: auth } = await supabase.auth.getSession();
-  if (!auth.session) {
-    await AsyncStorage.removeItem(CACHE_KEY);
-    return { reports: [], signedOut: true };
-  }
+  const signedOut = !auth.session;
+  // እንግዶች የተቆለፉ ሪፖርቶችን ብቻ ያያሉ (ዳታቤዙ ይወስናል)
   const { data, error } = await supabase.from('reports').select('*').order('year_ec', { ascending: false });
   if (error) {
     const cached = await AsyncStorage.getItem(CACHE_KEY);
     if (!cached) throw error;
-    return { reports: JSON.parse(cached), offline: true };
+    return { reports: JSON.parse(cached), offline: true, signedOut };
   }
-  // ረቂቆች በስልኩ ላይ አይቀመጡም
-  await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(data.filter((r) => r.status !== 'draft')));
-  return { reports: data };
+  await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(data.filter((r) => r.status === 'locked')));
+  return { reports: data, signedOut };
 }
 
-export async function fetchProfile() {
-  const { data: auth } = await supabase.auth.getSession();
-  if (!auth.session) return null;
-  const { data } = await supabase
-    .from('profiles')
-    .select('role, department')
-    .eq('user_id', auth.session.user.id)
-    .maybeSingle();
-  return data;
-}
+const DENIED = 'ይህን ለማድረግ ፈቃድ የለዎትም (403)።';
 
 const check = ({ data, error }) => {
   if (error?.code === '23505') throw new Error('የዚህ ክፍል የዚህ ዓመት ሪፖርት አስቀድሞ አለ።');
+  if (error?.code === '42501') throw new Error(DENIED);
   if (error) throw error;
-  if (!data.length) throw new Error('ይህን ሪፖርት ለመቀየር ፈቃድ የለዎትም።');
+  if (!data.length) throw new Error(DENIED);
   return data[0];
 };
+
+export async function setStatus(id, status) {
+  return check(await supabase.from('reports').update({ status }).eq('id', id).select());
+}
 
 /** @param {DepartmentReport} report */
 export async function saveReport(report) {
   const { id, status, ...fields } = report;
-  const changes = { ...fields, status, updated_at: new Date().toISOString() };
   let reportId = id;
   if (!reportId) {
-    // አዲስ ሪፖርት መጀመሪያ እንደ ረቂቅ ይገባል
-    const row = check(await supabase.from('reports').insert({ ...changes, status: 'draft' }).select());
+    const row = check(await supabase.from('reports').insert({ ...fields, status: 'draft' }).select());
     if (status === 'draft') return row;
     reportId = row.id;
   }
-  return check(await supabase.from('reports').update(changes).eq('id', reportId).select());
+  return check(await supabase.from('reports').update({ ...fields, status }).eq('id', reportId).select());
 }
