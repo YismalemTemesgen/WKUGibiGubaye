@@ -82,14 +82,14 @@ export default function ChristologyScreen() {
           </Text>
 
           <View style={styles.bulletRow}>
-            <MaterialCommunityIcons name="checkbox-marked-circle" size={18} color={tc('#004D40')} style={styles.bulletIcon} />
+            <Text style={styles.diamond}>◈</Text>
             <Text style={styles.bulletText}>
               <Text style={styles.boldText}>ቀዳማዊው ልደት፡</Text> ከዘመናት አስቀድሞ ያለ እናት ከአብ ብቻ የተወለደበት ሲሆን፣ ይህ የመለኮታዊ ባሕርይ፣ ዘለዓለማዊነትንና ከአብ ጋር ያለውን የአንድነት ምሥጢር ያረጋግጣል።
             </Text>       
           </View>
 
           <View style={styles.bulletRow}>
-            <MaterialCommunityIcons name="checkbox-marked-circle" size={18} color={tc('#004D40')} style={styles.bulletIcon} />
+            <Text style={styles.diamond}>◈</Text>
             <Text style={styles.bulletText}>
               <Text style={styles.boldText}>ድኅራዊው ልደት፡</Text> በዘመኑ ፍጻሜ ያለ አባት ከእመቤታችን ከቅድስት ድንግል ማርያም የሥጋ ልደት ነው። ይህ ደግሞ እግዚአብሔር ለድኅነታችን ሲል የሰውን ባሕርይ ገንዘቡ ያደረገበትን ሥጋዌ ምሥጢር ያስረዳል።
             </Text>
@@ -295,5 +295,22 @@ const styles = themedCreate({
     color: '#333333', 
     flex: 1, 
     lineHeight: 22 
-  }
+  },
+  /* salvation-fonts */
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  scrollContainer: { paddingHorizontal: 16, paddingTop: 24, paddingBottom: 48 },
+  mainTitle: { fontSize: 24, lineHeight: 46, fontWeight: '600', color: '#1FA394', textAlign: 'center',
+    paddingBottom: 16, marginBottom: 30, borderBottomWidth: 1, borderBottomColor: '#E3E6E8' },
+  sectionBox: { marginBottom: 8 },
+  headingRow: { flexDirection: 'row', alignItems: 'stretch', marginTop: 18, marginBottom: 14 },
+  verticalBar: { width: 5, backgroundColor: '#1FA394', marginRight: 14 },
+  sectionHeading: { flex: 1, fontSize: 21, lineHeight: 42, fontWeight: 'bold', color: '#1B1B1B' },
+  paragraph: { fontSize: 17, lineHeight: 34, color: '#1B1B1B', textAlign: 'justify', marginBottom: 18 },
+  boldText: { fontWeight: 'bold', color: '#00796B', textDecorationLine: 'underline',
+    textDecorationStyle: 'dotted', textDecorationColor: '#00796B' },
+  quoteBox: { backgroundColor: '#E0F2F1', borderLeftWidth: 4, borderLeftColor: '#1FA394', padding: 14, marginBottom: 18 },
+  quoteText: { fontSize: 17, lineHeight: 34, fontWeight: 'bold', color: '#00796B', textAlign: 'center' },
+  bulletRow: { flexDirection: 'row', alignItems: 'flex-start', paddingLeft: 6, marginBottom: 16 },
+  diamond: { width: 28, fontSize: 17, lineHeight: 34, color: '#00796B' },
+  bulletText: { flex: 1, fontSize: 17, lineHeight: 34, color: '#1B1B1B' },
 });
