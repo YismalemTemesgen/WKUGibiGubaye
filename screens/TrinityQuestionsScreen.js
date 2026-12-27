@@ -1,77 +1,31 @@
 import React, { useMemo, useState } from 'react';
-import {
-  Text,
-  View,
-  FlatList,
-  Pressable,
-  Alert,
-  TextInput,
-  StatusBar,
-  StyleSheet,
-} from 'react-native';
+import { Text, View, FlatList, Pressable, Alert, TextInput, StatusBar } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { C, styles } from './answersTheme';
-import { themedCreate } from '../ThemeContext';
+import { themedCreate, tc } from '../ThemeContext';
 
-/* ───────────────────────── Data ─────────────────────────
-   Each question opens the screen named `TrinityAnswer{n}`.
-   Register those screens in App.js (import + Stack.Screen) as you
-   create them. Until then a "coming soon" alert is shown.            */
-const QUESTIONS = [
-  'ሥላሴ ማለት ምን ማለት ነው? አንድ አምላክ በሦስት አካላት እንዴት ሊሆን ይችላል?',
-  'ሥላሴ ሶስት አምላክ ወይንስ አንድ አምላክ?',
-  'በሦስት አካላት ማመን ከአንድ አምላክ መርህ ጋር እንዴት ይታረቃል?',
-  'ሥላሴ Trinity የሚለው ቃል በቀጥታ በመጽሐፍ ቅዱስ ውስጥ ተጽፎ ይገኛል? ካልተጻፈ ለምን እናምናለን?',
-  'ጌታችን ኢየሱስ ክርስቶስ አምላክ ከሆነ፣ ለምን ጸለየ? ለምንስ አብ ይበልጠኛል አለ?',
-  'የአብ፣ የወልድና የመንፈስ ቅዱስ ልዩ ልዩ ባሕርያት ወይም ሥራዎች ምንድን ናቸው? አንድነታቸውስ እንዴት ነው የሚገለጠው?',
-  'መንፈስ ቅዱስ ማነው? ግዑዝ ኃይል ወይስ ሕያው አካል ?',
-  'መንፈስ ቅዱስ አምላክ ነው?',
-  'መንፈስ ቅዱስ ከአብ የሚሰርጽ የሚወጣ ማለት ምን ማለት ነው? ከወልድስ አይሰርጽም?',
-  'የመንፈስ ቅዱስ ዋነኛ ሥራ ወይም ሚና በቤተክርስቲያንና በምእመናን ሕይወት ውስጥ ምንድን ነው?',
-  'አንድ ክርስቲያን መንፈስ ቅዱስን የሚቀበለው እንዴት ነው? የመንፈስ ቅዱስ ስጦታዎችና ፍሬዎችስ ምንድን ናቸው?',
-  'መንፈስ ቅዱስን መሳደብ ይቅር የማይባል ኃጢአት ነው መባሉ ምን ማለት ነው?',
-  'ምስጢረ ሥላሴ ላይ የሚነሱ የስህተት ትምህርቶች',
-  'ምሥጢረ ኩነት አምላካዊ ምንድነው?',
-].map((title, i) => ({
-  n: i + 1,
-  id: String(i + 1),
-  title,
-  screen: `TrinityAnswer${i + 1}`,
-}));
+const CATEGORIES = [
+  { id: '1', title: "ሥላሴ ማለት ምን ማለት ነው? አንድ አምላክ በሦስት አካላት እንዴት ሊሆን ይችላል?", screen: "TrinityAnswer1" },
+  { id: '2', title: "ሥላሴ ሶስት አምላክ ወይንስ አንድ አምላክ?", screen: "TrinityAnswer2" },
+  { id: '3', title: "በሦስት አካላት ማመን ከአንድ አምላክ መርህ ጋር እንዴት ይታረቃል?", screen: "TrinityAnswer3" },
+  { id: '4', title: "ሥላሴ Trinity የሚለው ቃል በቀጥታ በመጽሐፍ ቅዱስ ውስጥ ተጽፎ ይገኛል? ካልተጻፈ ለምን እናምናለን?", screen: "TrinityAnswer4" },
+  { id: '5', title: "ጌታችን ኢየሱስ ክርስቶስ አምላክ ከሆነ፣ ለምን ጸለየ? ለምንስ አብ ይበልጠኛል አለ?", screen: "TrinityAnswer5" },
+  { id: '6', title: "የአብ፣ የወልድና የመንፈስ ቅዱስ ልዩ ልዩ ባሕርያት ወይም ሥራዎች ምንድን ናቸው? አንድነታቸውስ እንዴት ነው የሚገለጠው?", screen: "TrinityAnswer6" },
+  { id: '7', title: "መንፈስ ቅዱስ ማነው? ግዑዝ ኃይል ወይስ ሕያው አካል ?", screen: "TrinityAnswer7" },
+  { id: '8', title: "መንፈስ ቅዱስ አምላክ ነው?", screen: "TrinityAnswer8" },
+  { id: '9', title: "መንፈስ ቅዱስ ከአብ የሚሰርጽ የሚወጣ ማለት ምን ማለት ነው? ከወልድስ አይሰርጽም?", screen: "TrinityAnswer9" },
+  { id: '10', title: "የመንፈስ ቅዱስ ዋነኛ ሥራ ወይም ሚና በቤተክርስቲያንና በምእመናን ሕይወት ውስጥ ምንድን ነው?", screen: "TrinityAnswer10" },
+  { id: '11', title: "አንድ ክርስቲያን መንፈስ ቅዱስን የሚቀበለው እንዴት ነው? የመንፈስ ቅዱስ ስጦታዎችና ፍሬዎችስ ምንድን ናቸው?", screen: "TrinityAnswer11" },
+  { id: '12', title: "መንፈስ ቅዱስን መሳደብ ይቅር የማይባል ኃጢአት ነው መባሉ ምን ማለት ነው?", screen: "TrinityAnswer12" },
+  { id: '13', title: "ምስጢረ ሥላሴ ላይ የሚነሱ የስህተት ትምህርቶች", screen: "TrinityAnswer13" },
+  { id: '14', title: "ምሥጢረ ኩነት አምላካዊ ምንድነው?", screen: "TrinityAnswer14" },
+];
 
-/* ───────────────────────── Decorative motif ───────────────────────── */
-function LatticeMotif() {
-  const sizes = [170, 128, 88, 50];
-  return (
-    <View pointerEvents="none" style={styles.motif}>
-      {sizes.map((s, i) => (
-        <View
-          key={s}
-          style={[
-            styles.diamond,
-            {
-              width: s,
-              height: s,
-              borderColor: C.gold,
-              opacity: 0.2 + i * 0.1,
-              borderWidth: i === sizes.length - 1 ? 1.5 : 1,
-            },
-          ]}
-        />
-      ))}
-      <Text style={styles.motifCross}>✥</Text>
-    </View>
-  );
-}
-
-/* ───────────────────────── Hero header ───────────────────────── */
+/* Green header with the back button */
 function Hero({ onBack, count }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.hero, { paddingTop: insets.top + 10 }]}>
-      <LatticeMotif />
-
       <Pressable
         onPress={onBack}
         hitSlop={10}
@@ -79,93 +33,76 @@ function Hero({ onBack, count }) {
         accessibilityRole="button"
         accessibilityLabel="ተመለስ"
       >
-        <MaterialCommunityIcons name="arrow-left" size={22} color={C.ink} />
+        <MaterialCommunityIcons name="arrow-left" size={22} color="#FFFFFF" />
       </Pressable>
 
-      <View style={styles.pill}>
-        <MaterialCommunityIcons name="shield-cross-outline" size={13} color={C.burgundy} />
-        <Text style={styles.pillText}>ዕቅበተ እምነት</Text>
+      <View style={styles.heroIcon}>
+        <MaterialCommunityIcons name="shield-cross-outline" size={34} color="#FFD76A" />
       </View>
-
       <Text style={styles.heroTitle}>በትምህርተ ሥላሴ ላይ የሚነሱ ጥያቄዎች</Text>
+      <View style={styles.heroLine} />
       <Text style={styles.heroSub}>
-        ለእያንዳንዱ ጥያቄ ከመጽሐፍ ቅዱስና ከቤተ ክርስቲያን ትምህርት የተሰጠ ምላሽ
+        ለሚነሱ ጥያቄዎች ከመጽሐፍ ቅዱስና ከቤተ ክርስቲያን ትምህርት የተሰጠ ምላሽ
       </Text>
-
-      <View style={styles.statRow}>
-        <View style={styles.statDot} />
-        <Text style={styles.statText}>{count} ጥያቄዎች</Text>
-      </View>
+      <Text style={styles.heroCount}>{count} ጥያቄዎች</Text>
     </View>
   );
 }
 
-/* ───────────────────────── Search ───────────────────────── */
 function SearchBar({ value, onChange }) {
   return (
     <View style={styles.searchWrap}>
-      <MaterialCommunityIcons name="magnify" size={22} color={C.burgundy} />
+      <MaterialCommunityIcons name="magnify" size={22} color={tc('#004D40')} />
       <TextInput
         style={styles.searchInput}
         placeholder="ጥያቄ ፈልግ..."
-        placeholderTextColor={C.muted}
+        placeholderTextColor="#888"
         value={value}
         onChangeText={onChange}
         returnKeyType="search"
       />
       {value !== '' && (
-        <Pressable onPress={() => onChange('')} hitSlop={10}>
-          <MaterialCommunityIcons name="close-circle" size={18} color={C.muted} />
+        <Pressable onPress={() => onChange('')} hitSlop={10} accessibilityLabel="አጥፋ">
+          <MaterialCommunityIcons name="close-circle" size={20} color="#888" />
         </Pressable>
       )}
     </View>
   );
 }
 
-/* ───────────────────────── Question card ─────────────────────────
-   Diamond badge shows the question number (01, 02, ...), same as the
-   other question list screens.                                        */
-function QuestionCard({ item, onPress }) {
-  const num = String(item.n).padStart(2, '0');
+function CategoryCard({ item, onPress }) {
   return (
     <Pressable
       onPress={onPress}
-      android_ripple={{ color: C.goldSoft }}
-      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      android_ripple={{ color: '#E4F2F1' }}
+      style={({ pressed }) => [styles.card, pressed && { opacity: 0.85 }]}
       accessibilityRole="button"
       accessibilityLabel={item.title}
     >
-      <View style={styles.badgeSlot}>
-        <View style={styles.badge}>
-          <View style={styles.badgeIcon}>
-            <Text style={local.badgeNum}>{num}</Text>
-          </View>
-        </View>
+      <View style={styles.iconBox}>
+        <Text style={styles.number}>{item.id}</Text>
       </View>
-
       <View style={styles.textCol}>
         <Text style={styles.cardText}>{item.title}</Text>
+        {!item.screen && <Text style={styles.soonText}>በቅርብ ቀን</Text>}
       </View>
-
-      <View style={styles.arrow}>
-        <MaterialCommunityIcons name="arrow-right" size={16} color={C.burgundy} />
+      <View style={styles.arrowCircle}>
+        <MaterialCommunityIcons name="chevron-right" size={20} color={tc('#004D40')} />
       </View>
     </Pressable>
   );
 }
 
-/* ───────────────────────── Screen ───────────────────────── */
 export default function TrinityQuestionsScreen({ navigation }) {
   const [query, setQuery] = useState('');
 
   const data = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? QUESTIONS.filter((it) => it.title.toLowerCase().includes(q)) : QUESTIONS;
+    return q ? CATEGORIES.filter((it) => it.title.toLowerCase().includes(q)) : CATEGORIES;
   }, [query]);
 
-  const openAnswer = (item) => {
-    const registered = navigation.getState()?.routeNames || [];
-    if (registered.includes(item.screen)) {
+  const openCategory = (item) => {
+    if ((navigation.getState()?.routeNames || []).includes(item.screen)) {
       navigation.navigate(item.screen);
     } else {
       Alert.alert(item.title, 'የዚህ ጥያቄ መልስ በቅርብ ቀን ይጫናል!');
@@ -174,7 +111,7 @@ export default function TrinityQuestionsScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={C.hero} />
+      <StatusBar barStyle="light-content" backgroundColor="#004D40" />
       <FlatList
         data={data}
         keyExtractor={(it) => it.id}
@@ -183,28 +120,118 @@ export default function TrinityQuestionsScreen({ navigation }) {
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
           <View style={{ marginBottom: 6 }}>
-            <Hero onBack={() => navigation.goBack()} count={QUESTIONS.length} />
+            <Hero onBack={() => navigation.goBack()} count={CATEGORIES.length} />
             <SearchBar value={query} onChange={setQuery} />
             {query !== '' && <Text style={styles.resultCount}>{data.length} ውጤት</Text>}
           </View>
         }
         ListEmptyComponent={
           <View style={styles.empty}>
-            <MaterialCommunityIcons name="text-search" size={40} color={C.gold} />
+            <MaterialCommunityIcons name="text-search" size={40} color="#D4A82C" />
             <Text style={styles.emptyText}>ምንም ውጤት አልተገኘም</Text>
           </View>
         }
-        renderItem={({ item }) => <QuestionCard item={item} onPress={() => openAnswer(item)} />}
+        renderItem={({ item }) => <CategoryCard item={item} onPress={() => openCategory(item)} />}
       />
     </View>
   );
 }
 
-/* Only the number text is styled locally; everything else comes from answersTheme */
-const local = themedCreate({
-  badgeNum: {
-    fontSize: 15,
-    fontWeight: '800',
-    color: C.burgundy,
+const styles = themedCreate({
+  container: { flex: 1, backgroundColor: '#FAF9F6' },
+  listContent: { paddingBottom: 36 },
+
+  hero: {
+    backgroundColor: '#004D40',
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
+    borderBottomWidth: 3,
+    borderBottomColor: '#D4A82C',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingBottom: 44,
   },
+  backBtn: {
+    alignSelf: 'flex-start',
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    borderWidth: 1.5,
+    borderColor: '#FFD76A',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  },
+  heroTitle: { color: '#FFFFFF', fontSize: 24, fontWeight: 'bold', marginTop: 12, textAlign: 'center' },
+  heroLine: { width: 56, height: 2, backgroundColor: '#D4A82C', marginVertical: 10 },
+  heroSub: { color: '#CDE5E0', fontSize: 13, lineHeight: 21, textAlign: 'center' },
+  heroCount: { color: '#FFD76A', fontSize: 13, fontWeight: 'bold', marginTop: 10 },
+
+  searchWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 28,
+    paddingHorizontal: 18,
+    marginHorizontal: 20,
+    marginTop: -26,
+    marginBottom: 10,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+  },
+  searchInput: { flex: 1, paddingVertical: 14, paddingHorizontal: 10, fontSize: 15, color: '#222' },
+  resultCount: { marginHorizontal: 22, color: '#4F6661', fontSize: 12 },
+
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    borderLeftWidth: 5,
+    borderLeftColor: '#D4A82C',
+    padding: 14,
+    minHeight: 86,
+    marginHorizontal: 16,
+    marginBottom: 12,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+  },
+  number: { fontSize: 17, fontWeight: 'bold', color: '#004D40' },
+  iconBox: {
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: '#E4F2F1',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 14,
+  },
+  textCol: { flex: 1, marginRight: 8 },
+  cardText: { fontSize: 16, fontWeight: '800', lineHeight: 25, color: '#111111' },
+  soonText: { fontSize: 11, color: '#8A6D1D', marginTop: 4 },
+  arrowCircle: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#E4F2F1',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  empty: { alignItems: 'center', paddingVertical: 40 },
+  emptyText: { marginTop: 10, color: '#4F6661', fontSize: 14 },
 });

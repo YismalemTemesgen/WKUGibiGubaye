@@ -1,19 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Alert, ActivityIndicator, Image } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import QRCode from 'react-native-qrcode-svg';
 import { themedCreate } from '../../ThemeContext';
+import { registerBegena, newRequestId } from './registerBegena';
 
-const BOT_TOKEN = process.env.EXPO_PUBLIC_BOT_TOKEN_MEMBER;
-const CHAT_ID = process.env.EXPO_PUBLIC_CHAT_ID_BEGENA;
-const STORE_KEY = '@begena_registration';
+const STORE_KEY = '@begena_registration_v2';
 
-const GENDERS = ['ወንድ', 'ሴት'];
-const LEVELS = ['ጀማሪ', 'መካከለኛ', 'የላቀ'];
-const OWNS = ['አለኝ', 'የለኝም'];
-const SESSIONS = ['ጠዋት', 'ከሰዓት', 'ማታ', 'ቅዳሜና እሁድ']; // ትክክለኛ ሰዓቶችን ያስገቡ
+// label: በስክሪኑ የሚታየው፣ value: ወደ ሰርቨር የሚላከው
+const GENDERS = [{ label: 'ወንድ', value: 'male' }, { label: 'ሴት', value: 'female' }];
+const LEVELS = [
+  { label: 'ጀማሪ', value: 'beginner' },
+  { label: 'መካከለኛ', value: 'intermediate' },
+  { label: 'የላቀ', value: 'advanced' },
+];
+const OWNS = [{ label: 'አለኝ', value: true }, { label: 'የለኝም', value: false }];
+const SESSIONS = [
+  { label: 'ጠዋት', value: 'morning' },
+  { label: 'ከሰዓት', value: 'afternoon' },
+  { label: 'ማታ', value: 'evening' },
+  { label: 'ቅዳሜና እሁድ', value: 'weekend' },
+];
+const YEARS = ['1ኛ', '2ኛ', '3ኛ', '4ኛ', '5ኛ'].map((y) => ({ label: y, value: `${y} ዓመት` }));
 
-const EMPTY = { fullName: '', phone: '', gender: '', department: '', level: '', owns: '', sessions: [], note: '' };
+const EMPTY = { fullName: '', phone: '', gender: '', department: '', year: '', level: '', owns: null, sessions: [], note: '' };
 
 const validate = (v) => {
   const e = {};
@@ -21,12 +32,10 @@ const validate = (v) => {
   if (!/^(\+251|0)[79]\d{8}$/.test(v.phone.replace(/\s/g, ''))) e.phone = 'ትክክለኛ ስልክ ቁጥር ያስገቡ';
   if (!v.gender) e.gender = 'ጾታ ይምረጡ';
   if (!v.level) e.level = 'የበገና ልምድዎን ይምረጡ';
-  if (!v.owns) e.owns = 'በገና እንዳለዎት ይምረጡ';
+  if (v.owns === null) e.owns = 'በገና እንዳለዎት ይምረጡ';
   if (!v.sessions.length) e.sessions = 'ቢያንስ አንድ ጊዜ ይምረጡ';
   return e;
 };
-
-const clean = (s) => String(s).replace(/[*_`\[\]]/g, '');
 
 function Field({ label, error, ...props }) {
   return (
@@ -48,10 +57,10 @@ function Chips({ label, options, selected, onPress, error }) {
       <Text style={styles.label}>{label}</Text>
       <View style={styles.chips}>
         {options.map((o) => {
-          const on = selected.includes(o);
+          const on = selected.includes(o.value);
           return (
-            <TouchableOpacity key={o} style={[styles.chip, on && styles.chipOn]} onPress={() => onPress(o)} accessibilityState={{ selected: on }}>
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>{o}</Text>
+            <TouchableOpacity key={o.label} style={[styles.chip, on && styles.chipOn]} onPress={() => onPress(o.value)} accessibilityState={{ selected: on }}>
+              <Text style={[styles.chipText, on && styles.chipTextOn]}>{o.label}</Text>
             </TouchableOpacity>
           );
         })}
@@ -61,11 +70,31 @@ function Chips({ label, options, selected, onPress, error }) {
   );
 }
 
+function ConfirmationCard({ registration: r }) {
+  return (
+    <View style={styles.idCard}>
+      <Text style={styles.org}>የወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ</Text>
+      <Text style={styles.orgSub}>የበገና ትምህርት</Text>
+      <Text style={styles.number}>#{r.reg_number}</Text>
+      <Text style={styles.meta}>ተመዝጋቢ ቁጥር</Text>
+      <Text style={styles.name}>{r.full_name}</Text>
+      {!!r.department && <Text style={styles.meta}>{r.department}</Text>}
+      {!!r.year && <Text style={styles.meta}>{r.year}</Text>}
+      <View style={styles.qr}>
+        <QRCode value={r.member_code} size={170} />
+      </View>
+      <Text style={styles.code}>{r.member_code}</Text>
+    </View>
+  );
+}
+
 export default function BegenaForm({ navigation, onBusyChange }) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+  // የኔትወርክ ችግር ሲኖር እንደገና መሞከር ሁለት ጊዜ እንዳይመዘግብ
+  const requestId = useRef(newRequestId());
 
   useEffect(() => {
     AsyncStorage.getItem(STORE_KEY)
@@ -92,46 +121,40 @@ export default function BegenaForm({ navigation, onBusyChange }) {
       Alert.alert('ትኩረት', 'እባክዎን በቀይ የተመለከቱትን ቦታዎች ያስተካክሉ።');
       return;
     }
-    if (!BOT_TOKEN || !CHAT_ID) {
-      Alert.alert('ስህተት', 'የበገና ምዝገባ ቦት መረጃ በ .env ፋይል ውስጥ አልተገኘም!');
-      return;
-    }
 
     setLoading(true);
-    const id = `BEG-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-    const text = [
-      '🎵 *አዲስ የበገና ምዝገባ*',
-      `መለያ: ${id}`,
-      `ሙሉ ስም: ${clean(values.fullName.trim())}`,
-      `ስልክ: ${clean(values.phone.trim())}`,
-      `ጾታ: ${values.gender}`,
-      `ትምህርት ክፍል: ${clean(values.department.trim()) || 'ያልተጠቀሰ'}`,
-      `ልምድ: ${values.level}`,
-      `በገና: ${values.owns}`,
-      `የሚመች ጊዜ: ${values.sessions.join('፣ ')}`,
-      `አስተያየት: ${clean(values.note.trim()) || 'የለም'}`,
-    ].join('\n');
-
     try {
-      const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: CHAT_ID, text, parse_mode: 'Markdown' }),
-      });
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        Alert.alert('ስህተት', `መረጃውን መላክ አልተቻለም፦ ${data.description || ''}`);
+      const response = await registerBegena(
+        {
+          fullName: values.fullName.trim(),
+          phone: values.phone.replace(/\s/g, ''),
+          gender: values.gender,
+          department: values.department.trim(),
+          year: values.year,
+          level: values.level,
+          hasBegena: values.owns,
+          preferredTimes: values.sessions,
+          comment: values.note.trim(),
+        },
+        requestId.current,
+      );
+      if (!response.ok) {
+        Alert.alert('ማሳሰቢያ', response.message);
         return;
       }
-      const saved = { id, name: values.fullName.trim() };
-      setResult(saved);
-      // መላኩ ተሳክቷል፤ የማስቀመጥ ችግር የኔትወርክ ስህተት ሆኖ አይታይም
-      AsyncStorage.setItem(STORE_KEY, JSON.stringify(saved)).catch((e) => console.error(e));
-    } catch (e) {
-      Alert.alert('ስህተት', 'የኔትወርክ ችግር አጋጥሟል። የኢንተርኔት ግንኙነትዎን ያረጋግጡ።');
+      const r = response.registration;
+      setResult(r);
+      AsyncStorage.setItem(STORE_KEY, JSON.stringify(r)).catch((e) => console.error(e));
     } finally {
       setLoading(false);
     }
+  };
+
+  const registerAnother = () => {
+    AsyncStorage.removeItem(STORE_KEY).catch((e) => console.error(e));
+    requestId.current = newRequestId();
+    setValues(EMPTY);
+    setResult(null);
   };
 
   if (result) {
@@ -139,11 +162,13 @@ export default function BegenaForm({ navigation, onBusyChange }) {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.banner}>
           <Text style={styles.bannerTitle}>🎉 የበገና ምዝገባዎ ተሳክቷል!</Text>
-          <Text style={styles.bannerSub}>{result.name}</Text>
-          <Text style={styles.bannerSub}>{result.id}</Text>
         </View>
+        <ConfirmationCard registration={result} />
         <TouchableOpacity style={styles.button} onPress={() => navigation.goBack()}>
           <Text style={styles.buttonText}>ተመለስ</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.link} onPress={registerAnother}>
+          <Text style={styles.linkText}>ሌላ ሰው መዝግብ</Text>
         </TouchableOpacity>
       </ScrollView>
     );
@@ -168,6 +193,7 @@ export default function BegenaForm({ navigation, onBusyChange }) {
         <Field label="ስልክ ቁጥር *" value={values.phone} onChangeText={(t) => setField('phone', t)} error={errors.phone} placeholder="09..." keyboardType="phone-pad" />
         <Chips label="ጾታ *" options={GENDERS} selected={[values.gender]} onPress={(o) => setField('gender', o)} error={errors.gender} />
         <Field label="ትምህርት ክፍል" value={values.department} onChangeText={(t) => setField('department', t)} />
+        <Chips label="ዓመት" options={YEARS} selected={[values.year]} onPress={(o) => setField('year', o)} />
         <Chips label="የበገና ልምድ *" options={LEVELS} selected={[values.level]} onPress={(o) => setField('level', o)} error={errors.level} />
         <Chips label="በገና አለዎት? *" options={OWNS} selected={[values.owns]} onPress={(o) => setField('owns', o)} error={errors.owns} />
         <Chips label="የሚመችዎት ጊዜ *" options={SESSIONS} selected={values.sessions} onPress={toggleSession} error={errors.sessions} />
@@ -177,15 +203,27 @@ export default function BegenaForm({ navigation, onBusyChange }) {
       <TouchableOpacity style={styles.button} onPress={submit} disabled={loading}>
         {loading ? <ActivityIndicator color="#FFF" /> : <Text style={styles.buttonText}>መዝግብ</Text>}
       </TouchableOpacity>
+      <TouchableOpacity style={styles.link} onPress={() => navigation.navigate('BegenaAdmin')}>
+  <Text style={styles.linkText}>Admin ከሆኑ ይግቡ</Text>
+</TouchableOpacity>
     </ScrollView>
   );
 }
 
 const styles = themedCreate({
   content: { padding: 16, paddingBottom: 24 },
-  banner: { backgroundColor: '#004D40', borderRadius: 22, borderWidth: 1.5, borderColor: '#D4A82C', padding: 22, marginBottom: 16, alignItems: 'center' },
-  bannerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold', textAlign: 'center', marginBottom: 8 },
-  bannerSub: { color: '#CDE5E0', fontSize: 12, textAlign: 'center' },
+  banner: { backgroundColor: '#004D40', borderRadius: 22, borderWidth: 1.5, borderColor: '#D4A82C', padding: 18, marginBottom: 16, alignItems: 'center' },
+  bannerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold', textAlign: 'center' },
+  idCard: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 20, elevation: 3, alignItems: 'center' },
+  org: { fontSize: 15, fontWeight: 'bold', color: '#222', textAlign: 'center' },
+  orgSub: { fontSize: 12, color: '#666', marginTop: 2 },
+  number: { fontSize: 40, fontWeight: 'bold', color: '#004D40', marginTop: 12 },
+  name: { fontSize: 20, fontWeight: 'bold', color: '#222', marginTop: 12, textAlign: 'center' },
+  meta: { fontSize: 13, color: '#666', marginTop: 2 },
+  qr: { backgroundColor: '#FFFFFF', padding: 16, borderRadius: 16, borderWidth: 1, borderColor: '#E8DFC8', marginTop: 16 },
+  code: { fontSize: 16, fontWeight: 'bold', color: '#004D40', marginTop: 12 },
+  link: { alignItems: 'center', paddingVertical: 14 },
+  linkText: { color: '#004D40', fontWeight: 'bold', fontSize: 14 },
   photoBanner: { backgroundColor: '#004D40', borderRadius: 22, borderWidth: 1.5, borderColor: '#D4A82C', overflow: 'hidden', marginBottom: 16 },
   bannerImage: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   bannerOverlay: { backgroundColor: 'rgba(0, 45, 37, 0.68)', alignItems: 'center', paddingVertical: 22, paddingHorizontal: 16 },

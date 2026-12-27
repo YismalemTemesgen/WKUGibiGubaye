@@ -570,6 +570,7 @@ import BaptismAnswer4Screen from './screens/BaptismAnswer4Screen';
 import BaptismAnswer5Screen from './screens/BaptismAnswer5Screen';
 import BaptismAnswer6Screen from './screens/BaptismAnswer6Screen';
 import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
+import BegenaAdminScreen from './screens/BegenaAdminScreen';
 
 import explicitRouteNames from './explicitRouteNames';
 
@@ -1551,6 +1552,7 @@ function AppNavigator() {
           <Stack.Screen name="BaptismAnswer3" component={BaptismAnswer3Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer4" component={BaptismAnswer4Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer5" component={BaptismAnswer5Screen} options={{ headerShown: false }} />
+          <Stack.Screen name="BegenaAdmin" component={BegenaAdminScreen} options={{ title: 'መግቢያ' }} />
           <Stack.Screen name="BaptismAnswer6" component={BaptismAnswer6Screen} options={{ headerShown: false }} />
          {extraRoutes.filter(({ name }) => !explicitRouteNames.has(name)).map(({ name, component, ownHeader }) => (
             <Stack.Screen
