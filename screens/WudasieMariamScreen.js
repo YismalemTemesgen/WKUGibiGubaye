@@ -1,163 +1,269 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
-  BackHandler,
-  Image,
+  ImageBackground,
+  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
-  useWindowDimensions,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-// NOTE: use the stub file (no images) until assets/wudasie_mariam/page-01..44.webp exist.
-// When the images are ready, restore wudasieMariamDays.full.js as wudasieMariamDays.js.
-import { wudasieMariamDays } from '../data/wudasieMariamDays';
+import { wudasieMariamDaysData } from '../data/wudasieMariamText';
+import { getAbnetBackground } from '../data/abnetBackgrounds';
 
 export default function WudasieMariamScreen() {
-  const [search, setSearch] = useState('');
-  const [selectedDayTitle, setSelectedDayTitle] = useState(null);
-  const { width: windowWidth } = useWindowDimensions();
-  const selectedDay = wudasieMariamDays.find((day) => day.title === selectedDayTitle);
+  const [lang, setLang] = useState('geez');
+  const [selectedDayId, setSelectedDayId] = useState('senuy');
+  const [fontSize, setFontSize] = useState(18);
 
-  const filteredDays = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase();
-    if (!query) return wudasieMariamDays;
-    return wudasieMariamDays.filter((day) => day.title.toLocaleLowerCase().includes(query));
-  }, [search]);
-
-  useEffect(() => {
-    if (!selectedDay) return undefined;
-    const backAction = () => {
-      setSelectedDayTitle(null);
-      return true;
-    };
-    const handler = BackHandler.addEventListener('hardwareBackPress', backAction);
-    return () => handler.remove();
-  }, [selectedDay]);
-
-  const imageWidth = Math.min(620, Math.max(280, windowWidth - 36));
+  const selectedDay =
+    wudasieMariamDaysData.find((d) => d.id === selectedDayId) || wudasieMariamDaysData[0];
+  const items = lang === 'geez' ? selectedDay.geez : selectedDay.amh;
+  const bgIndex = lang === 'geez' ? 8 : 7;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
-      {!selectedDay ? (
-        <>
-          <View style={styles.searchWrap}>
-            <MaterialCommunityIcons name="magnify" size={22} color="#47736B" />
-            <TextInput
-              value={search}
-              onChangeText={setSearch}
-              placeholder="የውዳሴ ማርያም ቀን ፈልግ..."
-              placeholderTextColor="#8A9692"
-              style={styles.searchInput}
-              returnKeyType="search"
-              clearButtonMode="while-editing"
-              accessibilityLabel="የውዳሴ ማርያም ቀናትን ፈልግ"
-            />
-            {!!search && (
-              <TouchableOpacity onPress={() => setSearch('')} accessibilityLabel="ፍለጋውን አጽዳ">
-                <MaterialCommunityIcons name="close-circle" size={20} color="#8A9692" />
+    <SafeAreaView style={styles.container}>
+      <ImageBackground
+        source={getAbnetBackground(bgIndex)}
+        style={styles.bgImage}
+        resizeMode="cover"
+      >
+        <View style={styles.bgOverlay}>
+          {/* ቋንቋ መቀየሪያ እና የፊደል መጠን */}
+          <View style={styles.topBar}>
+            <View style={styles.tabRow}>
+              <TouchableOpacity
+                style={[styles.tabBtn, lang === 'geez' && styles.tabBtnActive]}
+                onPress={() => setLang('geez')}
+              >
+                <Text style={[styles.tabText, lang === 'geez' && styles.tabTextActive]}>
+                  በግእዝ
+                </Text>
               </TouchableOpacity>
-            )}
+              <TouchableOpacity
+                style={[styles.tabBtn, lang === 'amh' && styles.tabBtnActive]}
+                onPress={() => setLang('amh')}
+              >
+                <Text style={[styles.tabText, lang === 'amh' && styles.tabTextActive]}>
+                  በአማርኛ
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.fontControls}>
+              <TouchableOpacity
+                style={styles.fontBtn}
+                onPress={() => setFontSize((s) => Math.max(14, s - 2))}
+              >
+                <Text style={styles.fontBtnText}>A-</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.fontBtn}
+                onPress={() => setFontSize((s) => Math.min(26, s + 2))}
+              >
+                <Text style={styles.fontBtnText}>A+</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
-          <ScrollView
-            contentContainerStyle={styles.content}
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator
-          >
-            {filteredDays.map((day, index) => (
-              <TouchableOpacity
-                key={day.title}
-                activeOpacity={0.82}
-                style={styles.menuCard}
-                onPress={() => setSelectedDayTitle(day.title)}
-                accessibilityRole="button"
-              >
-                <View style={styles.numberCircle}>
-                  <Text style={styles.numberText}>{index + 1}</Text>
-                </View>
-                <Text style={styles.menuText}>{day.title}</Text>
-                <MaterialCommunityIcons name="chevron-right" size={25} color="#52736C" />
-              </TouchableOpacity>
-            ))}
+          {/* የ7ቱ ቀናት መምረጫ */}
+          <View style={styles.daysBarWrap}>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.daysRow}
+            >
+              {wudasieMariamDaysData.map((day) => {
+                const active = day.id === selectedDayId;
+                return (
+                  <TouchableOpacity
+                    key={day.id}
+                    style={[styles.dayChip, active && styles.dayChipActive]}
+                    onPress={() => setSelectedDayId(day.id)}
+                  >
+                    <Text style={[styles.dayChipText, active && styles.dayChipTextActive]}>
+                      {day.title}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+          </View>
 
-            {filteredDays.length === 0 && (
-              <View style={styles.emptyState}>
-                <MaterialCommunityIcons name="text-search" size={36} color="#9AA9A4" />
-                <Text style={styles.emptyText}>የፈለጉት ቀን አልተገኘም</Text>
+          <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+            <Text style={styles.headerTitle}>
+              {selectedDay.title} ({lang === 'geez' ? 'በግእዝ' : 'በአማርኛ'})
+            </Text>
+            <Text style={styles.subHeaderTitle}>{selectedDay.subtitle}</Text>
+
+            {items.length > 0 ? (
+              items.map((item) => (
+                <View key={`${selectedDay.id}-${lang}-${item.id}`} style={styles.card}>
+                  <Text style={styles.sectionTitle}>{item.title}</Text>
+                  <Text style={[styles.prayerText, { fontSize, lineHeight: fontSize * 1.7 }]}>
+                    {item.text}
+                  </Text>
+                </View>
+              ))
+            ) : (
+              <View style={styles.emptyCard}>
+                <Text style={styles.emptyTitle}>በቅርብ ቀን ይጨመራል</Text>
+                <Text style={styles.emptySubtitle}>
+                  የ{selectedDay.title} {lang === 'geez' ? 'የግእዝ' : 'የአማርኛ'} ጽሑፍ ገና አልተጨመረም።
+                </Text>
               </View>
             )}
           </ScrollView>
-        </>
-      ) : (
-        <>
-          <View style={styles.readerHeader}>
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => setSelectedDayTitle(null)}
-              accessibilityRole="button"
-              accessibilityLabel="ወደ ቀናት ዝርዝር ተመለስ"
-            >
-              <MaterialCommunityIcons name="arrow-left" size={22} color="#075E52" />
-            </TouchableOpacity>
-            <Text style={styles.readerTitle}>{selectedDay.title}</Text>
-            <View style={styles.backButtonPlaceholder} />
-          </View>
-          <ScrollView contentContainerStyle={styles.pagesContent} showsVerticalScrollIndicator>
-            {selectedDay.pages.length === 0 && (
-              <Text style={[styles.emptyText, styles.comingSoon]}>ገጾቹ በቅርቡ ይጨመራሉ</Text>
-            )}
-            {selectedDay.pages.map((page, index) => (
-              <Image
-                key={`${selectedDay.title}-${index}`}
-                source={page.source}
-                resizeMode="contain"
-                style={{ width: imageWidth, height: imageWidth * page.ratio, alignSelf: 'center' }}
-                accessibilityLabel={`${selectedDay.title} ግዕዝ ገጽ ${index + 1}`}
-              />
-            ))}
-          </ScrollView>
-        </>
-      )}
+        </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F7F6F2' },
-  searchWrap: {
-    flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF',
-    marginHorizontal: 18, marginTop: 16, marginBottom: 8, paddingHorizontal: 14,
-    height: 52, borderRadius: 14, borderWidth: 1, borderColor: '#E3E8E5', elevation: 2,
+  container: {
+    flex: 1,
+    backgroundColor: '#FAF8F5',
   },
-  searchInput: { flex: 1, marginLeft: 9, color: '#202624', fontSize: 15, paddingVertical: 0 },
-  content: { paddingHorizontal: 18, paddingTop: 8, paddingBottom: 32 },
-  menuCard: {
-    minHeight: 72, backgroundColor: '#FFFFFF', borderRadius: 15, marginBottom: 13,
-    paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center',
-    borderWidth: 1, borderColor: '#E5E9E6', elevation: 2,
+  bgImage: {
+    flex: 1,
   },
-  numberCircle: {
-    width: 38, height: 38, borderRadius: 19, backgroundColor: '#E2F2EF',
-    alignItems: 'center', justifyContent: 'center', marginRight: 13,
+  bgOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(250, 248, 245, 0.80)',
   },
-  numberText: { color: '#087363', fontWeight: 'bold', fontSize: 15 },
-  menuText: { flex: 1, color: '#202624', fontSize: 16, fontWeight: '600' },
-  emptyState: { alignItems: 'center', paddingTop: 55, gap: 10 },
-  emptyText: { color: '#77847F', fontSize: 14 },
-  comingSoon: { textAlign: 'center', paddingTop: 40 },
-  readerHeader: {
-    minHeight: 58, marginHorizontal: 18, marginTop: 10, marginBottom: 6,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+  topBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 8,
   },
-  backButton: {
-    width: 40, height: 40, borderRadius: 20, backgroundColor: '#E2F2EF',
-    alignItems: 'center', justifyContent: 'center',
+  tabRow: {
+    flexDirection: 'row',
+    backgroundColor: '#E0F2F1',
+    borderRadius: 10,
+    padding: 3,
   },
-  backButtonPlaceholder: { width: 40 },
-  readerTitle: { color: '#075E52', fontSize: 19, fontWeight: 'bold', textAlign: 'center' },
-  pagesContent: { paddingHorizontal: 18, paddingBottom: 28, gap: 12 },
+  tabBtn: {
+    paddingHorizontal: 16,
+    paddingVertical: 7,
+    borderRadius: 8,
+  },
+  tabBtnActive: {
+    backgroundColor: '#004D40',
+  },
+  tabText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#004D40',
+  },
+  tabTextActive: {
+    color: '#FFFFFF',
+  },
+  fontControls: {
+    flexDirection: 'row',
+    gap: 6,
+  },
+  fontBtn: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+    backgroundColor: '#E0F2F1',
+  },
+  fontBtnText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#004D40',
+  },
+  daysBarWrap: {
+    paddingBottom: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E9E6',
+  },
+  daysRow: {
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    gap: 8,
+  },
+  dayChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.90)',
+    borderWidth: 1,
+    borderColor: '#CBE0DC',
+  },
+  dayChipActive: {
+    backgroundColor: '#004D40',
+    borderColor: '#004D40',
+  },
+  dayChipText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#004D40',
+  },
+  dayChipTextActive: {
+    color: '#FFFFFF',
+  },
+  scrollContent: {
+    padding: 16,
+    paddingBottom: 40,
+  },
+  headerTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#004D40',
+    marginTop: 4,
+  },
+  subHeaderTitle: {
+    fontSize: 13,
+    color: '#4F6662',
+    marginBottom: 14,
+    marginTop: 2,
+  },
+  card: {
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 3,
+    elevation: 2,
+    borderLeftWidth: 4,
+    borderLeftColor: '#004D40',
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#004D40',
+    marginBottom: 8,
+  },
+  prayerText: {
+    color: '#1F1F1F',
+    textAlign: 'left',
+  },
+  emptyCard: {
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
+    borderRadius: 12,
+    padding: 24,
+    alignItems: 'center',
+    borderLeftWidth: 4,
+    borderLeftColor: '#80CBC4',
+    marginTop: 8,
+  },
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#004D40',
+    marginBottom: 6,
+  },
+  emptySubtitle: {
+    fontSize: 14,
+    color: '#4F6662',
+    textAlign: 'center',
+  },
 });

@@ -1200,9 +1200,11 @@ function AppNavigator() {
           />
 
           {/* የጸሎትና የምስጋና ስክሪኖች */}
+          <Stack.Screen name="TselotZezewetr" component={TselotZezewetrScreen} options={{ title: 'ጸሎት ዘዘወትር' }} />
+          <Stack.Screen name="AnqetseBirhan" component={AnqetseBirhanScreen} options={{ title: 'አንቀጸ ብርሃን' }} />
+          <Stack.Screen name="YewedswaMelaekt" component={YewedswaMelaektScreen} options={{ title: 'ይዌድስዋ መላእክት' }} />
           <Stack.Screen name="MelkeaIyesus" component={MelkeaIyesusScreen} options={{ title: 'መልክአ ኢየሱስ' }} />
           <Stack.Screen name="MelkeaMariam" component={MelkeaMariamScreen} options={{ title: 'መልክአ ማርያም' }} />
-          <Stack.Screen name="AnqetseBirhan" component={AnqetseBirhanScreen} options={{ title: 'አንቀጸ ብርሃን' }} />
           <Stack.Screen name="WudasieMariam" component={WudasieMariamScreen} options={{ title: 'ውዳሴ ማርያም' }} />
           {/* ክፍሎችና አገልግሎቶች ገጾች */}
           <Stack.Screen name="ExecutiveOffice" component={ExecutiveOfficeScreen} options={{ title: 'የሥራ አስፈጻሚ ጽ/ቤት' }} />

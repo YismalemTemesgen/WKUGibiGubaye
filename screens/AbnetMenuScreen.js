@@ -1,8 +1,15 @@
 import React from 'react';
+<<<<<<< HEAD
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { themedCreate, tc } from '../ThemeContext';
+=======
+import { ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { getAbnetBackground, getAbnetBackgroundByKey } from '../data/abnetBackgrounds';
+>>>>>>> origin/job
 
 const MENU_CONFIG = {
   AbnetMenu: {
@@ -13,7 +20,7 @@ const MENU_CONFIG = {
       {
         id: 'qal',
         title: 'የቃል ትምህርቶች',
-        subtitle: 'የዘወትር ጸሎት፣ ይዌድስዋ መላእክት፣ አንቀጸ ብርሃን፣ መልክአ ማርያም፣ መልክአ ኢየሱስ',
+        subtitle: 'ጸሎት ዘዘወትር፣ ይዌድስዋ መላእክት፣ መልክአ ኢየሱስ፣ መልክአ ማርያም፣ አንቀጸ ብርሃን፣ ውዳሴ ማርያም',
         icon: 'book-open-variant',
         target: 'AbnetLessons',
       },
@@ -28,6 +35,7 @@ const MENU_CONFIG = {
   },
   AbnetLessons: {
     title: 'የቃል ትምህርቶች',
+<<<<<<< HEAD
     subtitle: 'የቃል ጸሎቶችና ምስጋናዎች',
     icon: 'book-open-variant',
     items: [
@@ -50,6 +58,54 @@ const MENU_CONFIG = {
     ],
   },
   ZeweterTselot: { title: 'የዘወትር ጸሎት', items: [] },
+=======
+    subtitle: 'የጸሎትና የምስጋና ትምህርቶች',
+    items: [
+      {
+        id: 'zeweter',
+        title: 'ጸሎት ዘዘወትር',
+        subtitle: 'በግእዝ እና በአማርኛ',
+        icon: 'hands-pray',
+        target: 'TselotZezewetr',
+      },
+      {
+        id: 'wudasie',
+        title: 'ውዳሴ ማርያም',
+        subtitle: 'በግእዝ እና በአማርኛ',
+        icon: 'crown-outline',
+        target: 'WudasieMariam',
+      },
+      {
+        id: 'anqetse',
+        title: 'አንቀጸ ብርሃን',
+        subtitle: 'በግእዝ እና በአማርኛ',
+        icon: 'white-balance-sunny',
+        target: 'AnqetseBirhan',
+      },
+      {
+        id: 'yewedswa',
+        title: 'ይዌድስዋ መላእክት',
+        subtitle: 'በግእዝ እና በአማርኛ',
+        icon: 'book-cross',
+        target: 'YewedswaMelaekt',
+      },
+      {
+        id: 'melkea_mariam',
+        title: 'መልክአ ማርያም',
+        subtitle: 'በግእዝ እና በአማርኛ',
+        icon: 'book-open-page-variant',
+        target: 'MelkeaMariam',
+      },
+      {
+        id: 'melkea_iyesus',
+        title: 'መልክአ ኢየሱስ',
+        subtitle: 'በግእዝ እና በአማርኛ',
+        icon: 'book-open-variant',
+        target: 'MelkeaIyesus',
+      },
+    ],
+  },
+>>>>>>> origin/job
   YewedswaMelaekt: { title: 'ይዌድስዋ መላእክት', items: [] },
   AbnetZemaAkwakwam: { title: 'የአቋቋም ዜማዎች', items: [] },
   AbnetZemaQene: { title: 'የቅኔ ትምህርት', items: [] },
@@ -71,9 +127,23 @@ export default function AbnetMenuScreen({ navigation, route }) {
   const routeName = route?.name || 'AbnetMenu';
   const config = MENU_CONFIG[routeName] || MENU_CONFIG.AbnetMenu;
   const userId = route?.params?.userId;
+  const bgMap = {
+    AbnetMenu: 0,
+    AbnetLessons: 1,
+    AbnetZemaLessons: 2,
+    TselotZezewetr: 7,
+    ZeweterTselot: 7,
+    YewedswaMelaekt: 8,
+  };
+  const bgSource =
+    bgMap[routeName] !== undefined
+      ? getAbnetBackground(bgMap[routeName])
+      : getAbnetBackgroundByKey(routeName);
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+      <ImageBackground source={bgSource} style={styles.bgImage} resizeMode="cover">
+        <View style={styles.bgOverlay}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {config.items.length > 0 ? (
           <>
@@ -117,6 +187,8 @@ export default function AbnetMenuScreen({ navigation, route }) {
           </View>
         )}
       </ScrollView>
+        </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 }
@@ -135,6 +207,7 @@ const styles = themedCreate({
     paddingHorizontal: 16,
     marginBottom: 18,
   },
+<<<<<<< HEAD
   bannerIcon: {
     width: 60,
     height: 60,
@@ -143,12 +216,37 @@ const styles = themedCreate({
     borderColor: '#FFD76A',
     alignItems: 'center',
     justifyContent: 'center',
+=======
+  bgImage: {
+    flex: 1,
+  },
+  bgOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(250, 248, 245, 0.78)',
+  },
+  content: {
+    padding: 16,
+    paddingBottom: 36,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#4F6661',
+    marginBottom: 14,
+    marginHorizontal: 2,
+>>>>>>> origin/job
   },
   bannerTitle: { color: '#FFFFFF', fontSize: 19, fontWeight: 'bold', marginTop: 10, textAlign: 'center' },
   bannerLine: { width: 50, height: 2, backgroundColor: '#D4A82C', marginVertical: 8 },
   bannerSub: { color: '#CDE5E0', fontSize: 13, textAlign: 'center' },
 
   card: {
+<<<<<<< HEAD
+=======
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
+    borderRadius: 14,
+    padding: 15,
+    marginBottom: 12,
+>>>>>>> origin/job
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
@@ -186,10 +284,15 @@ const styles = themedCreate({
   },
 
   emptyCard: {
+<<<<<<< HEAD
     backgroundColor: '#FFFFFF',
     borderRadius: 22,
     borderWidth: 1.5,
     borderColor: '#D4A82C',
+=======
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
+    borderRadius: 16,
+>>>>>>> origin/job
     padding: 28,
     marginTop: 24,
     alignItems: 'center',

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   FlatList,
+  ImageBackground,
   Modal,
   ScrollView,
   StyleSheet,
@@ -11,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { getMezmuratBackground } from '../data/mezmuratBackgrounds';
 import generalHymns from '../data/generalHymns';
 
 const TABS = [
@@ -274,8 +276,26 @@ export default function GeneralMezmuratScreen() {
 
   const isSearching = search.trim().length > 0;
 
+  const screenBgIndex = useMemo(() => {
+    if (activeCollection && activeCollection.title) {
+      let sum = 0;
+      for (let i = 0; i < activeCollection.title.length; i += 1) {
+        sum += activeCollection.title.charCodeAt(i);
+      }
+      return sum % 10;
+    }
+    if (activeTab === 'public') return publicFilter === 'featured' ? 1 : 2;
+    if (activeTab === 'all') return 3 + Math.max(0, SOURCES.findIndex((s) => s.key === selectedSource));
+    return 0;
+  }, [activeTab, activeCollection, publicFilter, selectedSource]);
+
+  const screenBgSource = getMezmuratBackground(screenBgIndex);
+  const modalBgSource = getMezmuratBackground(((selectedHymn?.no || 1) - 1));
+
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+      <ImageBackground source={screenBgSource} style={styles.bgImage} resizeMode="cover">
+        <View style={styles.bgOverlay}>
       {/* Search Bar */}
       <View style={styles.searchWrap}>
         <MaterialCommunityIcons name="magnify" size={22} color="#47736B" />
@@ -590,7 +610,13 @@ export default function GeneralMezmuratScreen() {
         onRequestClose={() => setSelectedHymn(null)}
       >
         <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
+          <ImageBackground
+            source={modalBgSource}
+            style={styles.modalCard}
+            imageStyle={styles.modalCardBgImage}
+            resizeMode="cover"
+          >
+            <View style={styles.modalCardOverlay}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>{selectedHymn?.title}</Text>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -637,19 +663,24 @@ export default function GeneralMezmuratScreen() {
                 {selectedHymn?.lyrics || selectedHymn?.preview}
               </Text>
             </ScrollView>
-          </View>
+            </View>
+          </ImageBackground>
         </View>
       </Modal>
+        </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FAF8F5' },
+  bgImage: { flex: 1 },
+  bgOverlay: { flex: 1, backgroundColor: 'rgba(250, 248, 245, 0.80)' },
   searchWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     marginHorizontal: 16,
     marginTop: 12,
     paddingHorizontal: 14,
@@ -695,7 +726,7 @@ const styles = StyleSheet.create({
     paddingBottom: 36,
   },
   accordionCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 14,
     marginBottom: 12,
     borderWidth: 1,
@@ -763,7 +794,7 @@ const styles = StyleSheet.create({
   },
   personalSection: {
     marginTop: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 14,
     padding: 15,
     borderWidth: 1,
@@ -821,7 +852,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   publicCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 14,
     padding: 16,
     marginBottom: 12,
@@ -862,7 +893,7 @@ const styles = StyleSheet.create({
   drillHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     marginHorizontal: 16,
     marginTop: 10,
     paddingHorizontal: 14,
@@ -894,7 +925,7 @@ const styles = StyleSheet.create({
   filterTextActive: { color: '#FFFFFF' },
   listContent: { padding: 16, paddingBottom: 32 },
   hymnCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 13,
     padding: 13,
     marginBottom: 10,
@@ -929,10 +960,18 @@ const styles = StyleSheet.create({
   modalCard: {
     backgroundColor: '#FAF8F5',
     borderRadius: 16,
-    padding: 18,
     maxHeight: '82%',
     borderWidth: 1,
     borderColor: '#E5E9E6',
+    overflow: 'hidden',
+  },
+  modalCardBgImage: {
+    borderRadius: 16,
+  },
+  modalCardOverlay: {
+    padding: 18,
+    backgroundColor: 'rgba(250, 248, 245, 0.83)',
+    borderRadius: 16,
   },
   modalHeader: {
     flexDirection: 'row',
