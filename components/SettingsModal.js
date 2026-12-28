@@ -586,7 +586,7 @@ export default function SettingsModal({ visible, onClose, isDarkMode, setIsDarkM
                   {renderContactCard(`${dev.id}-tg`, {
                     title: 'Telegram',
                     subtitle: dev.telegram ? `@${dev.telegram}` : 'በቅርብ ቀን ይጨመራል',
-                    icon: 'telegram',
+                    icon: 'send',
                     color: '#229ED9',
                     tint: '#E3F2FD',
                     onPress: () => handleOpenUrl(dev.telegram ? `https://t.me/${dev.telegram}` : ''),

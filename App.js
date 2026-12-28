@@ -573,7 +573,8 @@ import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
 import BegenaAdminScreen from './screens/BegenaAdminScreen';
 
 import explicitRouteNames from './explicitRouteNames';
-
+import TselotZezewetrScreen from './screens/TselotZezewetrScreen';
+import YewedswaMelaektScreen from './screens/YewedswaMelaektScreen';
 const Stack = createNativeStackNavigator();
 const EXACT_HAYMANOTE_TITLE = 'ሃይማኖት አበው';
 
@@ -1168,7 +1169,6 @@ function AppNavigator() {
           <Stack.Screen name="AbnetMenu" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetMenu') }} />
           <Stack.Screen name="AbnetLessons" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetLessons') }} />
           <Stack.Screen name="ZeweterTselot" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('ZeweterTselot') }} />
-          <Stack.Screen name="YewedswaMelaekt" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('YewedswaMelaekt') }} />
           <Stack.Screen name="AbnetZemaLessons" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaLessons') }} />
           <Stack.Screen name="AbnetZemaBooks" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaBooks') }} />
           <Stack.Screen name="AbnetZemaOther" component={AbnetMenuScreen} options={{ title: abnetMenuTitle('AbnetZemaOther') }} />
