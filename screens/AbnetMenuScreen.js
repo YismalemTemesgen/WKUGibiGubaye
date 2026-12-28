@@ -1,13 +1,15 @@
 import React from 'react';
-import { ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ImageBackground, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { getAbnetBackground, getAbnetBackgroundByKey } from '../data/abnetBackgrounds';
+import { themedCreate, tc, useTheme } from '../ThemeContext';
 
 const MENU_CONFIG = {
   AbnetMenu: {
     title: 'የግቢ ጉባዬ አብነት',
     subtitle: 'የቃልና የዜማ ትምህርቶችን ይምረጡ',
+    icon: 'school-outline',
     items: [
       {
         id: 'qal',
@@ -28,6 +30,7 @@ const MENU_CONFIG = {
   AbnetLessons: {
     title: 'የቃል ትምህርቶች',
     subtitle: 'የጸሎትና የምስጋና ትምህርቶች',
+    icon: 'book-open-variant',
     items: [
       {
         id: 'zeweter',
@@ -73,7 +76,17 @@ const MENU_CONFIG = {
       },
     ],
   },
-  YewedswaMelaekt: { title: 'ይዌድስዋ መላእክት', items: [] },
+  AbnetZemaLessons: {
+    title: 'የዜማ ትምህርቶች',
+    subtitle: 'የአብነት ዜማ ትምህርቶች',
+    icon: 'music-note',
+    items: [
+      { id: 'akwakwam', title: 'የአቋቋም ዜማዎች', icon: 'music-clef-treble', target: 'AbnetZemaAkwakwam' },
+      { id: 'qene', title: 'የቅኔ ትምህርት', icon: 'feather', target: 'AbnetZemaQene' },
+      { id: 'digna', title: 'የድጓ ትምህርት', icon: 'book-music', target: 'AbnetZemaDigna' },
+      { id: 'other', title: 'ሌሎች ዜማዎች', icon: 'dots-horizontal-circle-outline', target: 'OtherZema' },
+    ],
+  },
   AbnetZemaAkwakwam: { title: 'የአቋቋም ዜማዎች', items: [] },
   AbnetZemaQene: { title: 'የቅኔ ትምህርት', items: [] },
   AbnetZemaDigna: { title: 'የድጓ ትምህርት', items: [] },
@@ -91,6 +104,7 @@ export function abnetMenuTitle(routeName) {
 }
 
 export default function AbnetMenuScreen({ navigation, route }) {
+  const { isDarkMode } = useTheme();
   const routeName = route?.name || 'AbnetMenu';
   const config = MENU_CONFIG[routeName] || MENU_CONFIG.AbnetMenu;
   const userId = route?.params?.userId;
@@ -110,21 +124,30 @@ export default function AbnetMenuScreen({ navigation, route }) {
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
       <ImageBackground source={bgSource} style={styles.bgImage} resizeMode="cover">
-        <View style={styles.bgOverlay}>
+        <View style={[styles.bgOverlay, isDarkMode && styles.bgOverlayDark]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {!!config.subtitle && <Text style={styles.subtitle}>{config.subtitle}</Text>}
+        {config.items.length > 0 && (
+          <View style={styles.banner}>
+            <View style={styles.bannerIcon}>
+              <MaterialCommunityIcons name={config.icon} size={32} color="#FFD76A" />
+            </View>
+            <Text style={styles.bannerTitle}>{config.title}</Text>
+            <View style={styles.bannerLine} />
+            <Text style={styles.bannerSub}>{config.subtitle}</Text>
+          </View>
+        )}
 
         {config.items.length > 0 ? (
           config.items.map((item, index) => (
             <TouchableOpacity
               key={item.id}
               activeOpacity={0.8}
-              style={styles.card}
+              style={[styles.card, isDarkMode && styles.cardDark]}
               onPress={() => navigation.navigate(item.target, { userId })}
               accessibilityRole="button"
             >
               <View style={styles.iconCircle}>
-                <MaterialCommunityIcons name={item.icon || 'book-open-variant'} size={24} color="#004D40" />
+                <MaterialCommunityIcons name={item.icon || 'book-open-variant'} size={24} color={tc('#004D40')} />
               </View>
               <View style={styles.textWrap}>
                 <Text style={styles.cardTitle}>{item.title}</Text>
@@ -133,12 +156,12 @@ export default function AbnetMenuScreen({ navigation, route }) {
               <View style={styles.badge}>
                 <Text style={styles.badgeText}>{index + 1}</Text>
               </View>
-              <MaterialCommunityIcons name="chevron-right" size={24} color="#52736C" />
+              <MaterialCommunityIcons name="chevron-right" size={24} color={tc('#52736C')} />
             </TouchableOpacity>
           ))
         ) : (
-          <View style={styles.emptyCard}>
-            <MaterialCommunityIcons name="book-clock-outline" size={44} color="#004D40" />
+          <View style={[styles.emptyCard, isDarkMode && styles.cardDark]}>
+            <MaterialCommunityIcons name="book-clock-outline" size={44} color={tc('#004D40')} />
             <Text style={styles.emptyTitle}>{config.title}</Text>
             <Text style={styles.emptyDesc}>የዚህ ክፍል ትምህርትና ጽሑፍ በቅርብ ቀን ይጨመራል።</Text>
           </View>
@@ -150,7 +173,7 @@ export default function AbnetMenuScreen({ navigation, route }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedCreate({
   container: {
     flex: 1,
     backgroundColor: '#FAF8F5',
@@ -162,16 +185,39 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'rgba(250, 248, 245, 0.78)',
   },
+  bgOverlayDark: {
+    backgroundColor: 'rgba(18, 18, 18, 0.82)',
+  },
+  cardDark: {
+    backgroundColor: 'rgba(30, 30, 30, 0.94)',
+  },
   content: {
     padding: 16,
     paddingBottom: 36,
   },
-  subtitle: {
-    fontSize: 14,
-    color: '#4F6661',
-    marginBottom: 14,
-    marginHorizontal: 2,
+  banner: {
+    backgroundColor: '#004D40',
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: '#D4A82C',
+    alignItems: 'center',
+    paddingVertical: 22,
+    paddingHorizontal: 16,
+    marginBottom: 18,
   },
+  bannerIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 1.5,
+    borderColor: '#FFD76A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bannerTitle: { color: '#FFFFFF', fontSize: 19, fontWeight: 'bold', marginTop: 10, textAlign: 'center' },
+  bannerLine: { width: 50, height: 2, backgroundColor: '#D4A82C', marginVertical: 8 },
+  bannerSub: { color: '#CDE5E0', fontSize: 13, textAlign: 'center' },
+
   card: {
     backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 14,
