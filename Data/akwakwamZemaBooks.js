@@ -1,23 +1,10 @@
-// የ «የአቋቋም ዜማዎች» መጻሕፍት ዝርዝር
-// 1. በኦንላይን ሊንክ ለመክፈት፦ `url` ላይ ሊንኩን አስገባ።
-// 2. ከፕሮጀክቱ ፎልደር (`assets/zema/`) ለመክፈት፦
-//    - ፋይሎቹን `assets/zema/` ውስጥ በተሰጣቸው ስም አስገብተህ `// asset: require(...)` የሚለውን `//` አጥፋ።
-
+// የ «የአቋቋም ዜማዎች» መጻሕፍት ዝርዝር (OneDrive Online PDF ሊንኮች)
 export const akwakwamZemaBooks = [
   {
     id: '1',
-    title: 'ፍሬ ማኀሌት',
+    title: 'ዝክረ ቃል',
     subtitle: 'የአቋቋም መጽሐፍ (PDF)',
-    fileName: 'fire_mahlet.pdf',
-    url: '',
-    // asset: require('../assets/zema/fire_mahlet.pdf'),
-  },
-  {
-    id: '2',
-    title: 'መጽሐፈ ቅኔ ዝክረ ሊቃውንት',
-    subtitle: 'የቅኔና የአቋቋም መጽሐፍ (PDF)',
-    fileName: 'metshafe_qene_zikre_liqawnt.pdf',
-    url: '',
-    // asset: require('../assets/zema/metshafe_qene_zikre_liqawnt.pdf'),
+    fileName: 'zikre_qal.pdf',
+    url: 'https://1drv.ms/b/c/62DF8036C3482839/IQC3aYP6UH-kSr_Yi1W7mgufAV7F2xxTCE_nI4wlWVB7eRw?e=lJ4aYq',
   },
 ];

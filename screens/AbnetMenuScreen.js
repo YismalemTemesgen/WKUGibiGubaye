@@ -1,7 +1,8 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { getAbnetBackground, getAbnetBackgroundByKey } from '../data/abnetBackgrounds';
 
 const MENU_CONFIG = {
   AbnetMenu: {
@@ -11,7 +12,7 @@ const MENU_CONFIG = {
       {
         id: 'qal',
         title: 'የቃል ትምህርቶች',
-        subtitle: 'የዘወትር ጸሎት፣ ይዌድስዋ መላእክት፣ አንቀጸ ብርሃን፣ መልክአ ማርያም፣ መልክአ ኢየሱስ',
+        subtitle: 'ጸሎት ዘዘወትር፣ ይዌድስዋ መላእክት፣ መልክአ ኢየሱስ፣ መልክአ ማርያም፣ አንቀጸ ብርሃን፣ ውዳሴ ማርያም',
         icon: 'book-open-variant',
         target: 'AbnetLessons',
       },
@@ -26,71 +27,52 @@ const MENU_CONFIG = {
   },
   AbnetLessons: {
     title: 'የቃል ትምህርቶች',
-    subtitle: 'የቃል ጸሎቶችና ምስጋናዎች',
+    subtitle: 'የጸሎትና የምስጋና ትምህርቶች',
     items: [
       {
         id: 'zeweter',
-        title: 'የዘወትር ጸሎት',
+        title: 'ጸሎት ዘዘወትር',
+        subtitle: 'በግእዝ እና በአማርኛ',
         icon: 'hands-pray',
-        target: 'ZeweterTselot',
+        target: 'TselotZezewetr',
       },
       {
-        id: 'yewedswa',
-        title: 'ይዌድስዋ መላእክት',
-        icon: 'book-cross',
-        target: 'YewedswaMelaekt',
+        id: 'wudasie',
+        title: 'ውዳሴ ማርያም',
+        subtitle: 'በግእዝ እና በአማርኛ',
+        icon: 'crown-outline',
+        target: 'WudasieMariam',
       },
       {
         id: 'anqetse',
         title: 'አንቀጸ ብርሃን',
+        subtitle: 'በግእዝ እና በአማርኛ',
         icon: 'white-balance-sunny',
         target: 'AnqetseBirhan',
       },
       {
+        id: 'yewedswa',
+        title: 'ይዌድስዋ መላእክት',
+        subtitle: 'በግእዝ እና በአማርኛ',
+        icon: 'book-cross',
+        target: 'YewedswaMelaekt',
+      },
+      {
         id: 'melkea_mariam',
         title: 'መልክአ ማርያም',
+        subtitle: 'በግእዝ እና በአማርኛ',
         icon: 'book-open-page-variant',
         target: 'MelkeaMariam',
       },
       {
         id: 'melkea_iyesus',
         title: 'መልክአ ኢየሱስ',
+        subtitle: 'በግእዝ እና በአማርኛ',
         icon: 'book-open-variant',
         target: 'MelkeaIyesus',
       },
     ],
   },
-  AbnetZemaLessons: {
-    title: 'የዜማ ትምህርቶች',
-    subtitle: 'የአብነት ዜማ ትምህርቶች',
-    items: [
-      {
-        id: 'akwakwam',
-        title: 'የአቋቋም ዜማዎች',
-        icon: 'music-clef-treble',
-        target: 'AbnetZemaAkwakwam',
-      },
-      {
-        id: 'qene',
-        title: 'የቅኔ ትምህርት',
-        icon: 'feather',
-        target: 'AbnetZemaQene',
-      },
-      {
-        id: 'digna',
-        title: 'የድጓ ትምህርት',
-        icon: 'book-music',
-        target: 'AbnetZemaDigna',
-      },
-      {
-        id: 'other',
-        title: 'ሌሎች ዜማዎች',
-        icon: 'dots-horizontal-circle-outline',
-        target: 'OtherZema',
-      },
-    ],
-  },
-  ZeweterTselot: { title: 'የዘወትር ጸሎት', items: [] },
   YewedswaMelaekt: { title: 'ይዌድስዋ መላእክት', items: [] },
   AbnetZemaAkwakwam: { title: 'የአቋቋም ዜማዎች', items: [] },
   AbnetZemaQene: { title: 'የቅኔ ትምህርት', items: [] },
@@ -112,9 +94,23 @@ export default function AbnetMenuScreen({ navigation, route }) {
   const routeName = route?.name || 'AbnetMenu';
   const config = MENU_CONFIG[routeName] || MENU_CONFIG.AbnetMenu;
   const userId = route?.params?.userId;
+  const bgMap = {
+    AbnetMenu: 0,
+    AbnetLessons: 1,
+    AbnetZemaLessons: 2,
+    TselotZezewetr: 7,
+    ZeweterTselot: 7,
+    YewedswaMelaekt: 8,
+  };
+  const bgSource =
+    bgMap[routeName] !== undefined
+      ? getAbnetBackground(bgMap[routeName])
+      : getAbnetBackgroundByKey(routeName);
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+      <ImageBackground source={bgSource} style={styles.bgImage} resizeMode="cover">
+        <View style={styles.bgOverlay}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {!!config.subtitle && <Text style={styles.subtitle}>{config.subtitle}</Text>}
 
@@ -148,6 +144,8 @@ export default function AbnetMenuScreen({ navigation, route }) {
           </View>
         )}
       </ScrollView>
+        </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 }
@@ -156,6 +154,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FAF8F5',
+  },
+  bgImage: {
+    flex: 1,
+  },
+  bgOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(250, 248, 245, 0.78)',
   },
   content: {
     padding: 16,
@@ -168,7 +173,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 2,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 14,
     padding: 15,
     marginBottom: 12,
@@ -223,7 +228,7 @@ const styles = StyleSheet.create({
     color: '#004D40',
   },
   emptyCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 16,
     padding: 28,
     marginTop: 24,

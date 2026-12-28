@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  ImageBackground,
   Linking,
   ScrollView,
   StyleSheet,
@@ -11,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { getAbnetBackground } from '../data/abnetBackgrounds';
 import { dignaZemaBooks } from '../data/dignaZemaBooks';
 
 export default function DignaZemaScreen() {
@@ -61,6 +63,8 @@ export default function DignaZemaScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+      <ImageBackground source={getAbnetBackground(5)} style={styles.bgImage} resizeMode="cover">
+        <View style={styles.bgOverlay}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.subtitle}>የድጓ ትምህርት መጻሕፍት (PDF)</Text>
 
@@ -94,6 +98,8 @@ export default function DignaZemaScreen() {
           );
         })}
       </ScrollView>
+        </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 }
@@ -102,6 +108,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FAF8F5',
+  },
+  bgImage: {
+    flex: 1,
+  },
+  bgOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(250, 248, 245, 0.78)',
   },
   content: {
     padding: 16,
@@ -114,7 +127,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 2,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 14,
     padding: 15,
     marginBottom: 12,

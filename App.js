@@ -15,7 +15,6 @@ import QuestionSupportScreen from './screens/QuestionSupportScreen';
 import HaymanoteAbewScreen from './screens/HaymanoteAbewScreen';
 import GeneratedHaymanoteTopicScreen from './screens/GeneratedHaymanoteTopicScreen';
 import OrthodoxAnswersScreen from './screens/OrthodoxAnswersScreen';
-import extraRoutes from './screens/extraRoutes';
 import AlmesmayaScreen from './screens/AlmesmayaScreen';
 import AmeHawaryatScreen from './screens/AmeHawaryatScreen';
 import HereneosScreen from './screens/HereneosScreen';
@@ -153,8 +152,10 @@ import OtherZemaScreen from './screens/OtherZemaScreen';
 import AkwakwamZemaScreen from './screens/AkwakwamZemaScreen';
 import QeneZemaScreen from './screens/QeneZemaScreen';
 import DignaZemaScreen from './screens/DignaZemaScreen';
+import YewedswaMelaektScreen from './screens/YewedswaMelaektScreen';
 
 // የጸሎትና የምስጋና ስክሪኖች (መልክአ ኢየሱስ፣ መልክአ ማርያም፣ አንቀጸ ብርሃን፣ ውዳሴ ማርያም)
+import TselotZezewetrScreen from './screens/TselotZezewetrScreen';
 import MelkeaIyesusScreen from './screens/MelkeaIyesusScreen';
 import AnqetseBirhanScreen from './screens/AnqetseBirhanScreen';
 import MelkeaMariamScreen from './screens/MelkeaMariamScreen';
@@ -528,16 +529,6 @@ export default function App() {
             options={{ title: abnetMenuTitle('AbnetLessons') }}
           />
           <Stack.Screen
-            name="ZeweterTselot"
-            component={AbnetMenuScreen}
-            options={{ title: abnetMenuTitle('ZeweterTselot') }}
-          />
-          <Stack.Screen
-            name="YewedswaMelaekt"
-            component={AbnetMenuScreen}
-            options={{ title: abnetMenuTitle('YewedswaMelaekt') }}
-          />
-          <Stack.Screen
             name="AbnetZemaLessons"
             component={AbnetMenuScreen}
             options={{ title: abnetMenuTitle('AbnetZemaLessons') }}
@@ -624,9 +615,11 @@ export default function App() {
           />
 
           {/* የጸሎትና የምስጋና ስክሪኖች */}
+          <Stack.Screen name="TselotZezewetr" component={TselotZezewetrScreen} options={{ title: 'ጸሎት ዘዘወትር' }} />
+          <Stack.Screen name="AnqetseBirhan" component={AnqetseBirhanScreen} options={{ title: 'አንቀጸ ብርሃን' }} />
+          <Stack.Screen name="YewedswaMelaekt" component={YewedswaMelaektScreen} options={{ title: 'ይዌድስዋ መላእክት' }} />
           <Stack.Screen name="MelkeaIyesus" component={MelkeaIyesusScreen} options={{ title: 'መልክአ ኢየሱስ' }} />
           <Stack.Screen name="MelkeaMariam" component={MelkeaMariamScreen} options={{ title: 'መልክአ ማርያም' }} />
-          <Stack.Screen name="AnqetseBirhan" component={AnqetseBirhanScreen} options={{ title: 'አንቀጸ ብርሃን' }} />
           <Stack.Screen name="WudasieMariam" component={WudasieMariamScreen} options={{ title: 'ውዳሴ ማርያም' }} />
 
           {/* የመሠረታዊ ትምህርትና ድኅነት ስክሪኖች */}
@@ -752,14 +745,6 @@ export default function App() {
           <Stack.Screen name="SunteyuScreen" component={SunteyuScreen} options={{ title: 'ሃይማኖተ አበው ዘስኑትዩ' }} />
           <Stack.Screen name="TewodosiosScreen" component={TewodosiosScreen} options={{ title: 'ሃይማኖተ አበው ዘቴዎዶስዮስ' }} />
           <Stack.Screen name="ZekariasYihyaBatch2Screen" component={ZekariasYihyaBatch2Screen} options={{ title: 'ሃይማኖተ አበው ዘዘካርያስ ይሕያ' }} />
-          {extraRoutes.map(({ name, component, ownHeader }) => (
-            <Stack.Screen
-              key={name}
-              name={name}
-              component={component}
-              options={ownHeader ? { headerShown: false } : { title: '' }}
-            />
-          ))}
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
