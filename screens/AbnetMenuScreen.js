@@ -73,6 +73,36 @@ const MENU_CONFIG = {
       },
     ],
   },
+    AbnetZemaLessons: {
+    title: 'የዜማ ትምህርቶች',
+    subtitle: 'የዜማ ትምህርት ክፍሉን ይምረጡ',
+    items: [
+      {
+        id: 'akwakwam',
+        title: 'የአቋቋም ዜማዎች',
+        icon: 'music',
+        target: 'AbnetZemaAkwakwam',
+      },
+      {
+        id: 'qene',
+        title: 'የቅኔ ትምህርት',
+        icon: 'feather',
+        target: 'AbnetZemaQene',
+      },
+      {
+        id: 'digna',
+        title: 'የድጓ ትምህርት',
+        icon: 'music-clef-treble',
+        target: 'AbnetZemaDigna',
+      },
+      {
+        id: 'other',
+        title: 'ሌሎች ዜማዎች',
+        icon: 'book-music',
+        target: 'OtherZema',
+      },
+    ],
+  },
   YewedswaMelaekt: { title: 'ይዌድስዋ መላእክት', items: [] },
   AbnetZemaAkwakwam: { title: 'የአቋቋም ዜማዎች', items: [] },
   AbnetZemaQene: { title: 'የቅኔ ትምህርት', items: [] },
@@ -120,8 +150,7 @@ export default function AbnetMenuScreen({ navigation, route }) {
               key={item.id}
               activeOpacity={0.8}
               style={styles.card}
-              onPress={() => navigation.navigate(item.target, { userId })}
-              accessibilityRole="button"
+              onPress={() => navigation.push(item.target, { userId })}              accessibilityRole="button"
             >
               <View style={styles.iconCircle}>
                 <MaterialCommunityIcons name={item.icon || 'book-open-variant'} size={24} color="#004D40" />
