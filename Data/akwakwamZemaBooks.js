@@ -1,10 +1,10 @@
-// የ «የአቋቋም ዜማዎች» መጻሕፍት ዝርዝር (OneDrive Online PDF ሊንኮች)
+// የ «የአቋቋም ዜማዎች» መጻሕፍት ዝርዝር (Google Drive Online PDF ሊንኮች)
 export const akwakwamZemaBooks = [
   {
     id: '1',
-    title: 'ዝክረ ቃል',
+    title: 'የታረመ ዝክረ ቃል ዘፍሬ ስብሐት',
     subtitle: 'የአቋቋም መጽሐፍ (PDF)',
     fileName: 'zikre_qal.pdf',
-    url: 'https://1drv.ms/b/c/62DF8036C3482839/IQC3aYP6UH-kSr_Yi1W7mgufAV7F2xxTCE_nI4wlWVB7eRw?e=lJ4aYq',
+    url: 'https://drive.google.com/file/d/1e6dS-aNL-u3gPxa4xYOZ56wfttztb3d4/view?usp=drive_link',
   },
 ];
