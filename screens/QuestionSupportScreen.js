@@ -5,6 +5,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { themedCreate, tc } from '../ThemeContext';
 import { qaSupabase } from '../qaSupabase';
+import EmailSignIn from './EmailSignIn';
 
 // Google Cloud Console > Credentials > the "Web application" client ID
 const WEB_CLIENT_ID = 'PASTE_WEB_CLIENT_ID.apps.googleusercontent.com';
@@ -171,6 +172,7 @@ export default function QuestionSupportScreen() {
             <MaterialCommunityIcons name="google" size={20} color="#FFF" />
             <Text style={styles.primaryBtnText}>በ Google ይጠቀሙ</Text>
           </TouchableOpacity>
+          <EmailSignIn />
         </View>
       );
     }
