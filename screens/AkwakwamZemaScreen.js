@@ -61,6 +61,19 @@ export default function AkwakwamZemaScreen() {
     );
   };
 
+  // downloadUrl ካለ ፋይሉን ያወርዳል፤ ከሌለ መጽሐፉን ይከፍታል
+  const handleDownload = async (book) => {
+    if (!book.downloadUrl) {
+      handleOpenBook(book);
+      return;
+    }
+    try {
+      await Linking.openURL(book.downloadUrl.trim());
+    } catch (_err) {
+      Alert.alert('ስህተት', 'ፋይሉን ማውረድ አልተቻለም።');
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
       <ImageBackground source={getAbnetBackground(3)} style={styles.bgImage} resizeMode="cover">
@@ -92,7 +105,13 @@ export default function AkwakwamZemaScreen() {
               {isLoading ? (
                 <ActivityIndicator size="small" color="#004D40" />
               ) : (
-                <MaterialCommunityIcons name="open-in-new" size={22} color="#004D40" />
+                <TouchableOpacity
+                  onPress={() => handleDownload(book)}
+                  accessibilityLabel={`${book.title} አውርድ`}
+                  hitSlop={10}
+                >
+                  <MaterialCommunityIcons name="download" size={26} color="#004D40" />
+                </TouchableOpacity>
               )}
             </TouchableOpacity>
           );

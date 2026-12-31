@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  ImageBackground,
   Linking,
   ScrollView,
   StyleSheet,
@@ -11,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { getAbnetBackground } from '../data/abnetBackgrounds';
 import { qeneZemaBooks } from '../data/qeneZemaBooks';
 
 export default function QeneZemaScreen() {
@@ -59,8 +61,23 @@ export default function QeneZemaScreen() {
     );
   };
 
+  // downloadUrl ካለ ፋይሉን ያወርዳል፤ ከሌለ መጽሐፉን ይከፍታል
+  const handleDownload = async (book) => {
+    if (!book.downloadUrl) {
+      handleOpenBook(book);
+      return;
+    }
+    try {
+      await Linking.openURL(book.downloadUrl.trim());
+    } catch (_err) {
+      Alert.alert('ስህተት', 'ፋይሉን ማውረድ አልተቻለም።');
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+      <ImageBackground source={getAbnetBackground(4)} style={styles.bgImage} resizeMode="cover">
+        <View style={styles.bgOverlay}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.subtitle}>የቅኔ ትምህርት መጻሕፍት (PDF)</Text>
 
@@ -88,12 +105,20 @@ export default function QeneZemaScreen() {
               {isLoading ? (
                 <ActivityIndicator size="small" color="#004D40" />
               ) : (
-                <MaterialCommunityIcons name="open-in-new" size={22} color="#004D40" />
+                <TouchableOpacity
+                  onPress={() => handleDownload(book)}
+                  accessibilityLabel={`${book.title} አውርድ`}
+                  hitSlop={10}
+                >
+                  <MaterialCommunityIcons name="download" size={26} color="#004D40" />
+                </TouchableOpacity>
               )}
             </TouchableOpacity>
           );
         })}
       </ScrollView>
+        </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 }
@@ -102,6 +127,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FAF8F5',
+  },
+  bgImage: {
+    flex: 1,
+  },
+  bgOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(250, 248, 245, 0.78)',
   },
   content: {
     padding: 16,
@@ -114,7 +146,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 2,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.93)',
     borderRadius: 14,
     padding: 15,
     marginBottom: 12,
