@@ -35,7 +35,57 @@ async function notifyStudent(userId: string, refNo: number) {
   }
 }
 
+async function saveAnnouncement(post: any) {
+  const raw: string = (post.text ?? post.caption ?? '').trim();
+
+  // Lets you find the channel ID
+  if (/^\/chatid(@\w+)?$/.test(raw)) {
+    await reply(post, `Chat ID: ${post.chat.id}`);
+    return;
+  }
+
+  if (String(post.chat.id) !== env('ANNOUNCEMENT_CHANNEL_ID')) return;
+
+  // #ሰርዝ: reply to a post with it, or edit the post to include it
+  if (raw.includes('#ሰርዝ')) {
+    const targetId = post.reply_to_message?.message_id ?? post.message_id;
+    const { error } = await db.from('announcements')
+      .update({
+        deleted: true,
+        title: null,
+        body: null,
+        media: [],
+        updated_at: new Date().toISOString(),
+      })
+      .eq('telegram_chat_id', post.chat.id)
+      .eq('telegram_message_id', targetId);
+    if (error) throw error;
+    return;
+  }
+
+  if (!raw) return; // photos without captions come in a later milestone
+
+  const { error } = await db.from('announcements').upsert({
+    telegram_chat_id: post.chat.id,
+    telegram_message_id: post.message_id,
+    body: raw.replaceAll('#አስቸኳይ', '').trim(),
+    urgent: raw.includes('#አስቸኳይ'),
+    deleted: false,
+    source: 'telegram',
+    created_at: new Date(post.date * 1000).toISOString(),
+    updated_at: new Date().toISOString(),
+  }, { onConflict: 'telegram_chat_id,telegram_message_id' });
+  if (error) throw error;
+}
+
 async function handle(update: any) {
+  // Channel posts become announcements
+  const post = update.channel_post ?? update.edited_channel_post;
+  if (post) {
+    await saveAnnouncement(post);
+    return;
+  }
+
   const msg = update.message;
   if (!msg?.text || !msg.from) return;
   const text = msg.text.trim();
@@ -83,7 +133,7 @@ async function handle(update: any) {
 }
 
 Deno.serve(async (req) => {
-  if (req.headers.get('x-telegram-bot-api-secret-token') !== env('HOOK_SECRET')) {
+  if (req.headers.get('x-telegram-bot-api-secret-token') !== env('TG_WEBHOOK_SECRET')) {
     return new Response('forbidden', { status: 403 });
   }
   const update = await req.json();

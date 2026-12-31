@@ -7,54 +7,40 @@ import {
   StyleSheet,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
-import { db } from "../firebaseConfig";
+import { qaSupabase as supabase } from "../qaSupabase";
 import { themedCreate, tc } from '../ThemeContext';
 
 export default function AnnouncementsScreen() {
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  const load = async () => {
+    const { data, error } = await supabase
+      .from("announcements")
+      .select("*")
+      .eq("deleted", false)
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) console.warn("Announcements:", error.message);
+    else setAnnouncements(data);
+    setError(!!error);
+    setLoading(false);
+  };
 
   useEffect(() => {
-    const q = query(
-      collection(db, "announcements"),
-      orderBy("createdAt", "desc")
-    );
-
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const list = snapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-
-        const seenIds = new Set();
-        const uniqueList = list.filter((item) => {
-          if (item.messageId === undefined || item.messageId === null || item.messageId === "") {
-            return true;
-          }
-          const normalizedId = String(item.messageId);
-          if (seenIds.has(normalizedId)) return false;
-          seenIds.add(normalizedId);
-          return true;
-        });
-
-        setAnnouncements(uniqueList);
-        setLoading(false);
-      },
-      (error) => {
-        console.error("Firestore error:", error);
-        setLoading(false);
-      }
-    );
-
-    return () => unsubscribe();
+    load();
   }, []);
 
-  const formatDate = (timestamp) => {
-    if (!timestamp) return "";
-    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+  const onRefresh = () => {
+    setLoading(true);
+    load();
+  };
+
+  const formatDate = (value) => {
+    if (!value) return "";
+    const date = new Date(value);
     if (isNaN(date.getTime())) return "";
     return date.toLocaleString();
   };
@@ -63,9 +49,9 @@ export default function AnnouncementsScreen() {
     <View style={styles.card}>
       <View style={styles.cardHeader}>
         <Text style={styles.badge}>
-          {item.source === "telegram" ? "Telegram" : "ማስታወቂያ"}
+          {item.urgent ? "አስቸኳይ" : "ማስታወቂያ"}
         </Text>
-        <Text style={styles.date}>{formatDate(item.createdAt)}</Text>
+        <Text style={styles.date}>{formatDate(item.created_at)}</Text>
       </View>
 
       {item.title ? <Text style={styles.title}>{item.title}</Text> : null}
@@ -73,10 +59,10 @@ export default function AnnouncementsScreen() {
     </View>
   );
 
-  if (loading) {
+  if (loading && announcements.length === 0) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color={tc('#1E3A8A')} />
+        <ActivityIndicator size="large" color={tc('#004D40')} />
         <Text style={styles.loadingText}>ማስታወቂያዎችን በመጫን ላይ...</Text>
       </View>
     );
@@ -90,8 +76,14 @@ export default function AnnouncementsScreen() {
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         contentContainerStyle={styles.listContent}
+        refreshing={loading}
+        onRefresh={onRefresh}
         ListEmptyComponent={
-          <Text style={styles.emptyText}>እስካሁን ምንም ማስታወቂያ የለም።</Text>
+          <Text style={styles.emptyText}>
+            {error
+              ? "መጫን አልተቻለም። ለመሞከር ወደታች ይሳቡ።"
+              : "እስካሁን ምንም ማስታወቂያ የለም።"}
+          </Text>
         }
       />
     </SafeAreaView>
@@ -123,6 +115,7 @@ const styles = themedCreate({
     paddingBottom: 10,
   },
   listContent: {
+    flexGrow: 1,
     paddingHorizontal: 16,
     paddingBottom: 24,
   },
@@ -144,8 +137,8 @@ const styles = themedCreate({
     marginBottom: 8,
   },
   badge: {
-    backgroundColor: "#DBEAFE",
-    color: "#1E40AF",
+    backgroundColor: "#E0F2F1",
+    color: "#004D40",
     fontSize: 12,
     fontWeight: "600",
     paddingHorizontal: 8,
