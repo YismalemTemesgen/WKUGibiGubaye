@@ -12,10 +12,7 @@ import {
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import QRCode from 'react-native-qrcode-svg';
 import { themedCreate, tc } from '../ThemeContext';
-
-// Telegram Integration Keys from .env
-const BOT_TOKEN = process.env.EXPO_PUBLIC_BOT_TOKEN_CASE;
-const CHAT_ID = process.env.EXPO_PUBLIC_CHAT_ID;
+import { qaSupabase } from '../qaSupabase';
 
 const batches = [
   'First Year',
@@ -25,9 +22,6 @@ const batches = [
   'Fifth Year',
   'Other',
 ];
-
-// Telegram Markdown ውስጥ ችግር የሚፈጥሩ ምልክቶችን ማጽዳት
-const clean = (s) => String(s).replace(/[*_`\[\]]/g, '');
 
 // ልዩ የኬዝ መለያ ቁጥር (ምሳሌ፦ CASE-4F7K2Q)
 const makeCaseId = () => {
@@ -106,14 +100,6 @@ export default function CaseFormScreen({ navigation }) {
       Alert.alert('ትኩረት', 'እባክዎን የኬዙን ዝርዝር መረጃ ያስገቡ!');
       return;
     }
-    if (!BOT_TOKEN) {
-      Alert.alert('ስህተት', 'የቦት ቶከን (Bot Token) በ .env ፋይል ውስጥ አልተገኘም!');
-      return;
-    }
-    if (!CHAT_ID) {
-      Alert.alert('ስህተት', 'Chat ID በ .env ፋይል ውስጥ አልተገኘም!');
-      return;
-    }
 
     setLoading(true);
 
@@ -126,51 +112,37 @@ export default function CaseFormScreen({ navigation }) {
     const qrValue = `WKUGG-CASE|${caseId}|${name}|${phone}`;
 
     const message =
-`📌 *አዲስ የኬዝ መመዝገቢያ ፎርም*
+`📌 አዲስ የኬዝ መመዝገቢያ ፎርም
 
-🆔 *የኬዝ ቁጥር:* ${caseId}
-👤 *ስም:* ${clean(name)}
-🎓 *Batch:* ${selectedBatch}
-📚 *Department:* ${clean(dept) || 'ያልተጠቀሰ'}
-🏢 *Section:* ${clean(section.trim()) || 'ያልተጠቀሰ'}
-🏠 *Dormitory:* ${clean(dormitory.trim()) || 'ያልተጠቀሰ'}
-📞 *Phone:* ${clean(phone) || 'ያልተጠቀሰ'}
-✈️ *Telegram:* ${clean(telegramUsername.trim()) || 'ያልተጠቀሰ'}
+🆔 የኬዝ ቁጥር: ${caseId}
+👤 ስም: ${name}
+🎓 Batch: ${selectedBatch}
+📚 Department: ${dept || 'ያልተጠቀሰ'}
+🏢 Section: ${section.trim() || 'ያልተጠቀሰ'}
+🏠 Dormitory: ${dormitory.trim() || 'ያልተጠቀሰ'}
+📞 Phone: ${phone || 'ያልተጠቀሰ'}
+✈️ Telegram: ${telegramUsername.trim() || 'ያልተጠቀሰ'}
 
-📝 *የኬዝ ዝርዝር:*
-${clean(caseDetail.trim()).slice(0, 3000)}`;
+📝 የኬዝ ዝርዝር:
+${caseDetail.trim().slice(0, 3000)}`;
 
     try {
-      const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: CHAT_ID,
-          text: message,
-          parse_mode: 'Markdown',
-        }),
+      const { error } = await qaSupabase.functions.invoke('send-telegram', {
+        body: { type: 'case', text: message.slice(0, 4000) },
       });
+      if (error) throw error;
 
-      const data = await response.json();
-
-      if (response.ok && data.ok) {
-        setReceipt({
-          caseId,
-          name,
-          batch: selectedBatch,
-          department: dept,
-          qr: qrValue,
-        });
-        resetForm();
-      } else {
-        Alert.alert(
-          'Telegram Error',
-          `Error Code: ${data.error_code || 'Unknown'}\nDescription: ${data.description || 'ያልታወቀ ስህተት አጋጥሟል'}`
-        );
-      }
+      setReceipt({
+        caseId,
+        name,
+        batch: selectedBatch,
+        department: dept,
+        qr: qrValue,
+      });
+      resetForm();
     } catch (error) {
-      console.log('Network Error:', error.message);
-      Alert.alert('Network Error', 'የኔትወርክ ችግር አጋጥሟል። እባክዎን የኢንተርኔት ግንኙነትዎን ያረጋግጡ።');
+      console.log('Send Error:', error.message);
+      Alert.alert('ስህተት', 'መላክ አልተቻለም። እባክዎን የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።');
     } finally {
       setLoading(false);
     }

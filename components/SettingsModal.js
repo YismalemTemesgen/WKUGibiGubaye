@@ -31,7 +31,7 @@ const MEDIA_LINKS = [
 // whatsapp and instagram are optional: each card is shown only when it is filled in.
 const DEVELOPERS = [
   { id: 'yismalem',  name: 'Yismalem Temesgen', telegram: 'yiteme', whatsapp: '251969922708', instagram: 'yismalemtemesgen', email: 'yismalemtemesgen@gmail.com' },
-  { id: 'ayalekbet', name: 'Ayalekbet Tigistu', telegram: 'HbtemariamAT', whatsapp: '', instagram: 'ayalke12', email: 'ayalkbettigstu5@gmail.com' },
+  { id: 'ayalekbet', name: 'Ayalekbet Tigistu', telegram: 'HabtemariamAT', whatsapp: '', instagram: 'ayalke12', email: 'ayalkbettigstu5@gmail.com' },
 ];
 
 const CONTACT_EMAILS = DEVELOPERS.map((d) => d.email);

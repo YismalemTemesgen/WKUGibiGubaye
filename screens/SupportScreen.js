@@ -63,7 +63,7 @@ export default function SupportScreen({ navigation }) {
 
         <Text style={styles.closingText}>
           እንወዳችኋለን እግዚአብሔር ያክብራችሁ እግዚአብሔር ይባርካችሁ!!!{'\n\n'}
-          ሰላመ እግዚአብሔር አይለየን!!!! ❤
+          ሰላመ እግዚአብሔር አይለየን!!!! 
         </Text>
 
         {/* Back Button */}

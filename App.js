@@ -575,6 +575,8 @@ import BegenaAdminScreen from './screens/BegenaAdminScreen';
 import explicitRouteNames from './explicitRouteNames';
 import TselotZezewetrScreen from './screens/TselotZezewetrScreen';
 import YewedswaMelaektScreen from './screens/YewedswaMelaektScreen';
+import WeeklyQuizScreen from './screens/WeeklyQuizScreen';
+import QuizPlayScreen from './screens/QuizPlayScreen';
 const Stack = createNativeStackNavigator();
 const EXACT_HAYMANOTE_TITLE = 'ሃይማኖት አበው';
 
@@ -741,18 +743,19 @@ function HaymanoteSettingsButton({ isDarkMode, setIsDarkMode }) {
 
 const menuItems = [
   { id: '1', title: 'ስለ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ', icon: 'church', screen: 'About' },
-  { id: '2', title: 'አዲስ ተመዝጋቢ', icon: 'account-plus', screen: 'Register' },
   { id: '3', title: 'ዕቅበተ እምነት (የኬዝ መመዝገቢያ)', icon: 'shield-check', screen: 'CaseForm' },
-  { id: '4', title: 'ክፍላትና አገልግሎቶች', icon: 'grid', screen: 'Departments' },
-  { id: '5', title: 'ማስታወቂያ', icon: 'bullhorn', screen: 'Announcements' },
-  { id: '6', title: 'መሠረታዊ ትምህርቶች', icon: 'book-open-variant', screen: 'Books' },
   { id: '7', title: 'ኦርቶዶክሳዊ መልሶች', icon: 'help-circle-outline', screen: 'OrthodoxAnswers' },
   { id: '8', title: EXACT_HAYMANOTE_TITLE, icon: 'book-cross', screen: 'HaymanoteAbew' },
+  { id: '6', title: 'መሠረታዊ ትምህርቶች', icon: 'book-open-variant', screen: 'Books' },
+  { id: '12', title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?', icon: 'comment-question-outline', screen: 'Feedback' },
+  { id: '2', title: 'አዲስ ተመዝጋቢ', icon: 'account-plus', screen: 'Register' },
+  { id: '4', title: 'ክፍላትና አገልግሎቶች', icon: 'grid', screen: 'Departments' },
+  { id: '5', title: 'ማስታወቂያ', icon: 'bullhorn', screen: 'Announcements' },
   { id: '9', title: 'መዝሙራት', icon: 'music-note', screen: 'Hymns' },
   { id: '10', title: 'ግቢ ጉባኤውን ለመረዳት', icon: 'hand-heart', screen: 'Support' },
   { id: '14', title: 'ስለ ማኅበረ ቅዱሳን', icon: 'account-group', screen: 'AboutMahibereKidusan' },
+  { id: '15', title: 'የሳምንቱ መንፈሳዊ ጥያቄዎች', icon: 'head-question-outline', screen: 'WeeklyQuiz' },
   { id: '11', title: 'የግቢ ጉባኤውን ታሪክ እና ደረጃ', icon: 'history', screen: 'History' },
-  { id: '12', title: 'ጥያቄ አለዎት(ሀሳብና አስተያየት)?', icon: 'comment-question-outline', screen: 'Feedback' },
   { id: '13', title: 'የግቢ ጉባዬ አብነት', icon: 'book-open-page-variant', screen: 'Abnet' },
 ];
 
@@ -770,7 +773,9 @@ function HomeScreen({ navigation, userId }) {
   };
 
   const handlePress = (screen, title) => {
-    if (screen === 'About') {
+    if (screen === 'WeeklyQuiz') {
+      navigation.navigate('WeeklyQuiz');
+    } else if (screen === 'About') {
       navigation.navigate('About', { userId });
     } else if (screen === 'Register') {
       navigation.navigate('Register', { userId });
@@ -925,6 +930,8 @@ function AppNavigator() {
             {(props) => <HomeScreen {...props} userId={userId} />}
           </Stack.Screen>
 
+          <Stack.Screen name="WeeklyQuiz" component={WeeklyQuizScreen} options={{ title: 'የሳምንቱ መንፈሳዊ ጥያቄዎች' }} />
+          <Stack.Screen name="QuizPlay" component={QuizPlayScreen} options={({ route }) => ({ title: `ክፍል ${route.params.partNumber}` })} />
           <Stack.Screen name="About" component={AboutScreen} options={{ title: 'ስለ ወልቂጤ ዩኒቨርሲቲ' }} />
           <Stack.Screen name="AboutMahibereKidusan" component={AboutMahibereKidusanScreen} options={{ title: 'ስለ ማኅበረ ቅዱሳን' }} />
           <Stack.Screen name="Register" component={RegisterScreen} options={{ title: 'አዲስ ተመዝጋቢ' }} />
