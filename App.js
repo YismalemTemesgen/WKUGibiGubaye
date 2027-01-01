@@ -577,6 +577,14 @@ import TselotZezewetrScreen from './screens/TselotZezewetrScreen';
 import YewedswaMelaektScreen from './screens/YewedswaMelaektScreen';
 import WeeklyQuizScreen from './screens/WeeklyQuizScreen';
 import QuizPlayScreen from './screens/QuizPlayScreen';
+
+import BibleStudyHomeScreen from './screens/bibleStudy/BibleStudyHomeScreen';
+import BookListScreen from './screens/bibleStudy/BookListScreen';
+import IntroChaptersScreen from './screens/bibleStudy/IntroChaptersScreen';
+import IntroReaderScreen from './screens/bibleStudy/IntroReaderScreen';
+import BookStudyScreen from './screens/bibleStudy/BookStudyScreen';
+
+
 const Stack = createNativeStackNavigator();
 const EXACT_HAYMANOTE_TITLE = 'ሃይማኖት አበው';
 
@@ -757,6 +765,7 @@ const menuItems = [
   { id: '15', title: 'የሳምንቱ መንፈሳዊ ጥያቄዎች', icon: 'head-question-outline', screen: 'WeeklyQuiz' },
   { id: '11', title: 'የግቢ ጉባኤውን ታሪክ እና ደረጃ', icon: 'history', screen: 'History' },
   { id: '13', title: 'የግቢ ጉባዬ አብነት', icon: 'book-open-page-variant', screen: 'Abnet' },
+  { id: '16', title: 'የመጽሐፍ ቅዱስ ጥናት', icon: 'book-search-outline', screen: 'BibleStudy' },
 ];
 
 function HomeScreen({ navigation, userId }) {
@@ -811,6 +820,8 @@ function HomeScreen({ navigation, userId }) {
       navigation.navigate('AnqetseBirhan', { userId });
     } else if (screen === 'WudasieMariam') {
       navigation.navigate('WudasieMariam', { userId });
+    } else if (screen === 'BibleStudy') {
+  navigation.navigate('BibleStudyHome');
     } else {
       alert(title + ' ገጽ በቅርብ ቀን ይዘጋጃል!');
     }
@@ -1562,6 +1573,26 @@ function AppNavigator() {
           <Stack.Screen name="BaptismAnswer4" component={BaptismAnswer4Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BaptismAnswer5" component={BaptismAnswer5Screen} options={{ headerShown: false }} />
           <Stack.Screen name="BegenaAdmin" component={BegenaAdminScreen} options={{ title: 'መግቢያ' }} />
+          <Stack.Screen name="BibleStudyHome" component={BibleStudyHomeScreen} options={{ title: 'የመጽሐፍ ቅዱስ ጥናት' }} />
+          <Stack.Screen
+            name="BibleStudyBookList"
+            component={BookListScreen}
+            options={({ route }) => ({
+              title: route.params.testament === 'old' ? 'ብሉይ ኪዳን' : 'ሐዲስ ኪዳን',
+            })}
+          />
+          <Stack.Screen name="BibleStudyIntro" component={IntroChaptersScreen} options={{ title: 'መግቢያ' }} />
+          <Stack.Screen
+            name="BibleStudyChapter"
+            component={IntroReaderScreen}
+            options={({ route }) => ({ title: `ምዕራፍ ${route.params.chapterId}` })}
+          />
+          <Stack.Screen
+            name="BibleStudyBook"
+            component={BookStudyScreen}
+            options={({ route }) => ({ title: route.params.title })}
+          />
+
           <Stack.Screen name="BaptismAnswer6" component={BaptismAnswer6Screen} options={{ headerShown: false }} />
          {extraRoutes.filter(({ name }) => !explicitRouteNames.has(name)).map(({ name, component, ownHeader }) => (
             <Stack.Screen
