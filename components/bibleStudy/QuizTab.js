@@ -12,7 +12,7 @@ const normalize = (name) =>
     .replace(/ኦሪት|መጽሐፈ|ትንቢተ|ወልደ\s*ነዌ/g, '')
     .replace(/ሣ/g, 'ሳ')
     .replace(/አንደኛ|፩ኛ|1ኛ|ቀዳማዊ/g, '1')
-    .replace(/ሁለተኛ|፪ኛ|2ኛ/g, '2')
+    .replace(/ሁለተኛ|፪ኛ|2ኛ|ካልዕ|ካልእ/g, '2')
     .replace(/ሦስተኛ|ሶስተኛ|፫ኛ|3ኛ/g, '3')
     .replace(/[ሐኀሃሓኃ]/g, 'ሀ')
     .replace(/[ሑኁኍ]/g, 'ሁ')

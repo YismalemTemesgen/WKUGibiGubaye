@@ -9,6 +9,19 @@ import numbers from '../../data/bibleStudy/qa/numbers.json';
 import deuteronomy from '../../data/bibleStudy/qa/deuteronomy.json';
 import joshua from '../../data/bibleStudy/qa/joshua.json';
 import judges from '../../data/bibleStudy/qa/judges.json';
+import ruth from '../../data/bibleStudy/qa/ruth.json';
+import samuel1 from '../../data/bibleStudy/qa/samuel1.json';
+import samuel2 from '../../data/bibleStudy/qa/samuel2.json';
+import kings1 from '../../data/bibleStudy/qa/kings1.json';
+import kings2 from '../../data/bibleStudy/qa/kings2.json';
+import chronicles1 from '../../data/bibleStudy/qa/chronicles1.json';
+import chronicles2 from '../../data/bibleStudy/qa/chronicles2.json';
+import ezra from '../../data/bibleStudy/qa/ezra.json';
+import nehemiah from '../../data/bibleStudy/qa/nehemiah.json';
+import esther from '../../data/bibleStudy/qa/esther.json';
+import job from '../../data/bibleStudy/qa/job.json';
+import psalms from '../../data/bibleStudy/qa/psalms.json';
+import proverbs from '../../data/bibleStudy/qa/proverbs.json';
 
 export const QA_BY_BOOK = {
   'ኦሪት ዘፍጥረት': genesis,
@@ -18,6 +31,19 @@ export const QA_BY_BOOK = {
   'ኦሪት ዘዳግም': deuteronomy,
   'መጽሐፈ ኢያሱ ወልደ ነዌ': joshua,
   'መጽሐፈ መሣፍንት': judges,
+  'መጽሐፈ ሩት': ruth,
+  'መጽሐፈ ሳሙኤል ቀዳማዊ': samuel1,
+  'መጽሐፈ ሳሙኤል ካልዕ': samuel2,
+  'መጽሐፈ ነገሥት ቀዳማዊ': kings1,
+  'መጽሐፈ ነገሥት ካልዕ': kings2,
+  'መጽሐፈ ዜና መዋዕል ቀዳማዊ': chronicles1,
+  'መጽሐፈ ዜና መዋዕል ካልዕ': chronicles2,
+  'መጽሐፈ ዕዝራ': ezra,
+  'መጽሐፈ ነህምያ': nehemiah,
+  'መጽሐፈ አስቴር': esther,
+  'መጽሐፈ ኢዮብ': job,
+  'መዝሙረ ዳዊት': psalms,
+  'መጽሐፈ ምሳሌ': proverbs,
 };
 
 const PAGE_SIZE = 20;
@@ -29,6 +55,7 @@ export default function QATab({ data }) {
   const [openId, setOpenId] = useState(null);
   const [chapter, setChapter] = useState(null); // null = ሁሉም ምዕራፎች
   const chapters = [...new Set(data.items.map((item) => item.chapter))];
+  const chapterLabel = data.chapterLabel || 'ምዕራፍ'; // መዝሙረ ዳዊት uses "መዝሙር"
 
   const q = query.trim();
   const results = q
@@ -68,7 +95,7 @@ export default function QATab({ data }) {
                 }}
               >
                 <Text style={[styles.chipText, selected && styles.chipTextOn]}>
-                  {ch ? `ምዕራፍ ${ch}` : 'ሁሉም'}
+                  {ch ? `${chapterLabel} ${ch}` : 'ሁሉም'}
                 </Text>
               </TouchableOpacity>
             );
@@ -83,31 +110,31 @@ export default function QATab({ data }) {
         return (
           <View key={item.id}>
             {(index === 0 || results[index - 1].chapter !== item.chapter) && (
-              <Text style={styles.chapterTitle}>ምዕራፍ {item.chapter}</Text>
+              <Text style={styles.chapterTitle}>{chapterLabel} {item.chapter}</Text>
             )}
             <View style={styles.card}>
-            <TouchableOpacity
-              style={styles.row}
-              onPress={() => setOpenId(open ? null : item.id)}
-              accessibilityRole="button"
-              accessibilityState={{ expanded: open }}
-            >
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{item.id}</Text>
-              </View>
-              <Text style={styles.question}>{item.q}</Text>
-              <MaterialCommunityIcons
-                name={open ? 'chevron-up' : 'chevron-down'}
-                size={22}
-                color={tc('#004D40')}
-              />
-            </TouchableOpacity>
-            {open && (
-              <View style={styles.answerBox}>
-                <Text style={styles.answerLabel}>መልስ፦</Text>
-                <Text style={styles.answer} selectable>{item.a}</Text>
-              </View>
-            )}
+              <TouchableOpacity
+                style={styles.row}
+                onPress={() => setOpenId(open ? null : item.id)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: open }}
+              >
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{item.id}</Text>
+                </View>
+                <Text style={styles.question}>{item.q}</Text>
+                <MaterialCommunityIcons
+                  name={open ? 'chevron-up' : 'chevron-down'}
+                  size={22}
+                  color={tc('#004D40')}
+                />
+              </TouchableOpacity>
+              {open && (
+                <View style={styles.answerBox}>
+                  <Text style={styles.answerLabel}>መልስ፦</Text>
+                  <Text style={styles.answer} selectable>{item.a}</Text>
+                </View>
+              )}
             </View>
           </View>
         );
